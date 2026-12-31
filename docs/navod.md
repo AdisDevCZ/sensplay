@@ -41,9 +41,16 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 | Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
 
 - **Zkratky na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. S displejem 8" nejspíš půjdou taky.
-- **Bezdrátový adaptér:** aplikace sama bezdrátový CarPlay nepřidá, Sensus ho umí jen přes USB. S adaptérem by velký CarPlay jít měl, ale nemáme to vyzkoušené. Mapa mezi budíky a zkratky navigace, hudba a telefon s ním v téhle verzi nejspíš nepůjdou. Zkus ho, až když všechno funguje s kabelem.
+- **Bezdrátový adaptér:** aplikace sama bezdrátový CarPlay nepřidá, Sensus ho umí jen přes USB. S adaptérem by velký CarPlay jít měl, ale nemáme to vyzkoušené. Řiď se rámečkem níž.
 - **Číslo programu předem nepoznáš**, ani podle modelu a roku. Když si nejsi jistý(á), nejdřív se zeptej.
 - **Jak poznáš 0F5D5C05:** po zapnutí okna mezi budíky stránka napíše, že s verzí CarPlay v tomhle autě mapa zatím nejde. Číslo je i v prvních řádcích záznamu (kapitola 9), za slovem `DiPO.exe`.
+
+> **Máš bezdrátový adaptér? Nech okno mezi budíky vypnuté.**
+>
+> - Zapnuté okno může s adaptérem pokazit i velký CarPlay na prostřední obrazovce.
+> - Než přejdeš z kabelu na adaptér, okno vypni: **Nastavení, Mezi budíky, Vypnuto**. Teprve potom zapoj adaptér.
+> - Bez okna nejde mapa, hodiny ani skladba mezi budíky. Ikony navigace, hudby a telefonu zůstanou šedé. Není to chyba.
+> - Když se CarPlay s adaptérem nenačte, zkontroluj, že je okno vypnuté, adaptér odpoj a znovu zapoj.
 
 ## 3. Instalace
 
@@ -106,7 +113,7 @@ Nejdřív to povol v autě: **Nastavení, Moje auto, Displeje, Informace na disp
 
 | Volba | Možnosti |
 |---|---|
-| Vypnuto, Zapnuto | Celé okno mezi budíky. Po instalaci je vypnuté. |
+| Vypnuto, Zapnuto | Celé okno mezi budíky. Po instalaci je vypnuté. **S bezdrátovým adaptérem ho nech vypnuté.** |
 | Když nejedeš podle navigace | Hodiny a datum, Jen hodiny, Co hraje, Okno auta. Po instalaci platí Okno auta, tedy bez hodin. |
 | Když jedeš podle navigace v iPhonu | Mapa, Mapa a co hraje, Hodiny. Po instalaci platí Mapa. |
 | Záběr mapy | Blízké okolí, Širší okolí. Změní se, až iPhone odpojíš a připojíš. **Nech Blízké okolí.** Se širším v 0.6.0 mapa za jízdy zmizela. Oprava v autě ještě neběžela. |
@@ -128,7 +135,7 @@ Když auto posílá tlaky, ukážou se po ťuknutí na auto na úvodní stránce
 | Co se děje | Co udělat |
 |---|---|
 | CarPlay je malý nebo oříznutý | Odpoj iPhone a znovu ho připoj. Když to nepomůže, restartuj displej bez iPhonu a otevři nejdřív aplikaci. |
-| S bezdrátovým adaptérem něco nejde | Zkus totéž s kabelem a napiš nám typ adaptéru. Kde návod říká odpojit iPhone, odpoj adaptér. |
+| CarPlay se s bezdrátovým adaptérem nenačte | Vypni okno mezi budíky, adaptér odpoj a znovu zapoj. Když to nepomůže, zkus kabel a napiš nám typ adaptéru. Kde návod říká odpojit iPhone, odpoj adaptér. |
 | Obraz zamrzl nebo je černý | Odpoj iPhone. Když to nepomůže, restartuj displej: podrž tlačítko Domů pod obrazovkou, dokud nezhasne. |
 | Couvací kamera se neukázala nebo se zasekla | Aplikaci přestaň používat a odinstaluj ji. Napiš nám. |
 | Mapa mezi budíky zmizela | Odpoj a připoj iPhone. Když mizí pořád, okno mezi budíky vypni. |

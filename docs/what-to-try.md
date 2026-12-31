@@ -55,11 +55,13 @@ Only when part A is all right. **Turn everything on beforehand. While driving, t
 
 ## D. Wireless adapter, only if you have one
 
-Optional and parked, once part A is all right with the cable. We have not tried this yet. The map between the dials and the shortcuts probably will not work.
+Optional and parked, once part A is all right with the cable. We have not tried this yet.
 
-- [ ] **23. CarPlay.** Plug in the adapter instead of the iPhone and open CarPlay. *It is large and nothing is cut off.*
+> **First turn off the window between the dials:** Settings, Driver display, Off. Only then plug in the adapter, and do not turn the window on. It could break even the large CarPlay. That is why the navigation, music and phone icons will be grey.
+
+- [ ] **23. CarPlay.** Plug in the adapter instead of the iPhone and open CarPlay. *It is large and nothing is cut off.* If it does not load, check that the window is off and plug the adapter in again.
 - [ ] **24. Camera.** Repeat number 5. *The camera appears at once. Then CarPlay comes back.*
-- [ ] **25. Map and shortcuts.** Repeat numbers 13 and 15. *Tell us what happened, and the exact type of the adapter.*
+- [ ] **25. Connecting again.** Unplug the adapter, wait 10 seconds and plug it in. *CarPlay is large again.* Put the exact type of the adapter in the report.
 
 ## Done
 

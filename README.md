@@ -30,7 +30,7 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 **Also good to know**
 
 * **Icons on the start page:** navigation, music and phone work only while the window between the dials is on. It is off after a fresh installation. The last icon in the row turns it on.
-* **Wireless CarPlay adapters:** we have not tried any. Large CarPlay should work with one. The map between the dials and the navigation, music and phone icons probably will not in 0.7.0. Do the first test with a cable.
+* **Wireless CarPlay adapters:** we have not tried any. Large CarPlay should work with one, but **turn the window between the dials off before you plug the adapter in**. Left on, it may stop large CarPlay from loading. So with an adapter there is no map, clock or song between the dials, and the navigation, music and phone icons stay grey. This comes from the code and from another author, not from our own test. Do the first test with a cable.
 * The app will need Homebrew for Sensus, a store of unofficial apps, installed in the car.
 * No other app for large CarPlay may be installed beside it.
 
@@ -122,7 +122,7 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 | Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
 
 * **Ikony na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. Po čisté instalaci je vypnuté, zapne ho poslední ikona v řadě.
-* **Bezdrátové adaptéry:** nezkoušeli jsme je. Velký CarPlay by s nimi jít měl. Mapa mezi budíky a ikony navigace, hudby a telefonu v 0.7.0 nejspíš ne. První zkoušku udělej s kabelem.
+* **Bezdrátové adaptéry:** nezkoušeli jsme je. Velký CarPlay by s nimi jít měl, ale **okno mezi budíky vypni dřív, než adaptér zapojíš**. Zapnuté může pokazit i načtení velkého CarPlay. S adaptérem tedy není mezi budíky mapa, hodiny ani skladba a ikony navigace, hudby a telefonu zůstanou šedé. Víme to z kódu a od jiného autora, sami jsme to nezkoušeli. První zkoušku udělej s kabelem.
 * V autě musí být Homebrew pro Sensus a žádná jiná aplikace pro velký CarPlay.
 
 Podle modelu ani roku se verze programu spolehlivě poznat nedá. `0F5D5C05` poznáš až po instalaci: po zapnutí okna mezi budíky stránka napíše, že s verzí CarPlay v tomhle autě mapa zatím nejde. Když si nejsi jistý(á), [nejdřív se zeptej](../../issues/new/choose).

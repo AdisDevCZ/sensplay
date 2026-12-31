@@ -41,9 +41,16 @@ The model does not matter. What decides is the head unit, the version of the car
 | Newer cars with Android in the centre screen | It will not work. The app is only for Sensus | A different system |
 
 - **Shortcuts on the start page:** navigation, music and phone work only while the window between the dials is on. With the 8" display they will probably work too.
-- **Wireless adapter:** the app does not add wireless CarPlay, as Sensus only has it over USB. Large CarPlay should work with an adapter, but we have not tried it. The map between the dials and the shortcuts to navigation, music and phone probably will not work with one in this version. Try it only when everything works with the cable.
+- **Wireless adapter:** the app does not add wireless CarPlay, as Sensus only has it over USB. Large CarPlay should work with an adapter, but we have not tried it. Follow the box below.
 - **You cannot tell the program's number beforehand**, not even from the model or the year. If you are not sure, ask first.
 - **How to recognise 0F5D5C05:** when you turn on the window between the dials, the page says that the map does not work with the CarPlay version in this car yet. The number is also in the first lines of the log (chapter 9), after the word `DiPO.exe`.
+
+> **Using a wireless adapter? Keep the window between the dials off.**
+>
+> - With an adapter, the window can break even the large CarPlay on the centre screen.
+> - Before you change from the cable to the adapter, turn the window off: **Settings, Driver display, Off**. Only then plug in the adapter.
+> - Without the window there is no map, clock or song between the dials, and the navigation, music and phone icons stay grey. That is not a fault.
+> - If CarPlay does not load with the adapter, check that the window is off, then unplug the adapter and plug it in again.
 
 ## 3. Installing
 
@@ -106,7 +113,7 @@ First allow it in the car: **Settings, My Car, Displays, Driver Display Informat
 
 | Option | Choices |
 |---|---|
-| Off, On | The whole window between the dials. Off after installing. |
+| Off, On | The whole window between the dials. Off after installing. **Keep it off with a wireless adapter.** |
 | Without navigation | Clock and date, Clock only, Playing, Car's own. After installing it is Car's own, so there is no clock. |
 | With iPhone navigation | Map, Map and now playing, Clock. After installing it is Map. |
 | Map view | Near view, Wider view. Changes once you unplug and reconnect the iPhone. **Keep it on Near view.** With the wider one in 0.6.0 the map disappeared during a drive. The fix has not run in a car yet. |
@@ -128,7 +135,7 @@ If the car sends tyre pressures, you see them by tapping the car on the start pa
 | What happens | What to do |
 |---|---|
 | CarPlay is small or cut off | Unplug the iPhone and connect it again. If that does not help, restart the display without the iPhone and open the app first. |
-| Something does not work with a wireless adapter | Try the same with a cable, and tell us the type of the adapter. Where the guide says to unplug the iPhone, unplug the adapter. |
+| CarPlay does not load with a wireless adapter | Turn off the window between the dials, unplug the adapter and plug it in again. If that does not help, try a cable and tell us the type of the adapter. Where the guide says to unplug the iPhone, unplug the adapter. |
 | The picture is frozen or black | Unplug the iPhone. If that does not help, restart the display: hold the Home button below the screen until it goes dark. |
 | The reversing camera did not appear, or froze | Stop using the app and uninstall it. Write to us. |
 | The map between the dials is gone | Unplug the iPhone and connect it again. If it keeps going away, turn the window between the dials off. |

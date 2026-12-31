@@ -55,11 +55,13 @@ Až když je část A v pořádku. **Všechno zapni předem. Za jízdy na nic ne
 
 ## D. Bezdrátový adaptér, jen když ho máš
 
-Dobrovolné a ve stoje, až když část A projde s kabelem. Zatím jsme to nezkoušeli. Mapa mezi budíky a zkratky nejspíš nepůjdou.
+Dobrovolné a ve stoje, až když část A projde s kabelem. Zatím jsme to nezkoušeli.
 
-- [ ] **23. CarPlay.** Místo iPhonu zapoj adaptér a otevři CarPlay. *Je velký, nic není oříznuté.*
+> **Nejdřív vypni okno mezi budíky:** Nastavení, Mezi budíky, Vypnuto. Teprve potom zapoj adaptér a okno nezapínej. Mohlo by pokazit i velký CarPlay. Ikony navigace, hudby a telefonu proto budou šedé.
+
+- [ ] **23. CarPlay.** Místo iPhonu zapoj adaptér a otevři CarPlay. *Je velký, nic není oříznuté.* Když se nenačte, zkontroluj, že je okno vypnuté, a adaptér znovu zapoj.
 - [ ] **24. Kamera.** Zopakuj bod 5. *Kamera se ukáže hned. Pak se CarPlay vrátí.*
-- [ ] **25. Mapa a zkratky.** Zopakuj body 13 a 15. *Napiš, co se stalo, a přesný typ adaptéru.*
+- [ ] **25. Znovu připojit.** Adaptér odpoj, počkej 10 sekund a zapoj. *CarPlay je zase velký.* Do hlášení napiš přesný typ adaptéru.
 
 ## Hotovo
 
