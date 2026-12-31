@@ -12,20 +12,29 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 
 Not affiliated with Volvo or Apple. No Volvo software, firmware or `.vbf` files are included, and none will be provided. CarPlay is a trademark of Apple Inc. Volvo and Sensus are trademarks of Volvo.
 
-## Will it work in my car?
+## What to expect in your car
 
-What decides is the version of the car's own CarPlay program, not the model.
+The model does not matter to the app. An XC60 or S90 with the same equipment as the V60 we tried should do the same. What decides is the head unit, the version of the car's own CarPlay program and the display behind the wheel.
 
-| Head unit | CarPlay program | State |
+**So far the app has run in one car only, that V60.** The last column says how we know each thing.
+
+| Equipment | What to expect | How we know |
 |---|---|---|
-| Sensus (IHU) 3.2 | `4971FD1F` | Earlier versions ran in one car, a V60 with the 12.3" driver display |
-| Sensus (IHU) 3.2 | `0F5D5C05` | Tried in an emulator only. Nothing between the dials |
-| Sensus (IHU) 3.0 | `D9E75D0D`, `08B3C81F` | This app has not run in such a car. Not for installing yet |
-| Any other | | The app is made to change nothing and to show the program's number. Tried in an emulator only |
+| Sensus (IHU) 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Earlier versions ran in one V60, see [what has been tried](#what-has-been-tried-in-a-car). Version 0.7.0 has not |
+| Sensus (IHU) 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
+| Sensus (IHU) 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
+| 8" driver display | Probably nothing between the dials. The centre screen should work | An estimate, nobody has tried it |
+| Unknown CarPlay program | The app is made to change nothing and to show the program's number. Send us that number | Emulator only |
+| Newer cars with Android in the centre screen | It will not work. The app is only for Sensus | A different system |
 
-* The **8" driver display** is untested. Probably nothing will appear between the dials. The centre screen should not be affected.
-* It will need Homebrew for Sensus, a store of unofficial apps, installed in the car, and an iPhone on a cable.
+**Also good to know**
+
+* **Icons on the start page:** navigation, music and phone work only while the window between the dials is on. It is off after a fresh installation. The last icon in the row turns it on.
+* **Wireless CarPlay adapters:** we have not tried any. Other people report that the map between the dials does not work with cheap ones. Please test with a cable.
+* The app will need Homebrew for Sensus, a store of unofficial apps, installed in the car.
 * No other app for large CarPlay may be installed beside it.
+
+The model or the year does not reliably tell which CarPlay program a car has. If you are not sure about your car, [ask first](../../issues/new/choose).
 
 ## What has been tried in a car
 
@@ -96,6 +105,27 @@ Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prost
 **Zatím není co instalovat.** První verze pro testery bude 0.7.0. Ještě se na ní pracuje a v žádném autě neběžela. Zatím jsou tu jen popisy. Zdrojový kód a soubor k instalaci přibudou, až 0.7.0 projde kontrolou a zkouškou v autě.
 
 **Bude to zkušební verze bez záruky a na vlastní riziko.** Neoficiální program může displej auta poškodit. Aplikace není od Volva ani od Applu.
+
+### Co čekat ve tvém autě
+
+Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzkoušené V60, by mělo umět totéž. Rozhoduje jednotka, verze programu CarPlay v autě a displej za volantem.
+
+**Aplikace zatím běžela jen v jednom autě, v tom V60.** Poslední sloupec říká, odkud to víme.
+
+| Výbava | Co čekat | Jak to víme |
+|---|---|---|
+| Sensus (IHU) 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Starší verze běžely v jednom V60, viz níž. Verze 0.7.0 ještě ne |
+| Sensus (IHU) 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
+| Sensus (IHU) 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
+| Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat | Odhad, nikdo to nezkoušel |
+| Neznámý program CarPlay | Aplikace je udělaná tak, aby nic nezměnila a ukázala číslo programu. To nám pošli | Jen emulátor |
+| Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
+
+* **Ikony na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. Po čisté instalaci je vypnuté, zapne ho poslední ikona v řadě.
+* **Bezdrátové adaptéry:** nezkoušeli jsme je. Podle jiných lidí s levnými mapa mezi budíky nejde. Testuj prosím s kabelem.
+* V autě musí být Homebrew pro Sensus a žádná jiná aplikace pro velký CarPlay.
+
+Podle modelu ani roku se verze programu spolehlivě poznat nedá. Když si nejsi jistý(á), [nejdřív se zeptej](../../issues/new/choose).
 
 ### Co se zkoušelo v autě
 
