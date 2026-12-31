@@ -33,10 +33,49 @@ body:
         - "I do not know"
     validations:
       required: true
+  - type: dropdown
+    id: sensus
+    attributes:
+      label: "Sensus version"
+      options:
+        - "3.2"
+        - "3.0"
+        - "another"
+        - "I do not know"
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: "Number of the CarPlay program"
+      description: "If the app showed one. It is also in the first lines of the log after the word DiPO.exe, for example 4971FD1F"
+  - type: dropdown
+    id: mapa
+    attributes:
+      label: "Does the page Driver display say that the map does not work with this car's CarPlay version?"
+      options:
+        - "no"
+        - "yes"
+        - "I have not tried"
   - type: input
     id: iphone
     attributes:
       label: "iPhone and iOS version"
+  - type: dropdown
+    id: pripojeni
+    attributes:
+      label: "How the iPhone is connected"
+      options:
+        - "by cable"
+        - "by a wireless adapter"
+        - "I tried both"
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: "Exact type of the adapter"
+      description: "Only if you use one. For example Ottocast Mini Nova"
   - type: input
     id: cisla
     attributes:

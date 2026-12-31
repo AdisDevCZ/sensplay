@@ -23,18 +23,18 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 | Sensus (IHU) 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Earlier versions ran in one V60, see [what has been tried](#what-has-been-tried-in-a-car). Version 0.7.0 has not |
 | Sensus (IHU) 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | Sensus (IHU) 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
-| 8" driver display | Probably nothing between the dials. The centre screen should work | An estimate, nobody has tried it |
+| 8" driver display | Probably nothing between the dials. The centre screen should work, probably with the navigation, music and phone icons too | An estimate, nobody has tried it |
 | Unknown CarPlay program | The app is made to change nothing and to show the program's number. Send us that number | Emulator only |
 | Newer cars with Android in the centre screen | It will not work. The app is only for Sensus | A different system |
 
 **Also good to know**
 
 * **Icons on the start page:** navigation, music and phone work only while the window between the dials is on. It is off after a fresh installation. The last icon in the row turns it on.
-* **Wireless CarPlay adapters:** we have not tried any. Other people report that the map between the dials does not work with cheap ones. Please test with a cable.
+* **Wireless CarPlay adapters:** we have not tried any. Large CarPlay should work with one. The map between the dials and the navigation, music and phone icons probably will not in 0.7.0. Do the first test with a cable.
 * The app will need Homebrew for Sensus, a store of unofficial apps, installed in the car.
 * No other app for large CarPlay may be installed beside it.
 
-The model or the year does not reliably tell which CarPlay program a car has. If you are not sure about your car, [ask first](../../issues/new/choose).
+The model or the year does not reliably tell which CarPlay program a car has. With `0F5D5C05` you find out only after installing: when you turn on the window between the dials, the page says that the map does not work with the CarPlay version in this car yet. If you are not sure about your car, [ask first](../../issues/new/choose).
 
 ## What has been tried in a car
 
@@ -117,15 +117,15 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 | Sensus (IHU) 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Starší verze běžely v jednom V60, viz níž. Verze 0.7.0 ještě ne |
 | Sensus (IHU) 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | Sensus (IHU) 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
-| Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat | Odhad, nikdo to nezkoušel |
+| Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat, nejspíš i s ikonami navigace, hudby a telefonu | Odhad, nikdo to nezkoušel |
 | Neznámý program CarPlay | Aplikace je udělaná tak, aby nic nezměnila a ukázala číslo programu. To nám pošli | Jen emulátor |
 | Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
 
 * **Ikony na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. Po čisté instalaci je vypnuté, zapne ho poslední ikona v řadě.
-* **Bezdrátové adaptéry:** nezkoušeli jsme je. Podle jiných lidí s levnými mapa mezi budíky nejde. Testuj prosím s kabelem.
+* **Bezdrátové adaptéry:** nezkoušeli jsme je. Velký CarPlay by s nimi jít měl. Mapa mezi budíky a ikony navigace, hudby a telefonu v 0.7.0 nejspíš ne. První zkoušku udělej s kabelem.
 * V autě musí být Homebrew pro Sensus a žádná jiná aplikace pro velký CarPlay.
 
-Podle modelu ani roku se verze programu spolehlivě poznat nedá. Když si nejsi jistý(á), [nejdřív se zeptej](../../issues/new/choose).
+Podle modelu ani roku se verze programu spolehlivě poznat nedá. `0F5D5C05` poznáš až po instalaci: po zapnutí okna mezi budíky stránka napíše, že s verzí CarPlay v tomhle autě mapa zatím nejde. Když si nejsi jistý(á), [nejdřív se zeptej](../../issues/new/choose).
 
 ### Co se zkoušelo v autě
 

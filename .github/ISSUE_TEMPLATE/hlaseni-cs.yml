@@ -33,10 +33,49 @@ body:
         - "Nevím"
     validations:
       required: true
+  - type: dropdown
+    id: sensus
+    attributes:
+      label: "Verze Sensusu"
+      options:
+        - "3.2"
+        - "3.0"
+        - "jiná"
+        - "Nevím"
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: "Číslo programu CarPlay"
+      description: "Když ho aplikace ukázala. Je i v prvních řádcích záznamu za slovem DiPO.exe, třeba 4971FD1F"
+  - type: dropdown
+    id: mapa
+    attributes:
+      label: "Píše stránka Mezi budíky, že mapa s verzí CarPlay v tomhle autě nejde?"
+      options:
+        - "ne"
+        - "ano"
+        - "nezkoušel(a) jsem"
   - type: input
     id: iphone
     attributes:
       label: "iPhone a verze iOS"
+  - type: dropdown
+    id: pripojeni
+    attributes:
+      label: "Jak je iPhone připojený"
+      options:
+        - "kabelem"
+        - "bezdrátovým adaptérem"
+        - "zkoušel(a) jsem obojí"
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: "Přesný typ adaptéru"
+      description: "Jen když ho používáš. Třeba Ottocast Mini Nova"
   - type: input
     id: cisla
     attributes:
