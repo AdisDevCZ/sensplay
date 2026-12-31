@@ -3299,7 +3299,7 @@ def logstickcrash():
     before = {f: open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(real("\\HDD6")) for f in fs}
     start(); place(3); press(15, 0); advance(4000); to = real("\\UH1\\CarPlayV60-zaznam"); got = sorted(f for f in os.listdir(to) if f.startswith("restart"))
     check("0.7.0: as installed they do not go along: the app's own log alone", not got and sorted(os.listdir(to)) == ["view-0001.log"] and props["logFull"] == 0 and "own notes of its restarts" not in the_log(), sorted(os.listdir(to)))
-    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] CarPlay V60 0.7.0: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "CarPlay V60" in x])
+    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] CarPlay TEST 0.7.0: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
     press(47, 1); advance(200); check("asked for: kept", props["logFull"] == 1 and open(real(HOME + "data\\set-more"), "rb").read() == b"\1", props); press(15, 0); advance(300); until(lambda: props["logSaid"] != 1, 12000); advance(500); got = sorted(f for f in os.listdir(to) if f.startswith("restart")); days = ("20261229080000", "20261230180000", "20261230190000", "20261230193300")
     check("said to be saved", props["logSaid"] == 2, props["logSaid"])
     check("the four newest, though the numbers have gone round, and only what says what failed", got == sorted(["restart-%s_R-%s" % (d, f) for d in days for f in ("HL.TXT", "Exception.log")] + ["restart-20261230193300_R-Error.log"]), got)
