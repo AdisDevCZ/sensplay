@@ -1,6 +1,12 @@
-This repository holds only texts so far. The notice below belongs to the app's source code as of version 0.6.0 and is here so that everyone whose
-work the app stands on is named from the start. It will be brought up to date with the code of 0.7.0. The files it points to (qml/licence, GPL-2.0.txt,
-openihu.txt, carplay-core.txt and source files) come with the code. The text of GPL 2 is in LICENSE.
+This repository, December 2026
+The app and the core are under the GNU General Public License version 2, whose text is in LICENSE. The names of licence files below are those inside the package for
+the car. Here they are: GPL-2.0.txt = LICENSE, openihu.txt = carplay-core/ihu/openihu/LICENSE, carplay-core.txt = carplay-core/NOTICE.txt. FFmpeg's is
+carplay-core/third_party/ffmpeg/COPYING.LGPLv2.1.
+carplay-core/ is a changed copy of CarPlay Core, commit 3af7ee7. Changed in December 2026: build.py, tests/speed.json, tests/test_unit.py and, in core/, carplay.c,
+carplay_core.h, convert.c, display.c, inside.c, inside.h, internal.h, log.c, map.c, screen.c and video.c. New: tests/data/far.h264 (a made-up test picture).
+Left out: the build tools in carplay-core/ihu by aaayd, under PolyForm Noncommercial 1.0.0. tools/get-build-tools.py gets them unchanged from CarPlay Core.
+Not under the GPL: qml/img/modely (see below), third_party/ffmpeg (LGPL 2.1 or later), ihu/openihu (MIT) and the Figtree typeface (OFL 1.1).
+The photos in docs/img (car-*.jpg) are the author's own.
 
 CarPlay V60 | Personal, noncommercial project
 A changed copy of CarPlay Full 0.6.16 by nis057489 (https://github.com/nis057489/Sensus_Fullscreen_Carplay, commit 112f550), on CarPlay Core
@@ -14,7 +20,10 @@ The choice of what the driver display's map comes with (dim_show, the addresses 
 (https://github.com/ps-1985/Sensus-CarPlay-Core, commit 4b60ce6, GPL 2), changed.
 The cause of the lost touches was found by sanchoo1 (https://github.com/sanchoo1/volvo-sensus-lab).
 The typeface is Figtree (SIL Open Font License 1.1, renamed cuts): see qml/licence/figtree-OFL.txt.
-Tester edition, changed in December 2026: the app's name, its icon and the pictures of the car. The car in this source, the outline from above and the icon are this project's own drawings, GPL 2.
+0.7.0: that a map connection that lived clears the count of failed ones is from the core's later commit 2aece26 (nis057489, GPL 2). The row of icons, the page of the driver
+display, the two languages, letters.c and the new song line are this project's own work.
+The icons of the home page are this project's own drawings. CarPlay, Waze and Google Maps are marks of their owners. Not affiliated with Volvo, Apple, Google or Waze.
+Tester edition, changed in December 2026: the app's name, its icon, the pictures of the cars and the sign of CarPlay; no choice of paint and wheels. The basic car, the outline from above and the icons are this project's own drawings, GPL 2. The line drawings of six models (qml/img/modely) were traced for this project, each from one of Volvo's pictures of that model, and are without Volvo's badge; no part of a picture is in them. The shapes and names of the models belong to Volvo. Not affiliated with Volvo. These drawings are NOT offered under the GPL and no licence to them is given here. The app works without them, see docs/build.md.
 What follows is the notice of CarPlay Full.
 
 CarPlay Full | Personal, noncommercial project
@@ -42,3 +51,7 @@ No vehicle software, CarPlay implementation or Qt libraries are included.
 The larger picture for the driver display's map (thirds_off in core/convert.c, fit in core/display.c, the stories mapfarthrough and the larger test recording)
 is this project's own work, GPL 2 as the core. That an app draws its map to a scale in points
 is a finding from luka-dev/mib2q-carplay-rgi (GPL 3): only the finding is used, no code of it.
+
+0.7.0, third build: the line that tells the iPhone the kind of the second screen ("type" 111, behind a switch that is off) is from
+nis057489/Sensus-CarPlay-Core 4a2a447 by ppftt (GPL-2.0). Reading the owner's picture of the car from a USB stick is an idea of Lysview
+(GPL-2.0, view/start.c); the code here is this project's own.

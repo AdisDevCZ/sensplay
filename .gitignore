@@ -3,3 +3,14 @@ __pycache__/
 *.vbf
 *.log
 CarPlayV60-zaznam/
+.DS_Store
+.venv/
+
+# Files of the car: never here
+DiPO*.exe
+dipo-*
+dipoclient-*
+
+# The build tools have a licence of their own, tools/get-build-tools.py gets them
+/carplay-core/ihu/*
+!/carplay-core/ihu/openihu/

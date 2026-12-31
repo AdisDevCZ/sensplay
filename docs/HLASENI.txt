@@ -4,7 +4,7 @@ HLÁŠENÍ: CarPlay TEST
 Verze aplikace:
 Auto a rok:
 Displej za volantem (8" / 12,3"):
-Verze Sensusu (3.0 / 3.2 / nevím):
+Verze jednotky IHU (3.0 / 3.2 / nevím):
 Číslo programu CarPlay, když ho aplikace ukázala:
 Píše stránka Mezi budíky, že mapa s verzí CarPlay v tomhle autě nejde (ano / ne):
 iPhone a verze iOS:

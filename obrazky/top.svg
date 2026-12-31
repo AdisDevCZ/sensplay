@@ -1,0 +1,7 @@
+<svg viewBox="250 335 420 915" width="324" height="706" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="300" y="352" width="320" height="884" rx="92" fill="{{t.body}}"></rect>
+<g stroke="{{t.fine}}" stroke-width="3"><path d="M330 600Q460 540 590 600L560 706Q460 676 360 706Z"></path><path d="M344 1050Q460 1080 576 1050L590 1136Q460 1166 330 1136Z"></path><path d="M360 740V1016M560 740V1016M336 460Q460 424 584 460"></path></g>
+<rect x="300" y="352" width="320" height="884" rx="92" stroke="{{t.strong}}" stroke-width="4"></rect>
+<g fill="{{t.wall}}" stroke="{{t.strong}}" stroke-width="4"><rect x="274" y="628" width="30" height="40" rx="12"></rect><rect x="616" y="628" width="30" height="40" rx="12"></rect></g>
+<g stroke-width="13" stroke="{{t.fine}}"><path d="M266 474V548M654 474V548M654 1012V1086"></path><path d="M266 1012V1086" stroke="{{ty.rlm}}"></path></g>
+</svg>

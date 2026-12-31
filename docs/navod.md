@@ -1,8 +1,12 @@
 # CarPlay TEST 0.7.0
 ## Návod pro testery
 
-> **Tohle je návrh. Verze 0.7.0 ještě nevyšla a není co instalovat.**
-> Návod popisuje, co má 0.7.0 umět. Do vydání se ještě může změnit. Co se opravdu zkoušelo v autě, je v [README](../README.md#co-se-zkoušelo-v-autě).
+> **Verze 0.7.0 zatím běžela jen v jednom autě, a to ve stoje**
+>
+> - Prošla zkouškami na počítači a 31. 12. 2026 krátkou zkouškou ve V60 s jednotkou IHU 3.2 (IHU je počítač, který řídí prostřední displej) a displejem řidiče 12,3". Delší jízdu s ní zatím nikdo nevyzkoušel. V tom autě běžela autorova verze. Tahle testerská má jiné jen jméno, ikonu, obrázky aut a doprovodné texty a sama v autě ještě nebyla.
+> - **Poprvé ji zkoušej jen v zaparkovaném autě.** Neinstaluj ji těsně před cestou, na které displej potřebuješ.
+> - **Nezapínej Mapu mezi budíky počítá videočip** (ve Zkouškách) ani **Širší okolí** mapy. Jsou to nejrizikovější části.
+> - **Když se něco pokazí:** odpoj iPhone, restartuj displej, aplikaci už neotvírej a odinstaluj ji. Postup je v kapitolách 7 a 8. Píšeme tam i to, co z něj sami ověřené nemáme.
 
 Díky, že aplikaci zkoušíš. Návod je pro každého, kdo umí zapojit flashku. Přečti si ho celý, než začneš.
 
@@ -10,22 +14,22 @@ Díky, že aplikaci zkoušíš. Návod je pro každého, kdo umí zapojit flashk
 >
 > - Je to neoficiální zkušební aplikace. Není od Volva ani od Applu.
 > - Instalace neoficiálních programů může displej auta poškodit. Instaluješ na vlastní riziko a bez záruky.
-> - Instaluj a zkoušej poprvé jen v zaparkovaném autě. Za jízdy v aplikaci nic nenastavuj.
+> - Za jízdy v aplikaci nic nenastavuj.
 > - Mluví česky a anglicky. Jazyk přepneš v Nastavení tlačítkem vpravo nahoře.
 
 ## 1. Co aplikace dělá
 
 CarPlay v autě Volvo se Sensusem zabírá jen část prostřední obrazovky. Aplikace ho ukáže větší. Přidá úvodní stránku s hodinami a zkratkami. Na velkém displeji za volantem umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-![Úvodní stránka](img/uvod.png "Úvodní stránka. Auto je kresba, stejná pro všechny.")
+![Úvodní stránka](img/uvod.png "Úvodní stránka. Auto je kresba, model si vybereš v Nastavení.")
 
 ## 2. Co potřebuješ
 
-- Volvo se Sensusem 3.2 a se zapnutým Apple CarPlay. Jinou verzi nám napiš předem, než něco nainstaluješ.
+- Volvo s jednotkou IHU 3.2, ve kterém už **funguje původní Apple CarPlay od Volva**. Aplikace ho jen zvětší, sama ho nepřidá. Když v autě aktivovaný není, iPhone podle zpráv od jiných lidí neuvidí. Když máš jinou verzi IHU nebo ji neznáš, nejdřív se zeptej v [Issues](../../../issues/new/choose), než něco nainstaluješ. Ověřený návod, kde ji v autě najít, zatím nemáme.
 - V autě nainstalované **Homebrew**. Je to obchod s neoficiálními aplikacemi pro Sensus.
 - iPhone a kabel, i když máš bezdrátový adaptér. První zkoušku udělej s kabelem.
 - Flashku ve formátu FAT32. Na počítači ji tak naformátuješ v nabídce Formátovat. **Formátování smaže všechno, co na ní je.**
-- Soubor aplikace s koncovkou `.vbf`. Bude v Releases, až verze vyjde.
+- Soubor `CarPlayT_v0.7.0.vbf`. Bude v Releases, až verzi zveřejníme. Do té doby si ho můžeš [sestavit](build.md).
 
 ### Co čekat ve tvém autě
 
@@ -33,16 +37,16 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| Sensus (IHU) 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Starší verze běžely v jednom V60. Verze 0.7.0 ještě ne |
-| Sensus (IHU) 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
-| Sensus (IHU) 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 jen ve stoje |
+| IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
+| IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat | Odhad, nikdo to nezkoušel |
-| Neznámý program CarPlay | Aplikace je udělaná tak, aby nic nezměnila a ukázala číslo programu. To nám pošli | Jen emulátor |
+| Neznámý program CarPlay | Aplikace je udělaná tak, aby nic nezměnila a ukázala číslo programu. Napiš ho do hlášení | Jen emulátor |
 | Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
 
 - **Zkratky na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. S displejem 8" nejspíš půjdou taky.
 - **Bezdrátový adaptér:** aplikace sama bezdrátový CarPlay nepřidá, Sensus ho umí jen přes USB. S adaptérem by velký CarPlay jít měl, ale nemáme to vyzkoušené. Řiď se rámečkem níž.
-- **Číslo programu předem nepoznáš**, ani podle modelu a roku. Když si nejsi jistý(á), nejdřív se zeptej.
+- **Číslo programu nepoznáš podle modelu ani roku** a předem ho zjišťovat nemusíš. Když ho aplikace nezná, po otevření to napíše a číslo ukáže. Pošli ho do [Issues](../../../issues/new/choose), aplikaci odinstaluj a dál nepokračuj.
 - **Jak poznáš 0F5D5C05:** po zapnutí okna mezi budíky stránka napíše, že s verzí CarPlay v tomhle autě mapa zatím nejde. Číslo je i v prvních řádcích záznamu (kapitola 9), za slovem `DiPO.exe`.
 
 > **Máš bezdrátový adaptér? Nech okno mezi budíky vypnuté.**
@@ -55,7 +59,7 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 ## 3. Instalace
 
 1. Když už máš v autě jinou aplikaci pro velký CarPlay (CarPlay Full, Lysview a podobné), odinstaluj ji. Dvě takové vedle sebe se ruší.
-2. Na flashce vytvoř složku, třeba `carplay`, a soubor `.vbf` do ní zkopíruj. Musí být ve složce, jinak ho může auto samo nabídnout jako svou aktualizaci. Takovou nabídku odmítni.
+2. Na flashce vytvoř složku, třeba `carplay`, a soubor `CarPlayT_v0.7.0.vbf` do ní zkopíruj. Musí být ve složce, jinak ho může auto samo nabídnout jako svou aktualizaci. Takovou nabídku odmítni.
 3. Odpoj iPhone od auta. Když aplikaci jen aktualizuješ, zavři ji.
 4. Zapoj flashku a na displeji otevři **Homebrew**.
 5. Ťukni na **Repositories**, potom na **Install from USB**. Otevři složku a vyber soubor.
@@ -101,8 +105,9 @@ Po instalaci je zapnuté jen tlačítko z CarPlay zpět do aplikace a navigace j
 | Po otevření aplikace rovnou CarPlay | Přeskočí úvodní stránku. |
 | Po připojení iPhonu rovnou CarPlay | CarPlay se otevře hned, jak iPhone připojíš. |
 | Tlačítko z CarPlay zpět do aplikace | Ikona auta v dolní liště CarPlay. |
-| Navigace | Waze, Google Mapy nebo Apple Mapy. V autě jsme zkoušeli jen Waze. |
+| Navigace | Waze, Google Mapy nebo Apple Mapy. V autě jsme zkoušeli Waze a Google Mapy. |
 | Záznam pro hledání chyb, Uložit | Uloží na flashku záznam o tom, co aplikace dělala. Viz kapitola 9. |
+| Vzhled auta | Model auta na úvodní stránce, nebo vlastní obrázek z flashky. Viz níž. |
 | Přibližování dvěma prsty | Mapu přiblížíš dvěma prsty. Začne platit po novém připojení iPhonu. Apple Mapy k tomu potřebují iOS 26. |
 
 ![Nastavení](img/nastaveni.png "Nastavení")
@@ -115,16 +120,33 @@ Nejdřív to povol v autě: **Nastavení, Moje auto, Displeje, Informace na disp
 |---|---|
 | Vypnuto, Zapnuto | Celé okno mezi budíky. Po instalaci je vypnuté. **S bezdrátovým adaptérem ho nech vypnuté.** |
 | Když nejedeš podle navigace | Hodiny a datum, Jen hodiny, Co hraje, Okno auta. Po instalaci platí Okno auta, tedy bez hodin. |
-| Když jedeš podle navigace v iPhonu | Mapa, Mapa a co hraje, Hodiny. Po instalaci platí Mapa. |
+| Když jedeš podle navigace v iPhonu | Mapa, Mapa a co hraje, Hodiny. Po instalaci platí Mapa. **Známá vada:** s volbou Mapa a co hraje má mapa po stranách ostré okraje a černou mezeru. Oprava přijde v další verzi. |
 | Záběr mapy | Blízké okolí, Širší okolí. Změní se, až iPhone odpojíš a připojíš. **Nech Blízké okolí.** Se širším v 0.6.0 mapa za jízdy zmizela. Oprava v autě ještě neběžela. |
 | Pozadí za hodinami | Hory, Žádné |
 | Barva hodin a textu | Čtyři barvy |
 
 ![Mezi budíky](img/budiky.png "Nastavení Mezi budíky")
 
+### Vzhled auta
+
+V Nastavení otevři **Vzhled auta** a ťukni na svůj model: V60, S60, V90, S90, XC60 nebo XC90. Změní se kresba na úvodní stránce i v dlaždici. Na ničem jiném to nezáleží, s jiným modelem vyber ten nejpodobnější. **Základní** je obecná kresba, kterou aplikace ukazuje po instalaci.
+
+Tlačítko **Pozadí** vlevo nahoře nad autem mění, co je za ním: Hory, Černá, Studio, Polární záře. Každé ťuknutí ukáže další.
+
+![Vzhled auta](img/vzhled.png "Vzhled auta")
+
+Místo kresby můžeš mít **vlastní obrázek**:
+
+1. Připrav obrázek auta šikmo zepředu, přídí doleva, s průhledným pozadím. Ořízni ho těsně kolem auta.
+2. Ulož ho jako PNG pod názvem `auto.png`, široký 660 bodů. Větší než 1320 × 580 bodů nebo 1 MB aplikace nevezme.
+3. Zkopíruj ho na flashku přímo, ne do složky. Flashku zapoj do auta.
+4. Na stránce Vzhled auta přepni vpravo nahoře na **Vlastní obrázek** a ťukni na **Načíst z flashky**. Pak ji můžeš vytáhnout.
+
+Dokud platí vlastní obrázek, model se nevolí. Zpátky ke kresbě vede tlačítko **Původní auto**. Když aplikace při načítání obrázku skončí, příště ho sama vypne a na téhle stránce nabídne **Zkusit znovu**. Použij jen obrázek, na který máš právo. Aplikace ho nikam neposílá.
+
 ### Zkoušky
 
-Tlačítko **Zkoušky** v Nastavení vede na věci, které nejsou hotové. **Nech je vypnuté**, dokud tě o ně nepožádáme. Nejvíc to platí pro **Mapu mezi budíky počítá videočip** a **Otevřít po nastartování auta**.
+Tlačítko **Zkoušky** v Nastavení vede na věci, které nejsou hotové. **Nech je vypnuté**, dokud tě o ně nepožádáme. Nejvíc to platí pro **Mapu mezi budíky počítá videočip** a **Otevřít po nastartování auta**. **Mapa i přes bezdrátový adaptér** je jen pro bod 28 v seznamu zkoušek.
 
 ### Pneumatiky
 
@@ -132,31 +154,46 @@ Když auto posílá tlaky, ukážou se po ťuknutí na auto na úvodní stránce
 
 ## 7. Když se něco pokazí
 
+Za jízdy nic neřeš. Nejdřív zastav na bezpečném místě. Pak jdi po řadě a přestaň, jakmile je displej v pořádku:
+
+| Krok | Co o něm víme |
+|---|---|
+| **1. Odpoj iPhone** a flashku. | Ve V60 to vrátilo správnou velikost CarPlay. |
+| **2. Restartuj displej:** podrž tlačítko Domů pod obrazovkou, dokud nezhasne a neukáže se logo Volvo. | Postup uvádí Volvo v návodu k autu. Aplikace si zvětšení drží jen v paměti, restart ho má vrátit. |
+| **3. Aplikaci už neotvírej a odinstaluj ji** podle kapitoly 8. | V jednom V60 s IHU 3.2 odebrání dřívější verze této aplikace fungovalo. **S verzí 0.7.0 jsme ho ještě nezkoušeli.** |
+| **4. Displej se restartuje pořád dokola?** Nech iPhone odpojený a aplikaci neotvírej. Když displej vydrží zapnutý, hned ji odinstaluj. | Podle kódu se aplikace po instalaci sama nespouští, dokud nezapneš Otevřít po nastartování auta. V autě to vyzkoušené nemáme. |
+| **5. Nepomohlo nic z toho?** Napiš hned do [Issues](../../../issues/new/choose) a nic dalšího neinstaluj. Poslední možnosti jsou tovární nastavení (Nastavení, Systém) a servis Volvo. | Tovární nastavení smaže tvoje osobní údaje. **Nevíme, jestli odstraní i aplikaci.** Servis může být placený. |
+
+### Jednotlivé potíže
+
 | Co se děje | Co udělat |
 |---|---|
 | CarPlay je malý nebo oříznutý | Odpoj iPhone a znovu ho připoj. Když to nepomůže, restartuj displej bez iPhonu a otevři nejdřív aplikaci. |
-| CarPlay se s bezdrátovým adaptérem nenačte | Vypni okno mezi budíky, adaptér odpoj a znovu zapoj. Když to nepomůže, zkus kabel a napiš nám typ adaptéru. Kde návod říká odpojit iPhone, odpoj adaptér. |
-| Obraz zamrzl nebo je černý | Odpoj iPhone. Když to nepomůže, restartuj displej: podrž tlačítko Domů pod obrazovkou, dokud nezhasne. |
-| Couvací kamera se neukázala nebo se zasekla | Aplikaci přestaň používat a odinstaluj ji. Napiš nám. |
+| CarPlay se s bezdrátovým adaptérem nenačte | Vypni okno mezi budíky, adaptér odpoj a znovu zapoj. Když to nepomůže, zkus kabel a typ adaptéru napiš do hlášení. Kde návod říká odpojit iPhone, odpoj adaptér. |
+| Obraz zamrzl nebo je černý | Kroky 1 a 2 nahoře. |
+| Couvací kamera se neukázala nebo se zasekla | Aplikaci přestaň používat, odinstaluj ji a napiš hned do [Issues](../../../issues/new/choose). |
+| Mapa mezi budíky má ostré okraje a po stranách černou mezeru | Známá vada volby Mapa a co hraje, hlásit ji nemusíš. S volbou Mapa by se to dít nemělo. |
 | Mapa mezi budíky zmizela | Odpoj a připoj iPhone. Když mizí pořád, okno mezi budíky vypni. |
-| Aplikace píše, že s verzí CarPlay v tomhle autě neumí pracovat | Nic v autě nezměnila. Vyfoť číslo, které ukazuje, pošli nám ho a aplikaci odinstaluj. |
-| Homebrew soubor nevidí | Zkontroluj, že je flashka FAT32 a soubor má celé původní jméno s koncovkou `.vbf`. |
-| Displej se restartuje pořád dokola | Odpoj iPhone i flashku a napiš nám. Nic dalšího neinstaluj. |
-
-Za jízdy nic z toho neřeš. Nejdřív zastav na bezpečném místě.
+| Aplikace píše, že s verzí CarPlay v tomhle autě neumí pracovat | Nic v autě nezměnila. Číslo, které ukazuje, napiš do hlášení a aplikaci odinstaluj. |
+| Homebrew soubor nevidí | Zkontroluj, že je flashka FAT32 a soubor má celé jméno `CarPlayT_v0.7.0.vbf`. |
+| Displej se restartoval | Aplikaci odinstaluj a napiš hned do [Issues](../../../issues/new/choose). Když se restartuje dokola, krok 4 nahoře. |
 
 ## 8. Jak aplikaci odinstalovat
 
 1. Odpoj iPhone a aplikaci zavři.
 2. Otevři **Homebrew**, ťukni na **Apps** a potom na **Manage**.
 3. Najdi **CarPlay TEST** a odinstaluj ho.
-4. Restartuj displej bez iPhonu. Pak iPhone připoj. Poběží původní CarPlay z auta.
+4. Restartuj displej bez iPhonu. Pak iPhone připoj. Má běžet původní CarPlay z auta.
+
+Když aplikace v seznamu zůstane, restartuj displej a podívej se znovu. Homebrew ji někdy odebere až po restartu.
+
+> **Co je ověřené:** v jednom V60 s IHU 3.2 odebrání dřívější verze této aplikace fungovalo. Totéž píšou autoři Homebrew o svém autě. S CarPlay TEST 0.7.0 jsme ho ještě nezkoušeli. Když to zkusíš, napiš nám, jak to dopadlo.
 
 Aplikace je udělaná tak, aby neměnila soubory ani nastavení auta. Větší obraz drží jen v paměti, restart ho vrátí.
 
 ## 9. Jak nám dát vědět
 
-Projdi seznam **[Co vyzkoušet](co-vyzkouset.md)**. Pak vyplň krátké hlášení na GitHubu: **[Issues](../../../issues/new/choose)**. Když účet na GitHubu nemáš, zkopíruj text ze souboru [HLASENI.txt](HLASENI.txt), vyplň ho a pošli zprávou tomu, kdo ti aplikaci dal. Přidej fotku, když je co vidět. Nejvíc pomůže čas, kdy se to stalo.
+Projdi seznam **[Co vyzkoušet](co-vyzkouset.md)**. Pak vyplň krátké hlášení na GitHubu: **[Issues](../../../issues/new/choose)**. Když ti aplikaci někdo dal a účet na GitHubu nemáš, vyplň [HLASENI.txt](HLASENI.txt) a pošli ho jemu. Přidej fotku, když je co vidět. Nejvíc pomůže čas, kdy se to stalo.
 
 > **Hlášení na GitHubu vidí každý.** Nedávej do něj SPZ, VIN, adresu, polohu, jména ani záznam z flashky. Napiš jen, že záznam máš.
 
@@ -176,4 +213,4 @@ Až tě o záznam požádáme, napíšeme ti i soukromou cestu, jak ho poslat. N
 
 ## 10. Licence
 
-Aplikace je zdarma. Prosíme, neprodávej ji. Licence je GPL-2.0. Úplný zdrojový kód zveřejníme spolu s aplikací.
+Aplikace je zdarma. Prosíme, neprodávej ji. Licence je GPL-2.0. Úplný zdrojový kód je v tomhle repozitáři.

@@ -4,7 +4,7 @@ REPORT: CarPlay TEST
 App version:
 Car and year:
 Display behind the wheel (8" / 12.3"):
-Sensus version (3.0 / 3.2 / I do not know):
+IHU version of the head unit (3.0 / 3.2 / I do not know):
 Number of the CarPlay program, if the app showed one:
 Does the Driver display page say that the map does not work with this car's CarPlay version (yes / no):
 iPhone and iOS version:
