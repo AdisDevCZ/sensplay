@@ -23,6 +23,7 @@ Stalo se to jednou, nebo pokaždé:
 Pomohlo něco (odpojení iPhonu, restart):
 
 Přikládám fotku: ano/ne
-Mám uložený záznam: ano/ne (pošli ho, až tě požádáme)
+Mám uložený záznam: ano/ne (nahraj ho, viz níž)
 
-Na fotkách zakryj SPZ, adresu a jména. Záznam posílej jen soukromě.
+Na fotkách zakryj SPZ, adresu a jména. Záznam posílej jen přes tenhle soukromý formulář (Google chce přihlášení):
+(link removed)

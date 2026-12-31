@@ -195,13 +195,14 @@ Aplikace je udělaná tak, aby neměnila soubory ani nastavení auta. Větší o
 
 Projdi seznam **[Co vyzkoušet](co-vyzkouset.md)**. Pak vyplň krátké hlášení na GitHubu: **[Issues](../../../issues/new/choose)**. Když ti aplikaci někdo dal a účet na GitHubu nemáš, vyplň [HLASENI.txt](HLASENI.txt) a pošli ho jemu. Přidej fotku, když je co vidět. Nejvíc pomůže čas, kdy se to stalo.
 
-> **Hlášení na GitHubu vidí každý.** Nedávej do něj SPZ, VIN, adresu, polohu, jména ani záznam z flashky. Napiš jen, že záznam máš.
+> **Hlášení na GitHubu vidí každý.** Nedávej do něj SPZ, VIN, adresu, polohu, jména ani záznam z flashky. Záznamy a fotky, které nemají být veřejné, posílej přes soukromý formulář.
 
-**Kdy uložit záznam:** když se něco pokazilo. **Pošli ho, až když tě o něj požádáme.**
+**Kdy uložit a poslat záznam:** když se něco pokazilo.
 
 1. Odpoj iPhone a zapoj prázdnou flashku.
 2. V aplikaci otevři **Nastavení** a u záznamu ťukni na **Uložit**. Počkej na **Uloženo na flashku**. Stránka napíše i jméno složky.
-3. Složku `CarPlayV60-zaznam` si nech v počítači. Než ji pošleš, zabal ji do jednoho souboru ZIP.
+3. V počítači zabal složku `CarPlayV60-zaznam` do jednoho souboru ZIP.
+4. Nahraj ho do soukromého formuláře a napiš tam stejnou přezdívku jako v hlášení. Google tu chce přihlášení a můžeme vidět účet, ze kterého nahráváš.
 
 Záznam ulož co nejdřív. Aplikace si pamatuje jen poslední tři spuštění.
 
@@ -209,7 +210,7 @@ Záznam ulož co nejdřív. Aplikace si pamatuje jen poslední tři spuštění.
 
 > Volbu **Přidat k záznamu zápisky auta** ve Zkouškách nech vypnutou. Přidala by soubory `restart-`, které píše auto. Může v nich být jeho číslo nebo názvy připojených telefonů.
 
-Až tě o záznam požádáme, napíšeme ti i soukromou cestu, jak ho poslat. Nedávej ho na GitHub, na fórum ani do skupiny. Na fotkách zakryj SPZ, adresu a jména.
+Záznam nedávej na GitHub, na fórum ani do skupiny. Na fotkách zakryj SPZ, adresu a jména.
 
 ## 10. Licence
 

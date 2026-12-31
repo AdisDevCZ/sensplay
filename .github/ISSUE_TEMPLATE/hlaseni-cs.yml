@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **Tohle hlášení uvidí každý na internetu.** Nepiš sem a nefoť SPZ, VIN, adresu, polohu ani jména.
-        Záznam z flashky nepřikládej. Stačí napsat, že ho máš, a domluvíme se.
+        Záznam z flashky nepřikládej. Nahraj ho do soukromého formuláře a jako přezdívku napiš své jméno na GitHubu. Google tam chce přihlášení.
         Pokud se neukázala couvací kamera, aplikaci hned přestaň používat.
   - type: input
     id: verze

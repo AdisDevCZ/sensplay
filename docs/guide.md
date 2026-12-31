@@ -195,13 +195,14 @@ The app is made not to change any of the car's files or settings. The larger pic
 
 Go through the list **[What to try](what-to-try.md)**. Then fill in the short report on GitHub: **[Issues](../../../issues/new/choose)**. If somebody gave you the app and you have no GitHub account, fill in [REPORT.txt](REPORT.txt) and send it to them. Add a photo if there is something to see. The time when it happened helps the most.
 
-> **Everyone can see a report on GitHub.** Do not put number plates, the VIN, addresses, locations, names or the log from the USB stick in it. Just say that you have the log.
+> **Everyone can see a report on GitHub.** Do not put number plates, the VIN, addresses, locations, names or the log from the USB stick in it. Logs, and photos that should not be public, go through the private upload form.
 
-**When to save the log:** when something went wrong. **Send it only when we ask for it.**
+**When to save and send the log:** when something went wrong.
 
 1. Unplug the iPhone and plug in an empty USB stick.
 2. In the app open **Settings** and tap **Save** beside the log. Wait for **Saved to the USB stick**. The page also names the folder.
-3. Keep the folder `CarPlayV60-zaznam` on your computer. Before you send it, pack it into one ZIP file.
+3. On your computer pack the folder `CarPlayV60-zaznam` into one ZIP file.
+4. Upload it to the private upload form and write the same nickname there as in your report. Google asks you to sign in for this, and we may see the account you upload from.
 
 Save the log as soon as you can. The app keeps only its last three runs.
 
@@ -209,7 +210,7 @@ Save the log as soon as you can. The app keeps only its last three runs.
 
 > Leave **Add the car's own notes to the log** in the trials off. It would add files named `restart-`, which the car writes. They may contain its number or the names of connected phones.
 
-When we ask for the log, we will also tell you how to send it privately. Do not post it on GitHub, on a forum or in a group. Cover number plates, addresses and names in photos.
+Do not post the log on GitHub, on a forum or in a group. Cover number plates, addresses and names in photos.
 
 ## 10. Licence
 

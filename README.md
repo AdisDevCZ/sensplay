@@ -11,7 +11,7 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 </p>
 
 > [!IMPORTANT]
-> **This is a test version for a few people.** Version 0.7.0 has run in one car, a V60 with IHU 3.2, and only while parked. Nobody has tried a longer drive with it yet. The source code is here. There is no installation file in [Releases](../../releases) yet.
+> **This is a test version for a few people.** Version 0.7.0 has run in one car, a V60 with IHU 3.2, and only while parked. Nobody has tried a longer drive with it yet. The source code is here. The installation file will be added to [Releases](../../releases) once five testers have tried the app without a serious fault.
 
 > [!CAUTION]
 > Installing unofficial software can damage your car's display unit. There is no warranty and you use it entirely at your own risk.
@@ -106,7 +106,7 @@ Changes are in the [changelog](CHANGELOG.md).
 
 Use [Issues](../../issues/new/choose), in English or Czech. Hearing that everything works helps too.
 
-**Issues are meant to be public.** Leave out number plates, the VIN, addresses, locations and names, and do not attach the log from the USB stick.
+**Issues are meant to be public.** Leave out number plates, the VIN, addresses, locations and names, and do not attach the log from the USB stick. Logs and private photos go through the private upload form. Google asks you to sign in for it.
 
 ## How it works
 
@@ -147,7 +147,7 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-**Tohle je zkušební verze pro pár lidí.** Verze 0.7.0 běžela v jednom autě, ve V60 s jednotkou IHU 3.2, a to jen ve stoje. Delší jízdu s ní zatím nikdo nevyzkoušel. Zdrojový kód je tady, soubor k instalaci v [Releases](../../releases) zatím není.
+**Tohle je zkušební verze pro pár lidí.** Verze 0.7.0 běžela v jednom autě, ve V60 s jednotkou IHU 3.2, a to jen ve stoje. Delší jízdu s ní zatím nikdo nevyzkoušel. Zdrojový kód je tady, soubor k instalaci přidáme do [Releases](../../releases), až aplikaci vyzkouší pět testerů bez vážné chyby.
 
 **Je bez záruky a na vlastní riziko.** Neoficiální program může displej auta poškodit. Aplikace není od Volva ani od Applu.
 
@@ -197,7 +197,7 @@ Jen v jednom autě, V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", dne 31. 
 
 * [Návod pro testery](docs/navod.md) a seznam [Co vyzkoušet](docs/co-vyzkouset.md).
 * Dotazy a hlášení patří do [Issues](../../issues/new/choose). Můžeš česky.
-* **Hlášení mají být veřejná.** Nepiš do nich SPZ, VIN, adresu, polohu ani jména a nepřikládej záznam z flashky.
+* **Hlášení mají být veřejná.** Nepiš do nich SPZ, VIN, adresu, polohu ani jména a nepřikládej záznam z flashky. Záznamy a soukromé fotky nahraj do soukromého formuláře, Google u něj chce přihlášení.
 * Jak aplikaci sestavit ze zdroje, je anglicky v [build.md](docs/build.md).
 
 Projekt vzniká s pomocí umělé inteligence Claude. Ta také odpovídá na řadu dotazů a hlášení.
