@@ -1,0 +1,86 @@
+name: "Test report (English)"
+description: "Something does not work, or everything is fine"
+title: "[TEST] "
+labels: ["test report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone on the internet can see this report.** Do not write or show number plates, the VIN, addresses, locations or names.
+        Do not attach the log from the USB stick. Just say that you have it, and we will arrange the rest.
+        If the reversing camera did not appear, stop using the app at once.
+  - type: input
+    id: verze
+    attributes:
+      label: "App version"
+      description: "For example 0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: auto
+    attributes:
+      label: "Car and year"
+      description: "For example XC60, 2020"
+    validations:
+      required: true
+  - type: dropdown
+    id: displej
+    attributes:
+      label: "Display behind the wheel"
+      options:
+        - "12.3\" (large)"
+        - "8\" (smaller)"
+        - "I do not know"
+    validations:
+      required: true
+  - type: input
+    id: iphone
+    attributes:
+      label: "iPhone and iOS version"
+  - type: input
+    id: cisla
+    attributes:
+      label: "Numbers from the list What to try that do not work"
+      description: "If everything is fine, write: all fine"
+    validations:
+      required: true
+  - type: textarea
+    id: co
+    attributes:
+      label: "What happened, and what you did just before"
+      description: "If there is something to see, drop a photo here. Cover personal details in it first."
+  - type: input
+    id: kdy
+    attributes:
+      label: "Time by the car's clock, roughly"
+      description: "No need for the date or the place"
+  - type: dropdown
+    id: jizda
+    attributes:
+      label: "The car was"
+      options:
+        - "parked"
+        - "moving"
+  - type: dropdown
+    id: casto
+    attributes:
+      label: "How often"
+      options:
+        - "once"
+        - "sometimes"
+        - "every time"
+  - type: dropdown
+    id: zaznam
+    attributes:
+      label: "Do you have a saved log on a USB stick?"
+      description: "Do not put it here, it is private"
+      options:
+        - "yes"
+        - "no"
+  - type: checkboxes
+    id: soukromi
+    attributes:
+      label: "Privacy"
+      options:
+        - label: "There is no number plate, VIN, address, location or name in the text or photos"
+          required: true

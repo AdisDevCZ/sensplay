@@ -1,0 +1,28 @@
+name: "Question or idea / Dotaz nebo nápad"
+description: "Will it work in my car? Could it do this? / Půjde to v mém autě? Umělo by to tohle?"
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is meant to be public.** Leave out number plates, the VIN, addresses, locations and names.
+        **Tohle má být veřejné.** Nepiš sem SPZ, VIN, adresu, polohu ani jména.
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question or idea / Dotaz nebo nápad"
+      description: "English or Czech / Anglicky nebo česky"
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: "Car and year / Auto a rok"
+      description: "Only if it matters. For example XC60, 2020 / Jen když na tom záleží. Třeba XC60, 2020"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Privacy / Soukromí"
+      options:
+        - label: "There is no personal data in the text or photos / V textu ani na fotkách nejsou osobní údaje"
+          required: true

@@ -1,0 +1,24 @@
+REPORT: CarPlay TEST
+(copy, fill in what you know, and send it to the person who gave you the app)
+
+App version:
+Car and year:
+Display behind the wheel (8" / 12.3"):
+iPhone and iOS version:
+
+What works (numbers from the list):
+What does not work (numbers from the list):
+What I have not tried:
+
+IF SOMETHING WENT WRONG
+What happened:
+What I did just before:
+Date and time (roughly is fine):
+Was the car parked or moving:
+Did it happen once or every time:
+Did anything help (unplugging the iPhone, a restart):
+
+Photo attached: yes/no
+I have a saved log: yes/no (send it when we ask)
+
+Cover number plates, addresses and names in photos. Send the log privately only.

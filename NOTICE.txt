@@ -1,0 +1,44 @@
+This repository holds only texts so far. The notice below belongs to the app's source code as of version 0.6.0 and is here so that everyone whose
+work the app stands on is named from the start. It will be brought up to date with the code of 0.7.0. The files it points to (qml/licence, GPL-2.0.txt,
+openihu.txt, carplay-core.txt and source files) come with the code. The text of GPL 2 is in LICENSE.
+
+CarPlay V60 | Personal, noncommercial project
+A changed copy of CarPlay Full 0.6.16 by nis057489 (https://github.com/nis057489/Sensus_Fullscreen_Carplay, commit 112f550), on CarPlay Core
+(https://github.com/nis057489/Sensus-CarPlay-Core, commit 3af7ee7). Changed in December 2026: name, IDs and icon (0.1.0); the page, the car's values, touches, the hole for a button and saving the log (0.3.0); a new home page, a clock between the dials and the camera's end (0.5.0).
+How the car's values are read comes from Glance by hex (https://github.com/hex/sensus-glance, MIT): see qml/licence/glance.txt.
+0.6.0: where the car's CarPlay program keeps the playing song, the shape of that record, the place of the line on the driver display and the delay of a title were found by
+mortymortmort for an IHU 3.0 (Nordlys, https://github.com/mortymortmort/Nordlys, branch more-fps, src/view/song.c, GPL 2); song.c and strip.c are written anew on that.
+boot.c, boot.h and start/ are changed copies of Nordlys's src/view/boot.c, boot.h and src/start/ (GPL 2), Copyright (C) 2026 mortymortmort. The sleeping line of the manifest is
+klusekP's way (SensusCarPlay; none of its GPL 3 code is here), asking QtArbiter for an app is from SPAppstore by aaayd. That the wheel's keys come as Qt keys is from SensusCarPlay's notes.
+The choice of what the driver display's map comes with (dim_show, the addresses without the turn card) is from ps-1985's fork of the core
+(https://github.com/ps-1985/Sensus-CarPlay-Core, commit 4b60ce6, GPL 2), changed.
+The cause of the lost touches was found by sanchoo1 (https://github.com/sanchoo1/volvo-sensus-lab).
+The typeface is Figtree (SIL Open Font License 1.1, renamed cuts): see qml/licence/figtree-OFL.txt.
+Tester edition, changed in December 2026: the app's name, its icon and the pictures of the car. The car in this source, the outline from above and the icon are this project's own drawings, GPL 2.
+What follows is the notice of CarPlay Full.
+
+CarPlay Full | Personal, noncommercial project
+A changed copy of Lysview (https://github.com/Lystic317/lysviewv2.0), cut down to CarPlay in full view. Changed by nis057489 in December 2026.
+Experimental. Not affiliated with Volvo or Apple.
+
+Copyright (C) 2026 Zephyre195
+Copyright (C) 2026 aaayd (https://github.com/aaayd): the window, log, H.264, video decoder and drawing code come from
+SensusAuto 0.1.0-beta and SensusMirror 0.2.2-beta (https://github.com/aaayd/SPAppstore-Repo, branch beta).
+The iPhone's map on the driver display comes from Lysview 2.0 (https://github.com/Zephyre195/lysviewv2.0) by Zephyre195. It is decoded with FFmpeg's
+H.264 decoder: GNU Lesser General Public License 2.1 or later, see carplay-core.txt.
+
+This program is free software: GNU General Public License version 2, see GPL-2.0.txt. It comes without any warranty.
+Its source code goes with every copy, or is offered where the copy came from.
+
+The small runtime and CE build tools are by X119 and OpenIHU contributors: see openihu.txt (MIT).
+Credit to sls13n for Sensus Qt interface research (MIT).
+From alew3's Sensus-CarPlay-Core (GPL-2.0), adapted: note_on(), carplay_crashed(), map_end(), the later look for the ring, and no writing to the stick beside an iPhone.
+The number of the menu's service in its calls: ZsomborRajki's iPlayView (GPL-2.0). Clearing a request to show the map as the iPhone goes: ppftt (GPL-2.0).
+Where the unit keeps its own notes of restarts: Enzo's Logs to USB (https://github.com/Enzo-Amorim/sensus-apps, MIT).
+OpenIHU also showed that CarPlay can fill a Sensus screen, and what size in millimetres it needs.
+
+No vehicle software, CarPlay implementation or Qt libraries are included.
+
+The larger picture for the driver display's map (thirds_off in core/convert.c, fit in core/display.c, the stories mapfarthrough and the larger test recording)
+is this project's own work, GPL 2 as the core. That an app draws its map to a scale in points
+is a finding from luka-dev/mib2q-carplay-rgi (GPL 3): only the finding is used, no code of it.

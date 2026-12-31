@@ -1,0 +1,86 @@
+name: "Hlášení z testování (česky)"
+description: "Něco nefunguje, nebo je všechno v pořádku"
+title: "[TEST] "
+labels: ["test report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tohle hlášení uvidí každý na internetu.** Nepiš sem a nefoť SPZ, VIN, adresu, polohu ani jména.
+        Záznam z flashky nepřikládej. Stačí napsat, že ho máš, a domluvíme se.
+        Pokud se neukázala couvací kamera, aplikaci hned přestaň používat.
+  - type: input
+    id: verze
+    attributes:
+      label: "Verze aplikace"
+      description: "Třeba 0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: auto
+    attributes:
+      label: "Auto a rok"
+      description: "Třeba XC60, 2020"
+    validations:
+      required: true
+  - type: dropdown
+    id: displej
+    attributes:
+      label: "Displej za volantem"
+      options:
+        - "12,3\" (velký)"
+        - "8\" (menší)"
+        - "Nevím"
+    validations:
+      required: true
+  - type: input
+    id: iphone
+    attributes:
+      label: "iPhone a verze iOS"
+  - type: input
+    id: cisla
+    attributes:
+      label: "Čísla ze seznamu Co vyzkoušet, která nefungují"
+      description: "Když je všechno v pořádku, napiš: vše v pořádku"
+    validations:
+      required: true
+  - type: textarea
+    id: co
+    attributes:
+      label: "Co se stalo a co jsi dělal(a) těsně předtím"
+      description: "Když je co vidět, přetáhni sem fotku. Nejdřív na ní zakryj osobní údaje."
+  - type: input
+    id: kdy
+    attributes:
+      label: "Čas podle auta, stačí přibližně"
+      description: "Datum a místo psát nemusíš"
+  - type: dropdown
+    id: jizda
+    attributes:
+      label: "Auto"
+      options:
+        - "stálo"
+        - "jelo"
+  - type: dropdown
+    id: casto
+    attributes:
+      label: "Jak často"
+      options:
+        - "jednou"
+        - "občas"
+        - "pokaždé"
+  - type: dropdown
+    id: zaznam
+    attributes:
+      label: "Máš uložený záznam z flashky?"
+      description: "Sem ho nedávej, je soukromý"
+      options:
+        - "ano"
+        - "ne"
+  - type: checkboxes
+    id: soukromi
+    attributes:
+      label: "Soukromí"
+      options:
+        - label: "V textu ani na fotkách není SPZ, VIN, adresa, poloha ani jména"
+          required: true
