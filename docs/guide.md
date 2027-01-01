@@ -58,6 +58,16 @@ The model does not matter. What decides is the head unit, the version of the car
 
 ## 3. Installing
 
+There are two ways. In both, first uninstall any other app for large CarPlay and unplug the iPhone.
+
+**Through Homebrew, with internet in the car.** New, and nobody has tried it in a car yet.
+
+1. Open **Homebrew**, tap **Repositories**, then **Add repository** and type `AdisDevCZ/sensplay`.
+2. Tap **Apps**, open **SensPlay** and install it. If SensPlay is installed already, Homebrew offers an update only when ours is newer.
+3. From then on Homebrew offers each new version with an **Update** button. A new version can take a few minutes to appear. If you installed from a USB stick, adding the repository is enough to get updates, do not uninstall anything.
+
+**From a USB stick**
+
 1. If the car already has another app for large CarPlay (CarPlay Full, Lysview or similar), uninstall it. Two of them get in each other's way.
 2. Make a folder on the stick, for example `carplay`, and copy `SensPlay_v0.8.0.vbf` into it. It has to be in a folder, or the car may offer it as an update of its own. Decline such an offer.
 3. Unplug the iPhone from the car. **If you have SensPlay 0.7.2**, close it and do not uninstall it, so that your settings stay. They did in the V60. Coming from CarPlay TEST 0.7.0 the settings are lost in any case, because Homebrew takes the new name for another app.

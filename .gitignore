@@ -1,6 +1,8 @@
 build/
 __pycache__/
 *.vbf
+# the packages that Homebrew downloads
+!/packages/*.vbf
 *.log
 CarPlayV60-zaznam/
 .DS_Store

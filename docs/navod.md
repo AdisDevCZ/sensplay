@@ -60,6 +60,16 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 
 ## 3. Instalace
 
+Jsou dvě cesty. U obou nejdřív odinstaluj jinou aplikaci pro velký CarPlay a odpoj iPhone.
+
+**Přes Homebrew, s internetem v autě.** Je to nové a v autě to zatím nikdo nezkoušel.
+
+1. Otevři **Homebrew**, ťukni na **Repositories**, potom na **Add repository** a napiš `AdisDevCZ/sensplay`.
+2. Ťukni na **Apps**, otevři **SensPlay** a nainstaluj ho. Když už SensPlay v autě máš, Homebrew nabídne aktualizaci, jen když je naše verze novější.
+3. Od té chvíle Homebrew každou novou verzi nabídne tlačítkem **Update**. Může se objevit až po několika minutách. Když jsi instaloval z flashky, k aktualizacím stačí přidat repozitář, nic neodinstalovávej.
+
+**Z flashky**
+
 1. Když už máš v autě jinou aplikaci pro velký CarPlay (CarPlay Full, Lysview a podobné), odinstaluj ji. Dvě takové vedle sebe se ruší.
 2. Na flashce vytvoř složku, třeba `carplay`, a soubor `SensPlay_v0.8.0.vbf` do ní zkopíruj. Musí být ve složce, jinak ho může auto samo nabídnout jako svou aktualizaci. Takovou nabídku odmítni.
 3. Odpoj iPhone od auta. **Když máš SensPlay 0.7.2**, zavři ho a neodinstalovávej, ať zůstane nastavení. Ve V60 zůstalo. Při přechodu z CarPlay TEST 0.7.0 se nastavení ztratí vždycky, Homebrew bere nové jméno jako jinou aplikaci.

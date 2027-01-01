@@ -2,7 +2,7 @@ name: Build and test the pages
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "docs/**", ".github/ISSUE_TEMPLATE/**"]
+    paths-ignore: ["**.md", "docs/**", "packages/**", "images/**", "pages/**", "spappstore.json", ".gitignore", ".github/ISSUE_TEMPLATE/**"]
   pull_request:
   workflow_dispatch:
 permissions:

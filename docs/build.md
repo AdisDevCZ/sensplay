@@ -5,7 +5,7 @@ This makes the package for the car on your own computer. You need Python 3.9 or 
 ## Build
 
 ```sh
-git clone https://github.com/belikadam-svg/sensplay
+git clone https://github.com/AdisDevCZ/sensplay
 cd sensplay
 pip install ziglang==0.17.1 pillow
 python tools/get-build-tools.py

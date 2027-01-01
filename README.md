@@ -21,6 +21,12 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 > [!CAUTION]
 > Installing unofficial software can damage your car's display unit. There is no warranty and you use it entirely at your own risk.
 
+## Install and update through Homebrew
+
+SensPlay has a repository for Homebrew (SPAppstore), so the car can download it and offer new versions by itself. In the car, with internet: **Repositories**, **Add repository**, type `AdisDevCZ/sensplay`. SensPlay is then under **Apps**.
+
+When we publish a new version, Homebrew shows an **Update** button. Your settings stay. This way is new and nobody has tried it in a car yet. If it does not work, use the [USB stick](docs/guide.md#3-installing).
+
 ## Known faults of 0.8.0
 
 From the first use in a car, one V60 with IHU 3.2 and a cable:
@@ -141,7 +147,7 @@ No dates are promised, and the order and the content can change.
 * If the app does not know your car, you can report it straight from the app.
 * CarPlay on the whole screen every time you open it.
 * The map decoded by the car's video chip from the start, once that has proved safe and reliable.
-* Installing straight from the Homebrew store.
+* A place in the list that Homebrew comes with, so that nobody has to add our repository.
 
 **Being looked into:** a faster start.
 
@@ -211,6 +217,12 @@ Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prost
 
 > [!CAUTION]
 > **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčina není známá. Aplikace adaptér předem spolehlivě nepozná, proto jen varuje.
+
+### Instalace a aktualizace přes Homebrew
+
+SensPlay má repozitář pro Homebrew (SPAppstore), takže ho auto umí samo stáhnout a nabídnout novou verzi. V autě s internetem: **Repositories**, **Add repository** a napiš `AdisDevCZ/sensplay`. SensPlay pak najdeš v záložce **Apps**.
+
+Když vydáme novou verzi, Homebrew ukáže tlačítko **Update**. Nastavení zůstane. Tahle cesta je nová a v autě ji zatím nikdo nezkoušel. Kdyby nefungovala, použij [flashku](docs/navod.md#3-instalace).
 
 ### Známé vady 0.8.0
 
@@ -300,7 +312,7 @@ Termíny neslibujeme a pořadí i obsah se můžou změnit.
 * Když aplikace tvoje auto nezná, půjde to nahlásit přímo z ní.
 * CarPlay přes celou obrazovku při každém otevření.
 * Mapa počítaná videočipem auta rovnou po instalaci, až se ukáže, že je to bezpečné a spolehlivé.
-* Instalace přímo z obchodu Homebrew.
+* Místo v seznamu, se kterým Homebrew přichází, aby náš repozitář nikdo nemusel přidávat.
 
 **Zkoumáme:** rychlejší start.
 
