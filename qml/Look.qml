@@ -40,13 +40,13 @@ Item {
         visible: page.shown === 1
         x: 20; y: 504; width: 708; height: 332; radius: 32 * skin.round; color: skin.card
         Say { objectName: "ownHelp"; x: 28; y: 16; width: 652; height: 150; color: skin.sub; font.pixelSize: 23; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 5
-              text: plane.w("Ulož obrázek svého auta jako auto.png přímo na flashku: PNG s průhledným pozadím, oříznutý těsně kolem auta, šířka 660 bodů, nejvýš 1 MB. Zapoj flashku a ťukni na Načíst. Potom ji můžeš vytáhnout.") }
+              text: plane.w("Ulož na flashku obrázek auta s názvem auto.png, ne do složky. Má to být PNG s průhledným pozadím, oříznuté těsně kolem auta, široké 660 pixelů, nejvýš 1 MB. Pak odpoj iPhone, zasuň flashku a ťukni na Načíst z flashky.") }
         Say { objectName: "ownSays"; x: 28; y: 172; width: 652; height: 60; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 2
-              text: plane.ownSaid === 1 ? (pictureShown.own ? plane.w("Obrázek je načtený.") : plane.w("Soubor se zkopíroval, ale nejde zobrazit. Zůstává původní auto."))
-                    : plane.ownSaid === -1 ? plane.w("Flashka tu není, zasuň ji.") : plane.ownSaid === -2 ? plane.w("Na flashce není soubor auto.png.")
-                    : plane.ownSaid === -3 ? plane.w("Soubor je větší než 1 MB.") : plane.ownSaid === -4 ? plane.w("Soubor není obrázek PNG.")
-                    : plane.ownSaid === -5 ? plane.w("Obrázek je větší než 1320 × 580 bodů.") : plane.ownSaid === -6 ? plane.w("Obrázek se nepodařilo uložit. Platí původní auto.")
-                    : plane.ownCar === 1 ? (pictureShown.ownBad ? plane.w("Uložený obrázek nejde zobrazit. Zůstává původní auto.") : plane.w("Ukazuje se tvůj obrázek. Model ani lak se k němu nevolí.")) : plane.ownKept === 1 ? plane.w("Obrázek je vypnutý, aplikace při něm skončila. Zkus ho znovu.") : plane.w("Ukazuje se původní auto.") }
+              text: plane.ownSaid === 1 ? (pictureShown.own ? plane.w("Obrázek je načtený.") : plane.w("Soubor se zkopíroval, ale obrázek nejde zobrazit. Zůstává původní auto."))
+                    : plane.ownSaid === -1 ? plane.w("Flashka není zasunutá. Odpoj iPhone a zasuň ji.") : plane.ownSaid === -2 ? plane.w("Na flashce není soubor auto.png.")
+                    : plane.ownSaid === -3 ? plane.w("Soubor je větší než 1 MB.") : plane.ownSaid === -4 ? plane.w("Soubor není ve formátu PNG.")
+                    : plane.ownSaid === -5 ? plane.w("Obrázek je větší než 1320 × 580 pixelů.") : plane.ownSaid === -6 ? plane.w("Obrázek se nepodařilo uložit. Zůstává původní auto.")
+                    : plane.ownCar === 1 ? (pictureShown.ownBad ? plane.w("Uložený obrázek nejde zobrazit, proto vidíš původní auto.") : plane.w("Ukazuje se tvůj obrázek. Model a barvu auta u něj vybrat nejde.")) : plane.ownKept === 1 ? plane.w("Aplikace při načítání obrázku spadla, proto je vypnutý. Můžeš ho zkusit znovu.") : plane.w("Ukazuje se původní auto.") }
         Press {
             objectName: "ownTake"; x: 28; y: 248; width: 300; height: 64; radius: 24
             kind: 1
@@ -57,7 +57,7 @@ Item {
             objectName: "ownDrop"; visible: plane.ownCar === 1; x: 380; y: 248; width: 300; height: 64; radius: 24
             kind: 1
             onTapped: plane.command(49, 0)
-            Say { anchors.centerIn: parent; text: plane.w("Původní auto"); weight: 5 }
+            Say { anchors.centerIn: parent; text: plane.w("Vrátit původní auto"); weight: 5 }
         }
         Press {
             objectName: "ownAgain"; visible: plane.ownCar !== 1 && plane.ownKept === 1; x: 380; y: 248; width: 300; height: 64; radius: 24
@@ -98,7 +98,7 @@ Item {
                     Rectangle { anchors.centerIn: parent; width: 68; height: 68; radius: 34; visible: parent.on; color: skin.card }
                     Rectangle { anchors.centerIn: parent; width: 58; height: 58; radius: 29; color: "#7b8087" }
                     Rectangle { anchors.centerIn: parent; width: 55; height: 55; radius: 27.5; color: P.paints[index].dot }
-                    MouseArea { anchors.fill: parent; onClicked: if (index !== plane.paint) plane.command(44, index) }
+                    Tap { anchors.fill: parent; onTapped: if (index !== plane.paint) plane.command(44, index) }
                 }
             }
         }

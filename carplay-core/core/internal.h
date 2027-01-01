@@ -95,6 +95,8 @@ void map_beat(u32 now, int session);                   /* on carplay.c's thread 
 void map_gone(void);
 void map_end(void);                                    /* the app ends */
 void map_was_on(int rate);
+void map_calm(void);                                    /* V60 0.8.1: the larger picture at 30 a second did not do: 15 */
+extern volatile int map_chip_failed;                   /* V60 0.8.1: the video chip did not do for the map, the processor decodes it until the next start */
 const u8 *map_own(void);                               /* V60: the app's own picture, while that is to be in the map's place (dim_own); 0: the map */
 u32 map_own_number(void);                             /* V60 0.7.0: counts the calls of dim_own() */
 int map_gap(void);                                     /* ms from one picture on the driver display to the next, at least */

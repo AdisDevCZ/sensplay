@@ -11,9 +11,11 @@ Item {
     Say { id: dateLine; objectName: "date"; x: 48; y: 46; text: plane.dateText; color: plane.dateInk; font.pixelSize: 30 }
     Say { objectName: "range"; visible: text !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
     Loader { objectName: "clockFace"; x: 50; y: 114; visible: plane.clock >= 0; source: "ClockFace.qml" }
-    MouseArea { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 180; y: 300; width: 568; height: 240; onClicked: plane.scr = "car" }
-    MouseArea { objectName: "toClock"; x: 0; y: 80; width: 640; height: 170; onClicked: plane.clockSheet = true }
-    MouseArea { objectName: "toSet"; x: 642; y: 10; width: 96; height: 96; onClicked: plane.scr = "set"; Image { x: 30; y: 30; source: "img/nastaveni.png" } }
+    Tap { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 180; y: 300; width: 568; height: 240; onTapped: plane.scr = "car" }
+    Tap { objectName: "toClock"; x: 0; y: 80; width: 640; height: 170; onTapped: plane.clockSheet = true }
+    Tap { objectName: "toSet"; x: 630; y: 20; width: 108; height: 100; onTapped: plane.scr = "set"      // 0.8.1: větší, níž pod lištou auta a při stisku je vidět
+          Rectangle { x: 22; y: 0; width: 76; height: 76; radius: 38; color: skin.down; visible: parent.pressed }
+          Image { x: 42; y: 20; source: "img/nastaveni.png" } }
 
     Press {
         objectName: "low"
@@ -30,18 +32,18 @@ Item {
 
     Repeater {
         model: ["carplay", "navigace", "hudba", "telefon", "budiky"]
-        MouseArea {
+        Tap {
             objectName: ["carplay", "app1", "app2", "app3", "map"][index]
             property bool ready: index === 0 ? plane.car === 2 : index === 4 || plane.canAsk
             x: 12 + 145 * index; y: 650; width: 144; height: 186
-            onClicked: { if (index === 0) plane.openCarPlay(); else if (index < 4) plane.openApp(index); else plane.dimTap() }
-            Rectangle { anchors.fill: parent; radius: 16; color: skin.faint; visible: parent.pressed && (parent.ready || index === 0) }
+            onTapped: { if (index === 0) plane.openCarPlay(); else if (index < 4) plane.openApp(index); else plane.dimTap() }
+            Rectangle { anchors.fill: parent; radius: 16; color: skin.down; visible: parent.pressed && (parent.ready || index === 0) }
             Image { objectName: "icon" + index; x: 43; y: 22; source: skin.now.n === 2 ? skin.now.icons + modelData + (index === 0 ? (parent.ready ? "-pripojeno.png" : "-ne.png") : parent.ready ? "-ano.png" : "-ne.png") : "" }
             Say { objectName: "name" + index; anchors.horizontalCenter: parent.horizontalCenter; y: 100; font.pixelSize: 25
                   text: index === 0 ? "CarPlay" : [plane.w("Navigace"), plane.w("Hudba"), plane.w("Telefon"), plane.w("Budíky")][index - 1]; color: !parent.ready ? skin.dim : index === 0 ? skin.accent : skin.text }
             Rectangle { objectName: index === 4 ? "mapOn" : ""; visible: index === 4 && plane.dimOn; anchors.horizontalCenter: parent.horizontalCenter; y: 146; width: plane.dialGuided === 2 ? 6 : 40; height: plane.dialGuided === 2 ? 6 : 4; radius: plane.dialGuided === 2 ? 3 : 2; color: skin.text }
         }
     }
-    MouseArea { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onClicked: plane.clockSheet = false }
+    Tap { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onTapped: plane.clockSheet = false }
     Loader { objectName: "clockSheet"; y: 326; active: plane.clockSheet; source: "ClockSheet.qml" }
 }

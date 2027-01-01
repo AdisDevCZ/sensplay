@@ -54,7 +54,7 @@ Item {
             Say {
                 objectName: "previewOwn"
                 visible: plane.dialIdle === 3
-                anchors.centerIn: parent; text: plane.w("okno auta"); font.pixelSize: 20; color: skin.dim
+                anchors.centerIn: parent; text: plane.w("původní displej"); font.pixelSize: 20; color: skin.dim
             }
         }
     }
@@ -67,10 +67,10 @@ Item {
                 id: line
                 property int which: index
                 property int now: which === 0 ? plane.dialIdle : which === 1 ? plane.dialGuided : plane.dimFar === 1 ? 1 : 0
-                property variant words: which === 0 ? [plane.w("Hodiny a datum"), plane.w("Jen hodiny"), plane.w("Co hraje"), plane.w("Okno auta")] : which === 1 ? [plane.w("Mapa"), plane.w("Mapa a co hraje"), plane.w("Hodiny")] : [plane.w("Blízké okolí"), plane.w("Širší okolí")]
+                property variant words: which === 0 ? [plane.w("Hodiny a datum"), plane.w("Jen hodiny"), plane.w("Skladba"), plane.w("Původní")] : which === 1 ? [plane.w("Mapa"), plane.w("Mapa a skladba"), plane.w("Hodiny")] : [plane.w("Blízké okolí"), plane.w("Širší okolí")]
                 property variant wide: which === 0 ? [206, 154, 134, 134] : which === 1 ? [180, 276, 180] : [212, 212]
                 x: 28; y: 80 + 114 * index; width: 652; height: 104
-                Say { text: line.which === 0 ? plane.w("Když nejedeš podle navigace") : line.which === 1 ? plane.w("Když jedeš podle navigace v iPhonu") : plane.w("Záběr mapy"); font.pixelSize: 24; color: skin.sub }
+                Say { text: line.which === 0 ? plane.w("Bez navigace") : line.which === 1 ? plane.w("S navigací v iPhonu") : plane.w("Záběr mapy"); font.pixelSize: 24; color: skin.sub }
                 Say {
                     objectName: line.which === 1 ? "songNote" : line.which === 2 ? "farNote" : ""
                     visible: line.which > 0; anchors.right: parent.right; y: 3; width: line.which === 1 ? 250 : 500; horizontalAlignment: Text.AlignRight; elide: Text.ElideLeft
@@ -120,7 +120,7 @@ Item {
                         width: 68; height: 68; radius: 34; color: index === plane.dialTint ? "#ffffff" : skin.card
                         Rectangle { anchors.centerIn: parent; width: 60; height: 60; radius: 30; color: skin.card }
                         Rectangle { anchors.centerIn: parent; width: 48; height: 48; radius: 24; color: page.tints[index] }
-                        MouseArea { anchors.fill: parent; onClicked: if (index !== plane.dialTint) plane.command(43, index) }
+                        Tap { anchors.fill: parent; onTapped: if (index !== plane.dialTint) plane.command(43, index) }
                     }
                 }
             }

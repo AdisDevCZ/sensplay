@@ -1,4 +1,4 @@
-# Pictures of 0.8.0
+# Pictures of 0.8.1
 
 All of them are drawn on a computer, by the app's own pages in Qt 5.1.1, the version the car has. **None is a photo from a car.** The pictures of the driver display are drawn by the app's own program in an emulator. The song, the artist and all values are invented. The cars are line drawings.
 

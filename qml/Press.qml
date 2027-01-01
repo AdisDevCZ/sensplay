@@ -13,5 +13,6 @@ Item {
     signal tapped()
     Rectangle { anchors.fill: parent; visible: press.lined; radius: back.radius; color: skin.line }
     Rectangle { id: back; anchors.fill: parent; anchors.margins: press.lined ? 2 : 0; radius: Math.max(0, press.radius * skin.round - (press.lined ? 2 : 0)); color: area.pressed ? press.pressed : press.lined ? skin.wall : press.normal }
-    MouseArea { id: area; anchors.fill: parent; onClicked: press.tapped() }
+    property alias quick: area.quick
+    Tap { id: area; anchors.fill: parent; onTapped: press.tapped() }
 }

@@ -6,7 +6,7 @@ Item {
     Item {
         x: 20; y: 20; width: 708; height: 76
         Press { objectName: "labBack"; width: 76; height: 76; radius: 38; onTapped: plane.scr = "set"; Image { anchors.centerIn: parent; source: "img/zpet.png" } }
-        Say { x: 96; anchors.verticalCenter: parent.verticalCenter; text: plane.w("Zkoušky"); weight: 6; font.pixelSize: 42 }
+        Say { x: 96; anchors.verticalCenter: parent.verticalCenter; text: plane.w("Pokusy"); weight: 6; font.pixelSize: 42 }
         Press {                                    // 0.6.1: všechno se na jednu stránku nevejde
             objectName: "labMore"
             anchors.right: parent.right; y: 8; width: 200; height: 60; radius: 24
@@ -21,7 +21,7 @@ Item {
             // 0.6.1: the copy of Volvo's program is offered only where the song's place was not found; in the car it was (README). 0.7.0: the song itself is chosen on the page "Mezi budíky"
             visible: page.part === 0 && plane.songState === -2
             width: 708; height: 226; radius: 32 * skin.round; color: skin.card
-            Say { x: 28; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.w("Co hraje"); font.pixelSize: 28 }
+            Say { x: 28; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.w("Skladba"); font.pixelSize: 28 }
             Say { objectName: "songSays"; x: 28; y: 70; width: 652; height: 66; text: plane.songSays; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 2 }
             Rectangle { x: 28; y: 144; width: 652; height: 1; color: skin.line }
             Say { objectName: "dumpSays"; x: 28; y: 145; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.dumpSays; font.pixelSize: 28 }
@@ -51,28 +51,28 @@ Item {
         Rectangle {
             visible: page.part === 1
             width: 708; height: 146; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swBoot"; x: 28; width: 652; height: 72; label: plane.w("Otevřít po nastartování auta"); on: plane.boot === 1 || plane.boot === 3; onChosen: plane.command(34, yes ? 1 : 0) }
+            Switch { objectName: "swBoot"; x: 28; width: 652; height: 72; label: plane.w("Otevřít aplikaci po nastartování"); on: plane.boot === 1 || plane.boot === 3; onChosen: plane.command(34, yes ? 1 : 0) }
             Say { objectName: "bootSays"; x: 28; y: 70; width: 652; height: 66; text: plane.bootSays; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 2 }
         }
         Rectangle {                                // 0.6.1
             visible: page.part === 1
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swBack"; x: 28; width: 652; height: 72; label: plane.w("Po kameře zpět na celou obrazovku"); on: plane.cameraBack === 1; onChosen: plane.command(37, yes ? 1 : 0) }
+            Switch { objectName: "swBack"; x: 28; width: 652; height: 72; label: plane.w("Po couvání zpět na celou obrazovku"); on: plane.cameraBack === 1; onChosen: plane.command(37, yes ? 1 : 0) }
             Say { objectName: "backSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Když při couvání nebo hovoru stiskneš tlačítko pod displejem, aplikace se asi 5 sekund po konci sama zase zvětší. Zatím pokus, v autě nevyzkoušeno.") }
+                  text: plane.w("Tlačítko pod displejem aplikaci zmenší. Když ho zmáčkneš při couvání nebo hovoru, asi 5 sekund po jejich konci se aplikace sama zvětší. V autě zatím nevyzkoušeno.") }
         }
         Rectangle {                                // 0.6.1
             visible: page.part === 1
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swSize"; x: 28; width: 652; height: 72; label: plane.w("Velký CarPlay i se zavřenou aplikací"); on: plane.keepSize === 1; onChosen: plane.command(38, yes ? 1 : 0) }
+            Switch { objectName: "swSize"; x: 28; width: 652; height: 72; label: plane.w("Velký CarPlay i po zavření aplikace"); on: plane.keepSize === 1; onChosen: plane.command(38, yes ? 1 : 0) }
             Say { objectName: "sizeSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("CarPlay bude velký i po připojení se zavřenou aplikací. Původní CarPlay se pak ukazuje špatně, dokud tohle nevypneš a iPhone znovu nepřipojíš.") }
+                  text: plane.w("CarPlay bude velký, i když iPhone připojíš se zavřenou aplikací. Původní CarPlay se pak zobrazuje špatně. Spravíš to vypnutím a novým připojením iPhonu.") }
         }
         Rectangle {
             visible: page.part === 0
             width: 708; height: 78; radius: 32 * skin.round; color: skin.card
-            Say { x: 28; y: 10; width: 300; text: plane.w("Co na mapě ukázat"); font.pixelSize: 26; elide: Text.ElideRight }
-            Say { x: 28; y: 42; width: 300; text: plane.w("až iPhone odpojíš a připojíš"); color: skin.sub; font.pixelSize: 20; elide: Text.ElideRight }
+            Say { x: 28; y: 10; width: 300; text: plane.w("Co ukázat na mapě"); font.pixelSize: 26; elide: Text.ElideRight }
+            Say { x: 28; y: 42; width: 300; text: plane.w("po novém připojení iPhonu"); color: skin.sub; font.pixelSize: 20; elide: Text.ElideRight }
             Row {
                 anchors.right: parent.right; anchors.rightMargin: 28; y: 11; spacing: 8
                 Repeater {
@@ -90,44 +90,44 @@ Item {
         Rectangle {                                // 0.7.0: co do záznamu píše auto samo, jde na flashku jen na vyžádání
             visible: page.part === 0
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swMore"; x: 28; width: 652; height: 72; label: plane.w("Přidat k záznamu zápisky auta"); on: plane.logFull === 1; onChosen: plane.command(47, yes ? 1 : 0) }
+            Switch { objectName: "swMore"; x: 28; width: 652; height: 72; label: plane.w("Přidat i vlastní záznamy auta"); on: plane.logFull === 1; onChosen: plane.command(47, yes ? 1 : 0) }
             Say { objectName: "moreSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Píše je auto, ne aplikace. Může v nich být číslo jednotky nebo názvy telefonů. Zapni, jen když tě o to požádáme.") }
+                  text: plane.w("Zapisuje je auto, ne aplikace. Může v nich být číslo systému auta nebo názvy telefonů. Zapni to, jen když tě o to požádáme.") }
         }
         Rectangle {                                // 0.7.0: z jádra 4a2a447 (ppftt). Třetí strana: na první dvě se nevešlo
             visible: page.part === 2
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swTyped"; x: 28; width: 652; height: 72; label: plane.w("Mapa i přes bezdrátový adaptér"); on: plane.dimTyped === 1; onChosen: plane.command(48, yes ? 1 : 0) }
+            Switch { objectName: "swTyped"; x: 28; width: 652; height: 72; label: plane.w("Mapa i s bezdrátovým adaptérem"); on: plane.dimTyped === 1; onChosen: plane.command(48, yes ? 1 : 0) }
             Say { objectName: "typedSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Jen zkouška: s adaptérem se jednotka může restartovat, zkoušej to ve stojícím autě. Platí od dalšího připojení. S kabelem to nech vypnuté.") }
+                  text: plane.w("Pokus: s adaptérem se může systém auta restartovat, zkoušej to jen ve stojícím autě. Projeví se po novém připojení iPhonu. S kabelem nech vypnuté.") }
         }
         Rectangle {                                // 0.7.2: mapa se skladbou v plné šířce. 0.8.0: už se nenabízí (v autě 1. 1. 2027 nechala pod mapou prázdný pruh a vzala příjezd); kdo ji má zapnutou, vypne ji tady
             visible: page.part === 2 && plane.dimLow === 1
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swLow"; x: 28; width: 652; height: 72; label: plane.w("Nižší mapa od iPhonu ke skladbě"); on: plane.dimLow === 1; onChosen: plane.command(52, yes ? 1 : 0) }
+            Switch { objectName: "swLow"; x: 28; width: 652; height: 72; label: plane.w("Nižší mapa kvůli skladbě"); on: plane.dimLow === 1; onChosen: plane.command(52, yes ? 1 : 0) }
             Say { objectName: "lowSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Tahle zkouška skončila: nižší mapa nechávala pod sebou prázdný pruh a nebyl vidět příjezd. Vypni ji, platí to od dalšího připojení iPhonu.") }
+                  text: plane.w("Tenhle pokus skončil: pod mapou zůstával prázdný pruh a nebyl vidět čas příjezdu. Vypni ho. Projeví se to po novém připojení iPhonu.") }
         }
         Rectangle {                                // 0.8.0: ikona v nabídce aplikací auta. Při startu se vždy jen zapíše do záznamu, jestli tam je; doplnění chybějící je tahle zkouška
             visible: page.part === 2
             width: 708; height: 110; radius: 32 * skin.round; color: skin.card
             Switch { objectName: "swIcon"; x: 28; width: 652; height: 72; label: plane.w("Doplnit chybějící ikonu v nabídce auta"); on: plane.iconFill === 1; onChosen: plane.command(59, yes ? 1 : 0) }
             Say { objectName: "iconSays"; x: 28; y: 66; width: 652; color: skin.sub; font.pixelSize: 24; elide: Text.ElideRight
-                  text: plane.iconSaid % 10 === 4 || Math.floor(plane.iconSaid / 10) === 4 ? plane.w("Doplněno. Ukáže se po novém startu auta.") : plane.w("Jen když soubor chybí. Od dalšího otevření aplikace.") }
+                  text: plane.iconSaid % 10 === 4 || Math.floor(plane.iconSaid / 10) === 4 ? plane.w("Doplněno. Ukáže se, až se systém auta znovu spustí.") : plane.w("Doplní ji při dalším otevření aplikace, jen když chybí.") }
         }
         Rectangle {                                // 0.7.2: jen čtení. 0.8.0: jen v části „Pro vývojáře“ (plane.dev), jedno sestavení pro všechny
             visible: page.part === 2 && plane.dev === 1
             width: 708; height: 250; radius: 32 * skin.round; color: skin.card
-            Say { x: 28; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.w("Podklad pro ikonu v CarPlay"); font.pixelSize: 28 }
+            Say { x: 28; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.w("Data pro ikonu v CarPlay"); font.pixelSize: 28 }
             Press {                                // 0.8.0: část „Pro vývojáře“ zase schovat
                 objectName: "devHide"
                 anchors.right: parent.right; anchors.rightMargin: 28; y: 8; width: 300; height: 56; radius: 22
                 kind: 1
                 onTapped: plane.command(56, 0)
-                Say { anchors.centerIn: parent; text: plane.w("Skrýt Pro vývojáře"); weight: 5; font.pixelSize: 24 }
+                Say { anchors.centerIn: parent; text: plane.w("Skrýt tuhle část"); weight: 5; font.pixelSize: 24 }
             }
             Say { objectName: "libSays"; x: 28; y: 66; width: 652; height: 100; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Uloží na flashku kopii programů auta pro CarPlay. Jen čte. Měj zapnutou mapu mezi budíky a připojený iPhone. Soubory nezveřejňuj.") }
+                  text: plane.w("Uloží kopii programů auta pro CarPlay, nic v nich nemění. Nejdřív chvíli používej mapu mezi budíky, pak odpoj iPhone a zasuň flashku. Soubory nezveřejňuj.") }
             Rectangle { x: 28; y: 172; width: 652; height: 1; color: skin.line }
             Say { objectName: "libDumpSays"; x: 28; y: 173; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.dumpSays; font.pixelSize: 28 }
             Press {
@@ -141,9 +141,9 @@ Item {
         Rectangle {                                // 0.7.0
             visible: page.part === 1
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
-            Switch { objectName: "swChip"; x: 28; width: 652; height: 72; label: plane.w("Mapu mezi budíky počítá videočip"); on: plane.dimChip === 1; onChosen: plane.command(5, yes ? 1 : 0) }
+            Switch { objectName: "swChip"; x: 28; width: 652; height: 72; label: plane.w("Úspornější mapa mezi budíky"); on: plane.dimChip === 1; onChosen: plane.command(5, yes ? 1 : 0) }
             Say { objectName: "chipSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Uleví procesoru, hlavně při širším okolí. Platí, až iPhone odpojíš a připojíš. Kdyby se CarPlay sekal nebo zamrzl, vypni to. V autě nevyzkoušeno.") }
+                  text: plane.w("Méně zatěžuje systém auta. Projeví se po novém připojení iPhonu. Kdyby se CarPlay sekal nebo zamrzl, vypni to. V autě vyzkoušeno jen krátce.") }
         }
     }
 }

@@ -9,7 +9,7 @@ Item {
     property int textY: covered >= 150 ? 36 : covered + 14
     Rectangle { width: 748; height: 576; anchors.bottom: parent.bottom; color: "#000000"; visible: M.scene(plane.scene, true) === "" }
     Image { objectName: "tileScene"; source: M.scene(plane.scene, true); width: 748; height: 576; anchors.bottom: parent.bottom; CarPicture { tile: true } }
-    MouseArea { objectName: "tileArea"; anchors.fill: parent; onClicked: plane.toFull() }
+    Tap { objectName: "tileArea"; anchors.fill: parent; onTapped: plane.toFull() }
     // 0.6.1: hodiny i v dlaždici pod datem, stejné číslice jako na úvodní stránce, zmenšené tak, aby se vešly vlevo od auta
     Row {
         objectName: "tileClock"

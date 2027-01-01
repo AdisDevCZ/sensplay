@@ -24,8 +24,8 @@ Item {
     Loader { objectName: "clockFace"; x: 26; y: 98; active: plane.clockMid !== 80; visible: plane.clock >= 0; source: "ClockFace.qml" }
 
     // Tlaky jen v autě, které je posílá, nebo když se na ně aplikace přestala ptát
-    MouseArea { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 250; width: 748; height: 370; onClicked: plane.scr = "car" }
-    MouseArea { objectName: "toClock"; x: 0; y: 78; width: 640; height: plane.clockMid === 80 ? 170 : 240; onClicked: plane.clockSheet = true }      // ťuknutí na hodiny otevře nabídku jejich stylu
+    Tap { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 250; width: 748; height: 370; onTapped: plane.scr = "car" }
+    Tap { objectName: "toClock"; x: 0; y: 78; width: 640; height: plane.clockMid === 80 ? 170 : 240; onTapped: plane.clockSheet = true }      // ťuknutí na hodiny otevře nabídku jejich stylu
     Press { objectName: "toSet"; x: 652; y: 20; width: 76; height: 76; radius: 38; onTapped: plane.scr = "set"; Image { anchors.centerIn: parent; source: "img/nastaveni.png" } }
 
     Press {
@@ -68,6 +68,6 @@ Item {
         }
     }
     // 0.7.2: nabídka stylu hodin přes spodní část stránky; hodiny nad ní zůstávají vidět. Dotyk nad ní ji zavře
-    MouseArea { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onClicked: plane.clockSheet = false }
+    Tap { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onTapped: plane.clockSheet = false }
     Loader { objectName: "clockSheet"; y: 326; active: plane.clockSheet; source: "ClockSheet.qml" }
 }

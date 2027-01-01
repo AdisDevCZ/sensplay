@@ -146,11 +146,12 @@ volatile int dim_chip, map_lost;
 unsigned map_ms;                                       /* all the time it took so far */
 static struct { int on, given_up, opened, tried, wait, key; soft_picture p; u32 ts, kept, n, sum, most; u8 *in; u32 room; } soft;      /* wait: p is not taken over yet; key: only a whole picture helps */
 static void soft_keep(void);
-static int chip_failed, chip_anew;                     /* the video chip was wanted for the map and did not do: the processor for the rest of this start; how often it was begun anew in this stream */
+volatile int map_chip_failed;                          /* map.c asks for fewer pictures then */
+static int chip_anew;                    /* the video chip was wanted for the map and did not do: the processor for the rest of this start; how often it was begun anew in this stream */
 
 static int soft_begin(void)
 {
-  if ((dim_chip && !chip_failed) || soft.given_up) return 0;
+  if ((dim_chip && !map_chip_failed) || soft.given_up) return 0;
   if (++soft.opened > 4) { LOGE("[video] the processor's decoder has stopped too often"); soft.given_up = 1; return 0; }
   keep_mark(L"soft-try", 1);                           /* should it end the program, the next start does without it */
   soft.on = soft.tried = soft_open();
@@ -466,9 +467,9 @@ static DWORD decoder(void *unused)
         lock_in(&lk); now = want; lock_out(&lk);
 #ifdef SECOND
         open = soft_begin() || open_decoder(now.w, now.h) ? 1 : -1;
-        if (open < 0 && dim_chip && !chip_failed) {    /* the whole picture that it was opened for is still in its slot */
+        if (open < 0 && dim_chip && !map_chip_failed) {    /* the whole picture that it was opened for is still in its slot */
           LOGE("[video] the video chip does not do for the map: the processor decodes it until the app's next start");
-          chip_failed = 1; shut(); open = soft_begin() ? 1 : -1;
+          map_chip_failed = 1; shut(); open = soft_begin() ? 1 : -1;
         }
 #else
         open = open_decoder(now.w, now.h) ? 1 : -1;
@@ -488,7 +489,7 @@ static DWORD decoder(void *unused)
           LOGE("[video] the decoder is started anew");
           shut(); open = 0; bad = 0; config_n = config_all;
 #ifdef SECOND
-          if (dim_chip && !chip_failed && ++chip_anew >= 2) { LOGE("[video] the video chip stops again and again: the processor decodes the map until the app's next start"); chip_failed = 1; map_lost = 1; }      /* and a whole picture is asked for */
+          if (dim_chip && !map_chip_failed && ++chip_anew >= 2) { LOGE("[video] the video chip stops again and again: the processor decodes the map until the app's next start"); map_chip_failed = 1; map_lost = 1; }      /* and a whole picture is asked for */
 #endif
         }
       }

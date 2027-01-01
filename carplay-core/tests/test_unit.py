@@ -19,13 +19,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 STORIES = ["show", "small", "menu", "jam", "silent", "nothing", "gone", "stale", "other", "closed", "refused", "back", "busy", "leave", "own", "faster", "clock", "swipes", "broken", "early", "again", "tile", "smalltile", "rival", "connecting", "wrongplaces", "show_new", "menu_new", "leave_new", "tile_new", "other_new", "connecting_new", "wrongplaces_new",
-           "map", "mapchip", "mapchipfar", "mapadapter", "mapkeys", "mapslow", "mapother", "map_new", "mapdown", "mapdownkept", "mapfuse", "mapfuseshort", "mapfusedipo", "maptries", "mapback", "mapwrong", "mapdeaf", "songstripfar", "maphold", "mapstep", "mapbusy", "dialhold", "diallook", "diallookkept", "dialold", "dialsong", "dialfirst", "language", "languageunit", "languagenone", "mapfarslow", "mapfarslowkept", "mapfarfew", "maptaken", "share", "shareknown", "shareother", "sharedown", "sharetwice", "early4", "direct", "directother", "directfew", "directstart", "sorting", "reverse", "reverse_call", "reverse_dark", "reverse_short", "reverse_end", "reverse_new", "lateword", "replug", "nextphone", "sametime", "lateend", "lastcall", "swapped", "secondchance", "fullline", "oldtouches", "camerareplug", "camerareplugsoon", "camerareplugafter", "camerareplugmoment", "stopcopy", "mapthreads", "twice", "twice_word", "queuelock"]
+           "map", "mapchip", "mapchipfar", "mapchipfarbad", "mapchipfarkept", "mapchipfarslow", "mapadapter", "mapkeys", "mapslow", "mapother", "map_new", "mapdown", "mapdownkept", "mapfuse", "mapfuseshort", "mapfusedipo", "maptries", "mapback", "mapwrong", "mapdeaf", "songstripfar", "maphold", "mapstep", "mapbusy", "dialhold", "diallook", "diallookkept", "dialold", "dialsong", "dialfirst", "language", "languageunit", "languagenone", "mapfarslow", "mapfarslowkept", "mapfarfew", "maptaken", "share", "shareknown", "shareother", "sharedown", "sharetwice", "early4", "direct", "directother", "directfew", "directstart", "sorting", "reverse", "reverse_call", "reverse_dark", "reverse_short", "reverse_end", "reverse_new", "lateword", "replug", "nextphone", "sametime", "lateend", "lastcall", "swapped", "secondchance", "fullline", "oldtouches", "camerareplug", "camerareplugsoon", "camerareplugafter", "camerareplugmoment", "stopcopy", "mapthreads", "twice", "twice_word", "queuelock"]
 STORIES += [s + unit for s in ("freedgone", "pinch", "pinchpulled", "pinchuntied", "pinchlate", "pinchother", "together", "otherleft") for unit in ("", "_new", "_30")]
 STORIES += ["freed", "freed_30", "manytimes", "badhandle", "badstate", "badidle", "badbuffers"]
 STORIES += ["ringearly", "ringhalf", "ringhalflater", "mapsame"]
 STORIES += ["shareoff", "shareoffsame", "shareoffnone", "mapoff", "mapchipbad", "mapchipbuffers", "mapchipstops"]
 STORIES += ["ghost", "ghost_new", "ghost_30"]
-STORIES += ["song", "songnext", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "libdump", "libdumpnone", "devpart", "devpartkept", "theme", "themekept", "themebad", "dialswap", "dialswapold", "rangeline", "rangelinekept", "menuicon", "menuiconfill", "menuiconkept", "artdump", "artdumpnone", "maplow", "dialface", "dialfacekept", "dialfacebad", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
+STORIES += ["song", "songnext", "songheld", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "libdump", "libdumpnone", "devpart", "devpartkept", "theme", "themekept", "themebad", "dialswap", "dialswapold", "rangeline", "rangelinekept", "menuicon", "menuiconfill", "menuiconkept", "artdump", "artdumpnone", "maplow", "dialface", "dialfacekept", "dialfacebad", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
 STORIES += ["starterprobe", "starterprobeless", "starteroff", "starterfirst", "starterdead", "starterbad", "starterbadwell", "starterbadfour", "starterstick", "startersticklate", "startercamera", "startercall", "starternodipo", "starterother_new", "starterhand", "starteropen", "starterupdate"]      # V60 0.6
 STORIES += ["owncar", "owncarkept", "owncarcrash", "owncarlost", "carvalues", "carkept", "carother", "carboth", "carodd", "carmissing", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "logstick", "logstickfull", "logstickcrash", "logstickphone", "hole", "dock", "dockstill", "dockless", "dockmixless", "firststart", "firstbad", "maphome", "homequick", "homequick_new", "camerahold", "camerastays", "camerablips", "otherservice", "parkwindows", "dial", "dialguide", "dialoff", "dialalone", "openapp", "secondword", "crash", "crash_30", "ringlater", "mapend", "mapcamera", "mapcamerakey", "mapsilent", "mapreturn", "cameramap", "camerapages", "unitends", "unitendscovered", "unitendstile", "unitendscamera"]
 STORIES += [s + "_30" for s in ("older", "map", "mapthreads", "mapother", "mapdown", "maptries", "mapback", "mapwrong", "mapdeaf", "mapslow", "maptaken", "mapover", "mapforced", "mapnospare", "mapneeds", "mapdriver", "plane", "small", "menu", "jam", "playerless", "lateend", "silent", "nothing", "gone", "stale", "other", "wrongplaces", "closed", "refused", "back", "busy", "leave", "own", "faster", "clock", "swipes", "broken", "early", "again",
@@ -2502,7 +2502,49 @@ def mapchipfar():
     map_on(30, way=1); advance(1200); until(lambda: props["dim"] == 5, 4000); press(35, 1); advance(400)
     anew(); check("the next connection hears of the larger display", of_the_screen() == FAR, of_the_screen())
     check("and the video chip decodes it: the map is there", until(lambda: props["dim"] == 5, 6000) and Decoder.use == "used" and Dim.on_ours(), (props, Decoder.use))
-    n = len(Dim.led); advance(2000); check("pictures are drawn", len(Dim.led) - n >= 40, len(Dim.led) - n)
+    n = len(Dim.led); advance(2000); check("0.8.1: 30 a second are asked for, as the chip has time for them, and drawn", Dim.told["displays"][-1]["maxFPS"] == 30 and 100 <= len(Dim.led) - n <= 130, (Dim.told["displays"][-1]["maxFPS"], len(Dim.led) - n))
+    check("the log says what the iPhone was told", "[map] the iPhone has been told of the larger picture, 30 a second" in the_log())
+    press(5, 0); advance(600); check("the processor chosen: the map that is there goes on", props["dim"] == 5 and Dim.told["displays"][-1]["maxFPS"] == 30, props)
+    anew(); check("and the next connection is told 15 again, which is the processor's limit", of_the_screen() == FAR and Dim.told["displays"][-1]["maxFPS"] == 15 and until(lambda: props["dim"] == 5, 6000), (of_the_screen(), Dim.told["displays"][-1]["maxFPS"]))
+    press(5, 1); advance(600); anew(); check("the chip once more: 30", Dim.told["displays"][-1]["maxFPS"] == 30 and until(lambda: props["dim"] == 5, 6000), Dim.told["displays"][-1]["maxFPS"])
+
+
+def chip_far(*more, **how):
+    """as after an earlier start: the map on, from the video chip, in the larger view"""
+    Dim.begin(); [put(HOME + "data\\" + f) for f in ("dim-60", "map-chip", "map-far") + more]; start(); place(4); advance(300); Dim.server(); advance(800); Dim.connect(**how); Car.connect(); advance(1200)
+
+
+def mapchipfarbad():
+    """0.8.1: the larger picture at 30 a second, and the video chip cannot be had: the processor takes over, and from the next connection on it is 15. The next start begins with 15 as well"""
+    calm = lambda: os.path.exists(real(HOME + "data\\map-far-calm")); rate = lambda: Dim.told["displays"][-1]["maxFPS"]
+    Decoder.bad = "handle"; chip_far(pictures=20000)
+    check("told of the larger picture at 30, and the processor takes over", of_the_screen() == FAR and rate() == 30 and until(lambda: props["dim"] == 5, 6000) and "decoding on the processor" in the_log() and not Decoder.use, (of_the_screen(), rate(), props))
+    advance(500); check("remembered, said once, and the larger picture is not given up", calm() and the_log().count("comes 15 times a second from the next connection on") == 1 and props["dimFarSlow"] == 0, props)
+    Decoder.bad = ""; anew(); check("the next connection: the larger picture, 15 a second, from the processor", of_the_screen() == FAR and rate() == 15 and until(lambda: props["dim"] == 5, 6000) and not Decoder.use, (of_the_screen(), rate(), props))
+    press(5, 1); advance(600); check("the chip chosen anew: forgotten", not calm()); anew(); check("but not before the next start, as the processor still decodes", rate() == 15 and until(lambda: props["dim"] == 5, 6000), rate())
+
+
+def mapchipfarkept():
+    """0.8.1: that 30 a second did not do is there after the next start; the view or the way chosen anew tries them again"""
+    calm = lambda: os.path.exists(real(HOME + "data\\map-far-calm")); rate = lambda: Dim.told["displays"][-1]["maxFPS"]
+    chip_far("map-far-calm")
+    check("the larger picture from the chip, 15 a second", of_the_screen() == FAR and rate() == 15 and until(lambda: props["dim"] == 5, 6000) and Decoder.use == "used", (of_the_screen(), rate(), props))
+    press(35, 1); advance(400); check("the view chosen anew: forgotten, and this iPhone keeps what it has", not calm() and rate() == 15 and props["dim"] == 5, props)
+    anew(); check("and the next one is told 30", of_the_screen() == FAR and rate() == 30 and until(lambda: props["dim"] == 5, 6000), rate())
+
+
+def mapchipfarslow():
+    """0.8.1: pictures of the larger map are lost again and again at 30 a second: first 15, and only if that is too much as well the usual size"""
+    mark = lambda name: os.path.exists(real(HOME + "data\\" + name)); rate = lambda: Dim.told["displays"][-1]["maxFPS"]
+    def again(): Dim.alive = False; Car.unplug(); advance(1000); Dim.server(); advance(200); Dim.connect(pictures=200000); Car.connect(); advance(1200); until(lambda: props["dim"] == 5, 6000); advance(1500); Dim.answers = "map"
+    chip_far(pictures=200000); until(lambda: props["dim"] == 5, 3000); advance(1500); Dim.answers = "map"
+    check("the larger picture at 30", of_the_screen() == FAR and rate() == 30, (of_the_screen(), rate()))
+    for _ in range(4): lose(); advance(4000)
+    check("lost four times: 15 from the next connection on, said once, and the size stays", mark("map-far-calm") and not mark("map-far-slow") and props["dimFarSlow"] == 0 and the_log().count("at 30 a second is too much for this unit") == 1, props)
+    check("the map that is there goes on", until(lambda: props["dim"] == 5, 3000) and Dim.on_ours(), props)
+    again(); check("the next connection: the larger picture at 15", of_the_screen() == FAR and rate() == 15, (of_the_screen(), rate()))
+    for _ in range(3): lose(); advance(4000)
+    check("that is too much as well: the usual size", mark("map-far-slow") and props["dimFarSlow"] == 1, props); again(); check("at the usual rate", of_the_screen() == NEAR and rate() == 60, (of_the_screen(), rate()))
 
 
 def maplow():
@@ -3461,7 +3503,7 @@ def logstickcrash():
     before = {f: open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(real("\\HDD6")) for f in fs}
     start(); place(3); press(15, 0); advance(4000); to = real("\\UH1\\CarPlayV60-zaznam"); got = sorted(f for f in os.listdir(to) if f.startswith("restart"))
     check("0.7.0: as installed they do not go along: the app's own log alone", not got and sorted(os.listdir(to)) == ["view-0001.log"] and props["logFull"] == 0 and "own notes of its restarts" not in the_log(), sorted(os.listdir(to)))
-    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] SensPlay 0.8.0: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
+    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] SensPlay %s: DiPO.exe " % re.search(r"(?m)^VersionName\s*=\s*(\S+)", open(os.path.join(os.path.dirname(os.path.dirname(PKG)), "app.conf"), encoding="utf-8").read()).group(1)) == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
     press(47, 1); advance(200); check("asked for: kept", props["logFull"] == 1 and open(real(HOME + "data\\set-more"), "rb").read() == b"\1", props); press(15, 0); advance(300); until(lambda: props["logSaid"] != 1, 12000); advance(500); got = sorted(f for f in os.listdir(to) if f.startswith("restart")); days = ("20261229080000", "20261230180000", "20261230190000", "20261230193300")
     check("said to be saved", props["logSaid"] == 2, props["logSaid"])
     check("the four newest, though the numbers have gone round, and only what says what failed", got == sorted(["restart-%s_R-%s" % (d, f) for d in days for f in ("HL.TXT", "Exception.log")] + ["restart-20261230193300_R-Error.log"]), got)
@@ -3848,7 +3890,7 @@ def dialfacekept():
 def devpart():
     """0.8.0: the part for developers. Hidden as the app comes; only the right code opens it, it is kept over a start, and it can be hidden again. Nothing else changes"""
     map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
-    check("hidden as the app comes, and the page knows the version", props.get("dev") == 0 and props.get("appVer") == 8 << 8 and not os.path.exists(real(HOME + "data\\set-dev")), (props.get("dev"), props.get("appVer")))
+    check("hidden as the app comes, and the page knows the version", props.get("dev") == 0 and props.get("appVer") == (lambda v: int(v[0]) << 16 | int(v[1]) << 8 | int(v[2]))(re.search(r"(?m)^VersionName\s*=\s*(\S+)", open(os.path.join(os.path.dirname(os.path.dirname(PKG)), "app.conf"), encoding="utf-8").read()).group(1).split(".")) and not os.path.exists(real(HOME + "data\\set-dev")), (props.get("dev"), props.get("appVer")))
     def fnv(code):
         h = 0x811c9dc5
         for c in ("SensPlay/dev/%04d" % code).encode(): h = ((h ^ c) * 0x01000193) & 0xFFFFFFFF
@@ -4405,8 +4447,9 @@ def song():
     Song.state(2); advance(1000); s = props["songSeconds"]; advance(4000); check("paused: it stays, and the time stands", Song.now()[1:3] == (1, 0) and props["songSeconds"] - s <= 1, props)
     Song.state(1); advance(3000); check("and goes on", props["songPlays"] == 1 and props["songSeconds"] >= s + 2, props)
     Song.state(3); advance(1000); Song.state(1); advance(1000); check("wound: the time is not known any more", props["songSeconds"] == -1 and props["songIs"] == 1, props)
-    Song.empty(1); advance(12000); check("DiPO.exe empties the place while it plays: the last one stays", Song.now()[1:4] == (1, 1, "Dej mi víc své lásky"), props)
-    Song.state(0); advance(9500); check("stopped, and still empty: gone after a while", Song.now()[1] == 0, props)
+    Song.empty(1); advance(6000); check("DiPO.exe empties the place while it plays: the last one stays for a while (0.8.1: eight seconds; up to 0.8.0 for as long as the iPhone played)", Song.now()[1:4] == (1, 1, "Dej mi víc své lásky"), props)
+    advance(3500); check("and is gone then, playing or not", Song.now()[1] == 0, props)
+    Song.state(0); advance(2000); check("stopped, and still empty: nothing", Song.now()[1] == 0, props)
     Song.play("Ελλάδα", "Ωμέγα", which=2); check("other letters are a name too", until(lambda: Song.now()[3:] == ("Ελλάδα", "Ωμέγα"), 3000), props)
     Song.play("Jasná zpráva", "", which=3); check("one without an artist", until(lambda: Song.now()[3:] == ("Jasná zpráva", ""), 3000), props)
     Car.unplug(); advance(1500); check("the iPhone is gone: none, and it waits", now_is("songState", "songIs") == (1, 0), props)
@@ -4422,10 +4465,10 @@ def songnext():
     Song.goes_on(1); advance(2000); check("DiPO.exe goes on to its next entry and leaves it empty, the iPhone plays: the one before stays for a moment", Song.now()[1:4] == (1, 1, "Morning Drive"), props)
     advance(2000); check("and is gone then, though the iPhone plays", Song.now()[1:3] == (0, 1), props)
     log = the_log(); why = [x for x in log.splitlines() if "is no song now" in x]
-    check("the log says why, in numbers", len(why) == 1 and "entry 1 is no song now, and DiPO.exe has gone on to it from the one shown: kind 0, title -1 and artist -1 signs long (-1: none), play state 1, from the iPhone 1" in why[0], why)
-    advance(20000); check("nothing comes back of itself, and it is said once", Song.now()[1] == 0 and the_log().count("is no song now") == 1, props)
+    check("the log says why, in numbers (0.8.1: and once more when nothing is shown any longer)", len(why) == 2 and "entry 1 is no song now, and DiPO.exe has gone on to it from the one shown: kind 0, title -1 and artist -1 signs long (-1: none), play state 1, from the iPhone 1" in why[0], why)
+    advance(20000); check("nothing comes back of itself, and why is said once more now that nothing is shown (0.8.1), and not again", Song.now()[1] == 0 and the_log().count("is no song now") == 2 and the_log().count("[song] nothing to show") == 1, props)
     Song.play("Take Me Home", "Dido", which=2); check("the next song that can be read is shown", until(lambda: Song.now()[3:] == ("Take Me Home", "Dido"), 3000), props)
-    Song.empty(2); advance(12000); check("emptied where it was read from, the iPhone plays: it stays, as before", Song.now()[1:4] == (1, 1, "Take Me Home"), props)
+    Song.empty(2); advance(6000); check("emptied where it was read from, the iPhone plays: it stays for eight seconds (0.8.1; up to 0.8.0 for as long as the iPhone played)", Song.now()[1:4] == (1, 1, "Take Me Home"), props)
     check("and why is said of that too", the_log().count("entry 2 is no song now: kind 0") == 1, [x for x in the_log().splitlines() if "no song" in x])
     Song.goes_on(3); advance(3600); check("gone on from a held one: gone after the moment as well", Song.now()[1] == 0, props)
     once = 0
@@ -4433,9 +4476,21 @@ def songnext():
         Song.play("Hey Now %d" % i, "Dido", which=i % 5); advance(130 + 10 * i); Song.empty(i % 5); advance(1500)
         if Song.now()[3] == "Hey Now %d" % i and "read once before its place was emptied" in the_log(): once = 1; break
     check("a name read once before DiPO.exe emptied it is shown", once, (props, [x for x in the_log().splitlines() if "[song]" in x][-8:]))
-    advance(12000); check("and stays while the iPhone plays", Song.now()[1] == 1 and Song.now()[3].startswith("Hey Now"), props)
+    advance(5000); check("and stays for its eight seconds", Song.now()[1] == 1 and Song.now()[3].startswith("Hey Now"), props)
     log = the_log(); check("what a song is called is in no log", not any(w in log for w in ("Morning", "Demo", "Take Me", "Dido", "Hey Now")), [x for x in log.splitlines() if "Dido" in x][:3])
     check("only ever read", not Car.written or all(a < 0xD0300 or a >= 0xD0800 for a in Car.written if isinstance(a, int)), Car.written[:5])
+
+
+def songheld():
+    """0.8.1, the owner's car with 0.8.0: 21 s into a song DiPO.exe emptied the entry it was at (kind 0, no name, the iPhone plays) and wrote nothing more for four minutes. The name stayed all that time"""
+    song_begins(); Song.play("Morning Drive", "The Demo Band"); check("a song", until(lambda: Song.now()[3:] == ("Morning Drive", "The Demo Band"), 9000), props)
+    advance(21000); Song.empty(0); advance(3000); check("its entry is emptied while the iPhone plays: the name stays at first, so that a short gap does not show", Song.now()[1:4] == (1, 1, "Morning Drive"), props)
+    Song.play("Morning Drive", "The Demo Band"); advance(2000); Song.empty(0); advance(6500); check("it comes back and goes again: the time counts anew", Song.now()[1:4] == (1, 1, "Morning Drive"), props)
+    advance(2500); check("after eight seconds it is gone, though the iPhone plays", Song.now()[1:3] == (0, 1), props)
+    advance(240000); check("and stays gone for the four minutes of the car", Song.now()[1] == 0, props)
+    log = the_log(); check("said in the log, in numbers, and few lines", log.count("entry 0 is no song now: kind 0, title") in (2, 3) and log.count("there is none now") == 1 and log.count("[song] nothing to show") == 1, [x for x in log.splitlines() if "[song]" in x][-10:])
+    Song.play("Take Me Home", "Dido", which=1); check("the next song is shown", until(lambda: Song.now()[3:] == ("Take Me Home", "Dido"), 3000), props)
+    log = the_log(); check("what a song is called is in no log", not any(w in log for w in ("Morning", "Demo", "Take Me", "Dido")), 0)
 
 
 def songmoved():
@@ -4949,7 +5004,7 @@ def sizekept30():
     put(HOME + "data\\set-size", b"\1"); connected(); end_it(); advance(13000); check("the end is as ever", "exit 0" in the_log() and "is still told" not in the_log() and told() == Car.UNIT[:4], (told(), the_log()[-300:]))
 
 
-MEANT = {"shareoffnone": ["no memory for picture 2"], **{s: ["[video]"] for s in ("mapchipbad", "mapchipbuffers", "mapchipstops")}, **{s: ["[video]", "overtaken by the writer", "once more: "] for s in ("badhandle", "badstate", "badidle", "badbuffers")},
+MEANT = {"shareoffnone": ["no memory for picture 2"], **{s: ["[video]"] for s in ("mapchipbad", "mapchipbuffers", "mapchipstops", "mapchipfarbad")}, "mapchipfarslow": ["too much for this unit"], **{s: ["[video]", "overtaken by the writer", "once more: "] for s in ("badhandle", "badstate", "badidle", "badbuffers")},
          "mapfusedipo": ["DiPO.exe has ended"], "mapshowslater": ["told once more to show the map"], "wheelless": ["what needs it stays off"], "songwordless": ["what needs it stays off"], "songnocode": ["the code does not use that place"], "songwrong": ["does not lead to a song's manager any more", "DiPO.exe has ended", "DiPO.exe cannot be read"],      # V60 0.6: the errors that a story is about, and no others
          "starterdead": ["the app does not open"], "starterbad": ["did not go well: it goes off"], "starterbadfour": ["did not go well: it goes off"], "starterprobeless": ["the unit's libraries lack a function"],
          "dialfacebad": ["[dial] no ", "cannot be used"], "bootnot": ["the small program does not load in this unit"], "bootbad": ["and it did not go well: that goes off"]}

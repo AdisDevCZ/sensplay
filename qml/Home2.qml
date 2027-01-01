@@ -11,9 +11,11 @@ Item {
     Say { id: dateLine; objectName: "date"; x: 28; y: 26; text: plane.dateText; color: plane.dateInk; font.pixelSize: 30 }
     Say { objectName: "range"; visible: text !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
     Loader { objectName: "clockFace"; x: 26; y: 84; visible: plane.clock >= 0; source: "ClockFace.qml" }
-    MouseArea { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 250; width: 748; height: 200; onClicked: plane.scr = "car" }
-    MouseArea { objectName: "toClock"; x: 0; y: 60; width: 640; height: 180; onClicked: plane.clockSheet = true }
-    MouseArea { objectName: "toSet"; x: 652; y: 0; width: 96; height: 96; onClicked: plane.scr = "set"; Image { x: 30; y: 30; source: "img/nastaveni.png" } }
+    Tap { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 250; width: 748; height: 200; onTapped: plane.scr = "car" }
+    Tap { objectName: "toClock"; x: 0; y: 60; width: 640; height: 180; onTapped: plane.clockSheet = true }
+    Tap { objectName: "toSet"; x: 640; y: 14; width: 108; height: 104; onTapped: plane.scr = "set"      // 0.8.1: plocha začíná 14 bodů pod lištou auta (dřív od nuly a místo Nastavení se stáhla nabídka auta), je větší a při stisku je vidět
+          Rectangle { x: 22; y: -4; width: 76; height: 76; radius: 38; color: skin.down; visible: parent.pressed }
+          Image { x: 42; y: 16; source: "img/nastaveni.png" } }
 
     Press {
         objectName: "low"
@@ -47,16 +49,16 @@ Item {
             onTapped: plane.openApp(index + 1)
             Say { x: 20; y: 14; text: [plane.w("Navigace"), plane.w("Hudba"), plane.w("Telefon")][index]; font.pixelSize: 28; color: parent.on ? skin.text : skin.dim }
             Say { objectName: "appSays" + (index + 1); x: 20; y: 48; width: parent.width - 32; elide: Text.ElideRight; font.pixelSize: 23; color: parent.on ? skin.sub : skin.dim
-                  text: index === 0 ? ["Waze", plane.w("Google Mapy"), plane.w("Apple Mapy")][plane.navApp] || "" : index === 1 && plane.songOn === 1 && parent.on ? plane.songLine : "" }
+                  text: index === 0 ? ["Waze", plane.w("Mapy Google"), plane.w("Mapy Apple")][plane.navApp] || "" : index === 1 && plane.songOn === 1 && parent.on ? plane.songLine : "" }
             Image { objectName: "icon" + (index + 1); x: parent.width - 72; y: 84; source: skin.now.n === 1 ? skin.now.icons + modelData + (parent.on ? "-ano.png" : "-ne.png") : "" }
         }
     }
     Rectangle {
         x: 262; y: 682; width: 458; height: 150; color: skin.card
         visible: !plane.clockSheet
-        MouseArea { objectName: "mapSwap"; width: 458; height: 92; onClicked: if (plane.dimOn) plane.dimSwap() }      // horní část přepíná mapu a hodiny, jako ikona Budíky původní stránky
+        Tap { objectName: "mapSwap"; width: 458; height: 92; onTapped: if (plane.dimOn) plane.dimSwap(); Rectangle { anchors.fill: parent; color: skin.down; visible: parent.pressed && plane.dimOn } }      // horní část přepíná mapu a hodiny, jako ikona Budíky původní stránky
         Say { x: 20; y: 14; text: plane.w("Mezi budíky"); font.pixelSize: 28 }
-        Say { objectName: "mapText"; x: 20; y: 48; width: 420; elide: Text.ElideRight; font.pixelSize: 23; color: skin.sub; text: plane.mapHint === plane.w("Zkratky jdou jen s mapou mezi budíky") ? plane.w("Zkratky jdou jen s mapou") : plane.mapHint !== "" ? plane.mapHint : plane.dimOn ? plane.dimWhat : "" }      // kratší věta: dlaždice má nadpis „Mezi budíky“ a delší se anglicky nevešla
+        Say { objectName: "mapText"; x: 20; y: 48; width: 420; elide: Text.ElideRight; font.pixelSize: 23; color: skin.sub; text: plane.mapHint === plane.w("Zkratky fungují jen s mapou mezi budíky") ? plane.w("Zkratky fungují jen s mapou") : plane.mapHint !== "" ? plane.mapHint : plane.dimOn ? plane.dimWhat : "" }      // kratší věta: dlaždice má nadpis „Mezi budíky“ a delší se anglicky nevešla
         Repeater {
             model: 2
             Press {
@@ -69,6 +71,6 @@ Item {
             }
         }
     }
-    MouseArea { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onClicked: plane.clockSheet = false }
+    Tap { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onTapped: plane.clockSheet = false }
     Loader { objectName: "clockSheet"; y: 326; active: plane.clockSheet; source: "ClockSheet.qml" }
 }

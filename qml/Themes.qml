@@ -31,10 +31,10 @@ Item {
     Say { x: 28; y: 520; text: plane.lang === 1 ? "Colour" : "Barva"; font.pixelSize: 28 }      // ve Words.js je „Barva“ lak auta (Paint)
     Repeater {
         model: S.themes[skin.theme].tones.length
-        MouseArea {
+        Tap {
             objectName: "tone" + index
             x: 28 + 138 * index; y: 558; width: 138; height: 120
-            onClicked: if (index !== skin.tone) plane.command(57, skin.theme + 8 * index)
+            onTapped: if (index !== skin.tone) plane.command(57, skin.theme + 8 * index)
             Rectangle { visible: index === skin.tone; anchors.horizontalCenter: parent.horizontalCenter; y: 4; width: 74; height: 74; radius: 37; color: skin.text }
             Rectangle { visible: index === skin.tone; anchors.horizontalCenter: parent.horizontalCenter; y: 8; width: 66; height: 66; radius: 33; color: skin.wall }
             Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 13; width: 56; height: 56; radius: 28; color: S.themes[skin.theme].tones[index].dot }
@@ -43,7 +43,7 @@ Item {
     }
     Rectangle { x: 28; y: 688; width: 692; height: 2; color: skin.rule }
     // 0.8.0: dojezd na palivo vedle data na úvodní stránce (příkaz 58, po instalaci vypnuto); je tady, protože se hned ukáže v náhledu. Elektrický dojezd jednotka nemá
-    Switch { objectName: "swRange"; x: 28; y: 692; width: 692; height: 76; label: plane.w("Dojezd na palivo vedle data"); on: plane.rangeOn === 1; onChosen: plane.command(58, yes ? 1 : 0) }
+    Switch { objectName: "swRange"; x: 28; y: 692; width: 692; height: 76; label: plane.w("Ukázat u data dojezd na palivo"); on: plane.rangeOn === 1; onChosen: plane.command(58, yes ? 1 : 0) }
     Rectangle { x: 28; y: 770; width: 692; height: 2; color: skin.rule }
     Say { x: 28; y: 786; height: 56; verticalAlignment: Text.AlignVCenter; text: skin.theme === 0 ? plane.w("Auto a pozadí") : plane.w("Auto"); font.pixelSize: 28 }
     Say { objectName: "carSays"; anchors.right: toLook.left; anchors.rightMargin: 18; y: 786; height: 56; verticalAlignment: Text.AlignVCenter; color: skin.sub; font.pixelSize: 24; width: Math.min(implicitWidth, 280); elide: Text.ElideRight

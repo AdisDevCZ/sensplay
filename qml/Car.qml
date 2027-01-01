@@ -34,8 +34,8 @@ Item {
         Say {
             objectName: "carSays"
             anchors.centerIn: parent; width: 640; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; font.pixelSize: 27
-            text: page.leads ? plane.w("Aplikace minule při čtení tlaků spadla, proto je teď nečte. Ťukni a zkusí to znovu.")
-                : plane.carState === 0 ? plane.w("Zjišťuju tlaky.") : plane.w("Auto neposílá tlaky v pneumatikách.")
+            text: page.leads ? plane.w("Aplikace minule při zjišťování tlaku spadla, proto ho teď nezjišťuje. Ťuknutím to zkusíš znovu.")
+                : plane.carState === 0 ? plane.w("Zjišťuju tlak v pneumatikách.") : plane.w("Auto tlak v pneumatikách aplikaci neposílá.")
         }
     }
 }

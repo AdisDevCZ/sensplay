@@ -16,7 +16,7 @@ Item {
         CarM { at: 276; wide: 444; floor: 432; roof: 232 }
         Rectangle { visible: skin.theme === 3; x: 28; y: 448; width: 692; height: 2; color: skin.rule }
     }
-    MouseArea { objectName: "tileArea"; anchors.fill: parent; onClicked: plane.toFull() }
+    Tap { objectName: "tileArea"; anchors.fill: parent; onTapped: plane.toFull() }
     Say { id: dateFull; visible: false; text: plane.dateText; font.pixelSize: 32 }
     Say { objectName: "tileDate"; visible: !plane.trouble && text !== ""; x: 28; y: tile.textY; text: plane.dateText; color: skin.theme === 3 && ((plane.clockMid >> 8) & 7) === 0 ? skin.text : plane.dateInk; font.pixelSize: dateFull.contentWidth > 300 ? 25 : 32 }
     Loader { objectName: "tileFace"; x: 28; y: tile.textY + 58; visible: !plane.trouble && plane.clock >= 0; source: "ClockFace.qml"; onLoaded: { item.tall = 66; item.tile = true } }

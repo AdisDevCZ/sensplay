@@ -1,7 +1,7 @@
 # Co vyzkoušet
-## SensPlay 0.8.0
+## SensPlay 0.8.1
 
-> **Verze 0.8.0 je vyzkoušená jen v jednom autě, ve V60 s kabelem.** V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.8.1 v autě zatím neběžela.** 0.8.0 je vyzkoušená jen v jednom, ve V60 s kabelem. V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Začni s motivem Původní. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Úspornější mapu mezi budíky a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -40,7 +40,7 @@ S menším displejem za volantem (8") zkus body 13 a 14 a do hlášení napiš, 
 - [ ] **13. Zkratky.** Ťukni na poslední ikonu na úvodní stránce a zapni okno mezi budíky. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
 - [ ] **14. Hodiny.** V Nastavení, Mezi budíky zvol Hodiny a datum. Trasu nezadávej. *Jsou tam hodiny.*
 - [ ] **15. Mapa.** Spusť trasu v iPhonu. *Do 10 sekund je tam mapa.*
-- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Víme, že řádek může být prázdný nebo v něm může zůstat starý název, dokud iPhone znovu nepřipojíš. Napiš nám, když přijdeš na to, kdy se to stává. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
+- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a skladba, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Víme, že řádek může být prázdný, dokud iPhone znovu nepřipojíš. Starý název má zmizet nejpozději za 8 vteřin. Napiš nám, když tam zůstane déle. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
 - [ ] **17. Mapa a kamera.** S mapou mezi budíky zopakuj bod 5. *Mapa se vrátí.*
 - [ ] **18. Konec trasy.** Trasu ukonči. *Vrátí se hodiny.*
 
@@ -65,14 +65,16 @@ Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a
 - [ ] **26. Výběr modelu.** V Nastavení, Vzhled auta vyber svůj model. Zmenši aplikaci tlačítkem Domů a zase ji otevři. *Stejné auto je na úvodní stránce i v dlaždici.* Vyzkoušej i všechna čtyři pozadí.
 - [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. Než zasuneš flashku, odpoj iPhone. *Obrázek se načte a zůstane i bez flashky.*
 
-## F. Novinky v 0.7.2 a 0.8.0, ve stoje
+## F. Novinky v 0.7.2, 0.8.0 a 0.8.1, ve stoje
 
 - [ ] **29. Styl hodin.** Ťukni na hodiny na úvodní stránce a vyzkoušej písma, tloušťky, velikosti a barvy. *Číslice jsou ostré, hodiny nesahají do auta a stejný vzhled je v dlaždici i mezi budíky.* Zavři aplikaci a znovu ji otevři. *Styl zůstal.*
-- [ ] **31. Ikona budíku.** V Nastavení, Mezi budíky zvol Mapa a co hraje, spusť trasu a hudbu. Na úvodní stránce ťukni dvakrát na poslední ikonu. *Nejdřív hodiny, potom zase mapa i se skladbou.*
-- [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 a neodebral(a) jsi ho. *Nastavení zůstalo.*
-- [ ] **33. Motivy.** O špatném dotyku na úvodní stránce v Dlaždicích, Klidu a Krajině už víme, sleduj jen vzhled. V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
-- [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Zkoušek Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš nám, ať to dopadne jakkoli, zajímá nás to nejvíc.
-- [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Dojezd na palivo vedle data. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
+- [ ] **31. Ikona budíku.** V Nastavení, Mezi budíky zvol Mapa a skladba, spusť trasu a hudbu. Na úvodní stránce ťukni dvakrát na poslední ikonu. *Nejdřív hodiny, potom zase mapa i se skladbou.*
+- [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 nebo 0.8.0 a neodebral(a) jsi ho. *Nastavení zůstalo.*
+- [ ] **33. Motivy.** V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
+- [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Pokusů Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš nám, ať to dopadne jakkoli, zajímá nás to nejvíc.
+- [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Ukázat u data dojezd na palivo. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
+- [ ] **36. Dotyk.** V 0.8.1 nejdůležitější bod. V každém ze čtyř motivů ťukni desetkrát na každou ikonu úvodní stránky a vždycky se vrať. *Pokaždé zareaguje na první ťuknutí a nic dalšího se při tom nestane.* Když ne, zapiš si motiv, ikonu a čas.
+- [ ] **37. Nastavení a jazyk.** V každém motivu otevři pětkrát Nastavení ikonou na úvodní stránce. *Otevře se Nastavení, ne nabídka auta, a jazyk zůstane stejný.*
 
 ## Hotovo
 

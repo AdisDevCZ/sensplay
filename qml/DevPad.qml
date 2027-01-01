@@ -24,6 +24,7 @@ Rectangle {
         Repeater {
             model: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "<"]
             Press {
+                quick: true
                 objectName: modelData === "<" ? "devBack" : "devKey" + modelData
                 width: 150; height: 110; radius: 32; visible: modelData !== ""
                 onTapped: if (modelData === "<") pad.typed = pad.typed.slice(0, -1); else pad.key(modelData)

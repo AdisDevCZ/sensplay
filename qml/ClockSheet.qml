@@ -28,7 +28,7 @@ Rectangle {
         Rectangle { anchors.centerIn: parent; width: 30; height: 4; radius: 2; rotation: -45; color: skin.text }
     }
     Repeater {
-        model: [plane.w("Dnešní"), plane.w("Oblé"), plane.w("Patkové"), plane.w("Vysoké"), plane.w("Technické"), plane.w("Široké")]
+        model: [plane.w("Klasické"), plane.w("Oblé"), plane.w("Patkové"), plane.w("Vysoké"), plane.w("Technické"), plane.w("Široké")]
         Press {
             id: one
             objectName: "clockFont" + index
@@ -63,7 +63,7 @@ Rectangle {
     }
     Say { x: 28; y: 314; text: plane.w("Velikost"); color: skin.sub; font.pixelSize: 24 }
     Repeater {
-        model: [plane.w("Malé"), plane.w("Střední"), plane.w("Velké")]
+        model: [plane.w("Malá"), plane.w("Střední"), plane.w("Velká")]
         Press {
             objectName: "clockSize" + index
             property bool on: ((sheet.look >> 6) & 3) === index
@@ -81,7 +81,7 @@ Rectangle {
             Rectangle { visible: ((sheet.look >> 8) & 7) === index; anchors.centerIn: parent; width: 64; height: 64; radius: 32; color: skin.text }
             Rectangle { visible: ((sheet.look >> 8) & 7) === index; anchors.centerIn: parent; width: 56; height: 56; radius: 28; color: skin.card }
             Rectangle { anchors.centerIn: parent; width: 46; height: 46; radius: 23; color: plane.clockInks[index] }
-            MouseArea { objectName: "clockInk" + index; anchors.fill: parent; onClicked: plane.clockChoose(3, index) }
+            Tap { objectName: "clockInk" + index; anchors.fill: parent; onTapped: plane.clockChoose(3, index) }
         }
     }
     Press {

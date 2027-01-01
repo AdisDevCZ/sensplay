@@ -26,7 +26,7 @@ enum { CODE = 0x1E000, CODE_BYTES = 0x1A000 };         /* as in the core: the pa
 enum { STORE = 0, BEGUN = 2, WHICH = 3, ART = 6, PLAYS = 8, FROM_PHONE = 0x2F, MANAGER_WORDS = 12 };      /* in a manager, in words; FROM_PHONE: a byte, the car's sound is CarPlay's */
 enum { ENTRIES = 44, EACH = 48, ENTRIES_MOST = 5, KIND = 1, TITLE_AT = 3, ARTIST_AT = 5, IS_MUSIC = 1, KIND_MOST = 16 };      /* in the store; in an entry, in words */
 enum { FAR = 5, AFTER_POINTER = 3, WAYS_ALL = FAR + AFTER_POINTER, NOT_YET = -1, LEAST = 2 };      /* a text begins 0, 4, ... 16 bytes behind its place, or where one of the first three words there leads to */
-enum { LOOK_MS = 250, FIND_MS = 2000, RARE_MS = 60000, SURE = 2, KEPT_MS = 8000, MOVED_MS = 3000, ONCE_MS = 2000, LATE_MS = 3250, LONG_MS = 300000, LINES_MOST = 24 };      /* LATE_MS: so long after a song begins its name is there (Nordlys, in a car with an IHU 3.0) */
+enum { LOOK_MS = 250, FIND_MS = 2000, RARE_MS = 60000, SURE = 2, KEPT_MS = 8000, MOVED_MS = 3000,  ONCE_MS = 2000, LATE_MS = 3250, LONG_MS = 300000, LINES_MOST = 24 };      /* LATE_MS: so long after a song begins its name is there (Nordlys, in a car with an IHU 3.0) */
 
 static wchar_t folder[300];
 static volatile int wanted;
@@ -232,7 +232,10 @@ int song_get(song_now *to)
  * some minutes in a car): the last one stays while the iPhone plays, and for a while if it does not.
  * 0.8.0, a tester's car: the name of the song before stayed for good. DiPO.exe (read in 4971FD1F, not seen in a car) goes on to the next of its five entries with every other song and empties
  * an entry when its cover or its state fails to come; it then says of the entry it is at that it is no song, while the iPhone plays. So the last name stays only while DiPO.exe is at the entry
- * it was read from; once it has gone on, it stays MOVED_MS and no longer. A name read once at the new entry before that was emptied is taken. Why an entry is no song is said in the log, in numbers. */
+ * it was read from; once it has gone on, it stays MOVED_MS and no longer.
+ * 0.8.1, the owner's car with 0.8.0: DiPO.exe emptied the entry it was at 21 s into a song (kind 0, no name, play state 1) and wrote nothing for four minutes; the name stayed all that time, as it
+ * was kept anew with every look while the iPhone played. In 17 minutes of songs that were read well no entry was emptied while one played. So a name whose place is empty stays KEPT_MS, whether the
+ * iPhone plays or not, counted from when it was first found empty. A name read once at the new entry before that was emptied is taken. Why an entry is no song is said in the log, in numbers. */
 static void say_why(const entry_now *e, int moved)
 {
   u16 t[SONG_ROOM];
@@ -246,6 +249,7 @@ static void beat(unsigned now, int phone)              /* on the core's thread *
   static unsigned looked, found_at, lost_at, phone_since;
   static int kept, held, said_state = 99, bad, known, moved, shown_at = -1, seen_at = -1;
   static unsigned seen_when;
+  static u32 said_none; static int none_lines;
   static u32 played;
   static names shown, seen;
   names s;
@@ -271,7 +275,7 @@ static void beat(unsigned now, int phone)              /* on the core's thread *
     if (state == SONG_LOOKS && long_ago) state = SONG_NOT_FOUND;
   }
   if (state != said_state) { LOG("[song] state %d", state); said_state = state; }
-  if (state != SONG_READS) { kept = held = known = moved = 0; seen_at = -1; tell(state, 0, 0, -1); return; }
+  if (state != SONG_READS) { kept = held = known = moved = 0; seen_at = -1; said_none = 0; tell(state, 0, 0, -1); return; }
   int is = read_song(&s, &e);
   if (is < 0) {                                        /* it was right once and is not any more: looked for anew */
     if (++bad >= 8) { LOGE("[song] the place %x does not lead to a song's manager any more: looked for anew", info); info = 0; way = NOT_YET; bad = 0; }
@@ -285,17 +289,21 @@ static void beat(unsigned now, int phone)              /* on the core's thread *
       shown = s; kept = 1; another = 1; shown_at = (int)e.which; seen_at = -1;
       LOG("[song] another one%s", known ? "" : ", already begun");
     }
-    held = moved = 0;
+    held = moved = 0; said_none = 0;
   } else {
     if (e.read && seen_at == (int)e.which && now - seen_when < ONCE_MS && !(kept && !memcmp(&seen, &shown, sizeof seen))) {      /* read once, and emptied before the second look */
       shown = seen; shown_at = seen_at; kept = 1; known = 0; played = LATE_MS; another = 1; held = moved = 0;
       LOG("[song] another one, read once before its place was emptied");
     }
     seen_at = -1;
+    if (!kept && e.read) {                             /* 0.8.1: why nothing is shown is said also when nothing was shown before, once for each state of things */
+      u32 so = 1 + e.which + 8 * e.kind + 64 * e.state + 512 * e.from;
+      if (so != said_none && none_lines < LINES_MOST) { said_none = so; none_lines++; LOG("[song] nothing to show"); say_why(&e, 0); }
+    }
     if (kept) {
       int gone_on = e.read && (int)e.which != shown_at;
       if (gone_on && !moved) { moved = 1; lost_at = now; say_why(&e, 1); LOG("[song] the last one stays for %d ms only", MOVED_MS); }
-      else if (!held || (e.plays && !moved)) lost_at = now;
+      else if (!held) lost_at = now;                   /* 0.8.1: no longer anew with every look while the iPhone plays: see above */
       if (!held) { held = 1; LOG("[song] its place is empty, and the iPhone %s: the last one stays", e.plays ? "plays" : "does not play"); if (e.read && !moved) say_why(&e, 0); }
       if (now - lost_at < (moved ? (unsigned)MOVED_MS : (unsigned)KEPT_MS)) { s = shown; is = 1; } else { kept = moved = 0; LOG("[song] there is none now"); }
     }

@@ -22,7 +22,12 @@ static int larger(void);
  * map moved: 830 to 948 ms of every second for the 21 to 27 pictures it managed of the 28 to 30 that came, so it fell behind, pictures were lost ten times in 76 seconds, and the map ended. Half as many
  * pictures are asked for with it: 15 of 45 ms are 675 ms of a second. That an iPhone sends 15 when told so is known from an IHU 3.0 (above), not from this car */
 enum { RATE_LARGER = 15 };
-static u32 asked_rate(void) { return carplay_plane ? RATE_30 : larger() ? RATE_LARGER : (u32)dim_rate; }
+/* V60 0.8.1: that is the processor's limit. When the video chip decodes the map (dim_chip), 30 are asked for. If the chip does not do and the processor takes over (map_chip_failed), or pictures are lost at 30,
+ * that is remembered (the mark map-far-calm), and from the next connection on it is 15 again, until the way or the view is chosen anew. A connection that runs keeps the rate it was told */
+enum { RATE_LARGER_CHIP = 30 };
+static int fast_next, fast_there;                      /* what the next iPhone is to be told, and what the one that is there was: the larger picture at 30 */
+static volatile int far_calm;
+static u32 asked_rate(void) { return carplay_plane ? RATE_30 : larger() ? fast_next ? RATE_LARGER_CHIP : RATE_LARGER : (u32)dim_rate; }
 enum { MAP_W = 640, MAP_H = 384 };                     /* the rows of the driver display that can be seen, in whole blocks of 16 */
 /* What can be seen of it between the gauges, measured on a photo of the test colours: 463 of the 640 dots at the narrowest place, in the middle. An
  * iPhone puts the turn card at the side from 660 * 0.153 mm / (115 mm / 640) = 562 dots on, and above the map only if 0.3 of the height is more than
@@ -44,11 +49,16 @@ static int larger(void) { return far_next == 1 && !carplay_plane; }
 enum { FAR_LOST_MOST = 3, FAR_LOST_MS = 60000 };
 volatile int dim_far_slow;
 static int far_wanted(void) { return dim_far == 1 && dim_far_slow ? 0 : dim_far; }
+static int fast_wanted(void) { return far_wanted() == 1 && dim_chip && !map_chip_failed && !far_calm && !carplay_plane; }
 static int gave_way;                                   /* 0.7.0, after its review: it gave way while this iPhone is connected. That iPhone keeps the larger picture and its map goes on, so nothing has to be told anew:
                                                         * without this the state was DIM_REPLUG from then on, and the page took its shortcuts for unusable though the map was there */
 static void far_too_much(const char *why)
 {
   if (!larger() || dim_far_slow) return;
+  if (fast_there) {                                    /* V60 0.8.1: first with half as many pictures; only if that is too much as well, the usual size */
+    if (!far_calm) { far_calm = 1; keep_mark(L"map-far-calm", 1); choice = 1; LOGE("[map] the larger picture at 30 a second is too much for this unit (%s): 15 from the next connection on", why); }
+    return;
+  }
   dim_far_slow = 1; gave_way = 1; keep_mark(L"map-far-slow", 1); choice = 1;
   LOGE("[map] the larger picture is too much for this unit (%s): the usual size from the next connection on", why);
 }      /* asked_rate() above goes by it too */
@@ -441,13 +451,18 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
 {
   static u32 looked, taken, drawn_at, tries_at, held, since;
   static int tries, phone_was;
+  static int chip_was;
+  if (map_chip_failed && !chip_was) {                  /* V60 0.8.1: told by the decoder's thread. The chip may fail with each start: the next one begins with 15 */
+    chip_was = 1; choice = 1;
+    if (!far_calm && fast_there) { far_calm = 1; keep_mark(L"map-far-calm", 1); LOG("[map] the video chip did not do: the larger picture comes 15 times a second from the next connection on"); }
+  }
   open_app(now, session == 3 || session == 4);
   after_camera(now, session == 3 || session == 4);
   if (choice && (!next_set || (!(session == 3 || session == 4) && !stream))) {      /* V60 0.6: the first look, or no iPhone and none that still sends */
     choice = 0;                                        /* before they are read: one that is made just now is seen the next time */
     static int typed_next;
-    int other = !next_set || far_next != far_wanted() || shows_next != dim_shows || typed_next != dim_typed || low_next != dim_low;
-    next_set = 1; far_next = far_wanted(); shows_next = dim_shows; typed_next = dim_typed; low_next = dim_low;
+    int fast = fast_wanted(), other = !next_set || fast_next != fast || far_next != far_wanted() || shows_next != dim_shows || typed_next != dim_typed || low_next != dim_low;
+    next_set = 1; fast_next = fast; far_next = far_wanted(); shows_next = dim_shows; typed_next = dim_typed; low_next = dim_low;
     if (other && there) tell((u32)on);
   }
   if (changed) {
@@ -469,7 +484,7 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
     int r = ready(now);
     if (r < 0) { give_up(r); return; }
     if (!r) return;
-    active = 0; told = TOLD_NEXT; gave_way = 0;
+    active = 0; told = TOLD_NEXT; fast_there = fast_next; gave_way = 0;
   }
   into_ready(now);
   if (!active) {
@@ -493,7 +508,8 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
     if (memcmp(&is, &was, sizeof is))
       LOG("[map] told %u times, connected %u, asked for streams %u, for the map %u; the stream has come %u, ended %u; port %u, kind of key %u, bad %u, error %x", is.infos, is.sessions, is.setups, is.asked, is.came, is.ended, is.port, is.sealed, is.bad, is.error);
     if (is.infos != was.infos) {
-      told = TOLD_NEXT; gave_way = 0; since = now;
+      told = TOLD_NEXT; fast_there = fast_next; gave_way = 0; since = now;
+      LOG("[map] the iPhone has been told of %s picture, %u a second", larger() ? "the larger" : "the usual", asked_rate());
       fuse_set(now);
       if (!phone && (!tries_at || now - tries_at > 5000)) { tries_at = now | 1; tries++; }
     }
@@ -539,6 +555,7 @@ void dim_view(int far)
   dim_far = far < 0 ? 0 : far > 2 ? 2 : far;
   keep_mark(L"map-far", dim_far == 1); keep_mark(L"map-far-2", dim_far == 2);
   if (dim_far_slow) { dim_far_slow = 0; keep_mark(L"map-far-slow", 0); }
+  far_calm = 0; keep_mark(L"map-far-calm", 0);
   gave_way = 0;      /* chosen anew: it may be tried again */
   LOG("[map] more around the car: %d (1: a larger picture, 2: millimetres only), from the next connection on", dim_far);
   choice = 1;
@@ -547,5 +564,6 @@ volatile int dim_low;
 void dim_lower(int low) { dim_low = low != 0; keep_mark(L"map-low", dim_low); LOG("[map] the iPhone is asked for a map of %d rows, from the next connection on", dim_low ? MAP_H - DIM_LOW_ROWS : MAP_H); choice = 1; }
 volatile int dim_typed;
 void dim_type(int typed) { dim_typed = typed != 0; keep_mark(L"map-type", dim_typed); LOG("[map] the second screen is said %s its type, from the next connection on", dim_typed ? "with" : "without"); choice = 1; }
-void dim_way(int chip) { dim_chip = chip != 0; keep_mark(L"map-chip", dim_chip); LOG("[map] decoded by %s, from the next connection on", dim_chip ? "the video chip" : "the processor"); }      /* from the next connection on: another decoder would need a whole picture */
+void map_calm(void) { far_calm = 1; }                  /* remembered from an earlier start */
+void dim_way(int chip) { dim_chip = chip != 0; keep_mark(L"map-chip", dim_chip); far_calm = 0; keep_mark(L"map-far-calm", 0); choice = 1; LOG("[map] decoded by %s, from the next connection on", dim_chip ? "the video chip" : "the processor"); }      /* from the next connection on: another decoder would need a whole picture */
 void map_was_on(int rate) { no_asking = has_mark(L"key-bad"); dim_rate = rate; dim_state = DIM_WAITS; on = 1; changed = 1; }

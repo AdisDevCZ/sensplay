@@ -50,7 +50,7 @@ Item {
     property int weekday: 0                       // 0: Sunday
     property int range: -1                        // 0.8.0: the range on fuel as the car says it, -1: not known
     property int rangeOn: 0                       // shown next to the date, if the driver wants it (command 58)
-    property string rangeText: rangeOn === 1 && range > 0 && carState === 1 ? w("palivo") + " " + range + " km" : ""
+    property string rangeText: rangeOn === 1 && range > 0 && carState === 1 ? w("dojezd") + " " + range + " km" : ""
     property int logFull: 0                       // 0.7.0, a trial's switch: 1: the car's own notes of its restarts and its values byte by byte go along with the log
     property int lang: 0                          // 0.7.0: the language of the page and of what is drawn between the dials: 0 Czech, 1 English
     property int langSet: 1                       // what was chosen: 0 as the unit has it, 1 Czech, 2 English
@@ -108,29 +108,29 @@ Item {
         if (wants) goHome(); else if (car === 2) openCarPlay() }
     property string songLine: songIs !== 1 ? "" : songTitle + (songTitle !== "" && songArtist !== "" ? " – " : "") + songArtist
     property string songSays: {
-        if (songOn !== 1) return w("Pod mapou z iPhonu uvidíš název skladby a interpreta.")
-        if (songState === -1) return w("S verzí CarPlay v tomhle autě to nejde.")
-        if (songState === -2) return w("Název skladby se nenašel. Příčinu pomůže najít soubor z auta. Patří Volvu, nikam ho nezveřejňuj.")
-        if (songState === 1 || songState === 0) return w("Čeká na iPhone.")
-        if (songState === 2) return w("Hledám název skladby. Pusť na iPhonu hudbu.")
+        if (songOn !== 1) return w("Pod mapou z iPhonu uvidíš skladbu a interpreta.")
+        if (songState === -1) return w("S verzí CarPlay v tomhle autě to nefunguje.")
+        if (songState === -2) return w("Název skladby se nenašel. Zjistit proč pomůže soubor z auta. Patří Volvu, nikde ho nezveřejňuj.")
+        if (songState === 1 || songState === 0) return w("Čekám na iPhone.")
+        if (songState === 2) return w("Hledám název skladby. Pusť v iPhonu hudbu.")
         if (lateWords === 0) return w("Připraveno. Název se ukáže, až bude mezi budíky mapa.")
         return songLine !== "" ? songLine : w("Teď nic nehraje.")
     }
     // 0.7.0, on the page of the driver display: said only while the song is wanted and something stands in its way
-    property string songNote: songOn !== 1 ? "" : songState === -1 ? w("Co hraje tu nejde") : songState === -2 ? w("Název se nenašel") : songState === 2 ? w("Pusť hudbu, hledám název") : ""
-    property string farNote: dimFar === 1 && dimFarSlow === 1 ? w("Širší okolí auto nestíhalo, platí blízké") : w("Změní se, až iPhone odpojíš a připojíš")
-    property string dumpSays: dumpSaid === 1 ? w("Čtu soubor") : dumpSaid === 2 ? w("Ukládám na flashku") : dumpSaid === 3 ? w("Uloženo na flashku") : dumpSaid === 4 ? w("Flashka tu není, zasuň ji") : dumpSaid === 5 ? w("Flashka soubor nepřijala") : dumpSaid === 6 ? w("Soubor se zatím nenašel") : w("Soubor z auta na flashku")
+    property string songNote: songOn !== 1 ? "" : songState === -1 ? w("V tomhle autě to nejde") : songState === -2 ? w("Název se nenašel") : songState === 2 ? w("Pusť hudbu, hledám název") : ""
+    property string farNote: dimFar === 1 && dimFarSlow === 1 ? w("Širší okolí auto nezvládlo, zůstává blízké") : w("Projeví se po novém připojení iPhonu")
+    property string dumpSays: dumpSaid === 1 ? w("Načítám soubor") : dumpSaid === 2 ? w("Ukládám na flashku") : dumpSaid === 3 ? w("Uloženo na flashku") : dumpSaid === 4 ? w("Flashka není zasunutá") : dumpSaid === 5 ? w("Na flashku nejde zapsat") : dumpSaid === 6 ? w("Soubor se zatím nenašel") : w("Soubor z auta")
     function hex(n) { return "0x" + (n >>> 0).toString(16).toUpperCase() }
     function keyName(n) { return n === 0x01000080 ? w("přehrát") : n === 0x01000082 ? w("předchozí") : n === 0x01000083 ? w("další") : n === 0x01000085 || n === 0x01000086 ? w("pauza") : hex(n) }
-    property string keySays: lateKeys === 0 ? w("Auto stisky aplikaci nepředává.") : keyLearning === 1 ? w("Stiskni tlačítko na volantu.") : keyCount === 0 ? w("Zatím nepřišel žádný stisk.") : w("Poslední stisk: ") + keyName(keyCode) + (keyCount > 1 ? w(", celkem ") + keyCount : "")
-    property string keyHas: keyLearnt === 0 ? w("Zatím není vybrané žádné tlačítko.") : w("Vybrané tlačítko: ") + keyName(keyLearnt) + w(". Svou původní funkci si nechá.")
+    property string keySays: lateKeys === 0 ? w("Auto aplikaci tlačítka nehlásí.") : keyLearning === 1 ? w("Stiskni tlačítko na volantu.") : keyCount === 0 ? w("Zatím žádné stisknutí.") : w("Naposled: ") + keyName(keyCode) + (keyCount > 1 ? w(", celkem ") + keyCount : "")
+    property string keyHas: keyLearnt === 0 ? w("Zatím není vybrané žádné tlačítko.") : w("Vybrané tlačítko: ") + keyName(keyLearnt) + w(". Jeho běžná funkce zůstane.")
     property string bootSays: {
         if (boot === -2) return w("V tomhle autě se to nepodařilo spustit, proto je to vypnuté.")
         if (boot === -1) return w("Nastavení se nepodařilo uložit.")
-        if (boot === 2) return w("Dvakrát po sobě se to nepovedlo, vypnulo se to samo.")
-        if (boot === 3) return w("Zkouším, jestli to v tomhle autě jde.")
-        if (boot === 1) return w("Začne platit, až auto zamkneš a pár minut počkáš. Vypne to i flashka se složkou CarPlayV60-off.")
-        return w("Aplikace se po nastartování otevře sama. Zatím pokus, v autě nevyzkoušeno.")
+        if (boot === 2) return w("Dvakrát po sobě to nevyšlo, proto se to samo vypnulo.")
+        if (boot === 3) return w("Zkouším, jestli to v tomhle autě funguje.")
+        if (boot === 1) return w("Začne fungovat, až auto zamkneš a pár minut počkáš. Nouzově to vypneš flashkou se složkou CarPlayV60-off.")
+        return w("Aplikace se po nastartování auta otevře sama. V autě zatím nevyzkoušeno.")
     }
 
     property bool slow: false                     // CarPlay takes longer to open than it should
@@ -249,18 +249,18 @@ Item {
     // ---- words ----
     property bool trouble: car < 0 || wants && live < 0
     property string says: {
-        if (car === -3) return w("Už běží jiná aplikace pro CarPlay, třeba CarPlay Full. Najednou může běžet jen jedna. Odinstaluj ji, zamkni auto a nech ho asi půl hodiny stát.")
-        if (car === -2) return w("S verzí CarPlay v tomhle autě aplikace zatím neumí pracovat. Nic nezměnila. Číslo verze: ") + (sum >>> 0).toString(16).toUpperCase() + "."
-        if (car === -1) return w("S CarPlay v autě se nejde spojit. Nic se nezměnilo.")
+        if (car === -3) return w("Už běží jiná aplikace pro CarPlay, třeba CarPlay Full. Běžet může jen jedna. Tu druhou odinstaluj, zamkni auto a nech ho asi půl hodiny stát.")
+        if (car === -2) return w("Verzi CarPlay v tomhle autě aplikace zatím nezná. V autě nic nezměnila. Číslo verze: ") + (sum >>> 0).toString(16).toUpperCase() + "."
+        if (car === -1) return w("Nedaří se spojit s CarPlay v autě. Nic se nezměnilo.")
         if (car === 0) return w("Hledám CarPlay v autě.")
-        if (live === 3) return w("iPhone se připojí ještě jednou kvůli celé obrazovce. Trvá to asi 10 sekund.")
-        if (live === -5) return w("iPhone se nevrátil. Odpoj ho a znovu připoj.")
+        if (live === 3) return w("iPhone se ještě jednou připojí, aby byl CarPlay přes celou obrazovku. Trvá to asi 10 sekund.")
+        if (live === -5) return w("iPhone se znovu nepřipojil. Odpoj ho a znovu připoj.")
         if (car === 1) return w("Připoj iPhone kabelem.")
         if (live === -1) return w("CarPlay se nepodařilo zobrazit.")
         if (live === -2) return w("CarPlay v autě neodpovídá.")
         if (live === -3) return w("iPhone neposlal obraz.")
-        if (live === -4) return w("Auto teď CarPlay nedokáže přehrát.")
-        if (away) return w("CarPlay se ukáže na celé obrazovce.")
+        if (live === -4) return w("Auto teď nedokáže CarPlay zobrazit.")
+        if (away) return w("CarPlay se ukáže, až aplikaci zvětšíš na celou obrazovku.")
         if (live === 1 || goLive.running || asked.running) return w("Otevírám CarPlay.")
         return w("iPhone je připojený.")
     }
@@ -286,7 +286,7 @@ Item {
     property bool logWaits: false                 // for so long that the stick may be stuck
     onLogSaidChanged: logWaits = false
     Timer { interval: 20000; running: plane.logSaid === 1; onTriggered: plane.logWaits = true }
-    property string logSays: logSaid === 1 ? logWaits ? w("Flashka zatím neodpovídá") : w("Ukládám na flashku") : logSaid === 2 ? w("Uloženo na flashku") : logSaid === 3 ? w("Flashka tu není, zasuň ji") : logSaid === 4 ? w("Flashka záznam nepřijala") : w("Záznam pro hledání chyb")
+    property string logSays: logSaid === 1 ? logWaits ? w("Flashka zatím neodpovídá") : w("Ukládám na flashku") : logSaid === 2 ? w("Uloženo na flashku") : logSaid === 3 ? w("Flashka není zasunutá") : logSaid === 4 ? w("Na flashku nejde zapsat") : w("Záznam chyb")
 
     // ---- the map on the driver display: 60 a second, decoded by the processor, as the video chip is CarPlay's. If the processor's decoder ends the app, the core
     // takes the video chip by itself ----
@@ -308,38 +308,48 @@ Item {
     function clockChoose(k, x) { if (clockPlace !== 2) command(53, clockWith(clockMid, k, x)); if (clockPlace !== 1) command(54, clockWith(clockDim, k, x)) }
     function clockWhere(p) { var q = clockPlace === 2 ? clockDim : clockMid; command(55, p); if (p === 0) { command(53, q); command(54, q) } }      // „Všude“: oboje hodiny dostanou to, co bylo právě vidět v nabídce
     function clockReset() { command(55, 0); command(53, 80); command(54, 80) }
-    onScrChanged: { if (scr !== "home") clockSheet = false; if (scr !== "set") devPad = false }
-    onFullChanged: if (!full) { clockSheet = false; devPad = false }
+    onScrChanged: { if (scr !== "home") clockSheet = false; if (scr !== "set") devPad = false; settle.restart() }
+    onFullChanged: { if (!full) { clockSheet = false; devPad = false } settle.restart() }
+    // 0.8.1: po změně stránky se 300 ms nebere nový dotyk (Tap.qml). V autě jedno ťuknutí na ikonu Nastavení stisklo i tlačítko jazyka, které se pod prstem objevilo na nové stránce
+    property bool settling: settle.running
+    property bool tapping: tapGap.running          // 250 ms po platném ťuknutí (Tap.qml). Timer, ne Date.now(): hodiny jednotky se mohou posunout zpět
+    property real tapX: -100
+    property real tapY: -100
+    function tapNow(x, y) { tapX = x; tapY = y; tapGap.restart() }
+    Timer { id: tapGap; interval: 250 }
+    Timer { id: settle; interval: 300 }
+    // do záznamu jen místo a čas: 61 prst dopadl, 62 zvedl se a platí, 63 zvedl se mimo, 64 dotyk si vzalo auto, 65 dopadl hned po změně stránky a nebere se. Hodnota je x * 1000 + y
+    function touched(what, x, y) { command(what, Math.max(0, Math.min(999, Math.round(x))) * 1000 + Math.max(0, Math.min(999, Math.round(y)))) }
     property int dimLow: 0                        // 0.7.2
     function dimSwap() { if (dialGuided === 2) command(41, 3); else { command(41, 2); if (dialIdle === 3) command(40, 0) } }      // 0.7.2, ikona Budíky: s trasou mapa <-> vždy hodiny (kdyby bez trasy bylo okno auta, i tam hodiny a datum)
     function dimBest() { command(4, 60) }           // 0.7.0: what decodes the map is a trial's switch now (command 5), no longer set back with each turning on
     function dimOff() { command(4, 0) }
     // 0.7.0, druhé sestavení: věta platí i pro „okno auta“ a pro hodiny při trase; dřív tam stálo „Mapa je zapnutá.“, i když se mapa neukáže
-    property string dimChoices: dialGuided === 2 && dialIdle === 1 ? w("Mezi budíky uvidíš vždy hodiny.") : w("S navigací v iPhonu uvidíš ") + [w("mapu"), w("mapu a co hraje"), w("hodiny")][dialGuided] + w(", bez ní ") + [w("hodiny a datum"), w("hodiny"), w("co hraje"), w("okno auta")][dialIdle] + "."
+    property string dimChoices: dialGuided === 2 && dialIdle === 1 ? w("Mezi budíky uvidíš vždy hodiny.") : w("S navigací v iPhonu uvidíš ") + [w("mapu"), w("mapu a skladbu"), w("hodiny")][dialGuided] + w(", bez ní ") + [w("hodiny a datum"), w("hodiny"), w("skladbu"), w("původní displej")][dialIdle] + "."
     property string dimSays: {
-        if (dim === -6) return w("Minule to krátce po připojení iPhonu spadlo, proto je okno vypnuté. S bezdrátovým adaptérem ho nezapínej.")
+        if (dim === -6) return w("Minule po připojení iPhonu došlo k pádu, proto je mapa vypnutá. S bezdrátovým adaptérem ji nezapínej.")
         if (dim === -5) return w("Mapa se vypnula, aby se CarPlay nesekal. Znovu se zapne při dalším připojení iPhonu.")
-        if (dim === -4) return w("Auto teď mapu nedokáže přehrát.")
-        if (dim === -3) return w("S verzí CarPlay v tomhle autě mapa zatím nejde.")
-        if (dim === -2) return w("S CarPlay v autě se nejde spojit.")
-        if (dim === -1) return w("S mapou se iPhone nepřipojil, proto se mapa vypnula.")
-        if (dim > 0 && dimClock && route !== 1 && (dim === 1 || dim === 5)) return route === 2 ? w("Teď tě vede navigace auta, proto je mezi budíky její mapa.") : dimChoices
-        if (dim > 0 && route === 2) return w("Teď tě vede navigace auta. Mapa z iPhonu se ukáže, až trasu v autě zrušíš.")
-        if (dim === 0) return w("Pokus, zapínej jen ve stojícím autě. S bezdrátovým adaptérem nezapínej, jednotka se může restartovat.")
-        if (dim === 1) return w("V nastavení auta zapni mapu na displeji řidiče a trasu v autě nezadávej. Pak připoj iPhone.")
+        if (dim === -4) return w("Auto teď nedokáže mapu zobrazit.")
+        if (dim === -3) return w("S verzí CarPlay v tomhle autě mapa zatím nefunguje.")
+        if (dim === -2) return w("Nedaří se spojit s CarPlay v autě.")
+        if (dim === -1) return w("Se zapnutou mapou se iPhone nepřipojil, proto se mapa vypnula.")
+        if (dim > 0 && dimClock && route !== 1 && (dim === 1 || dim === 5)) return route === 2 ? w("Jedeš podle navigace v autě, proto je mezi budíky její mapa.") : dimChoices
+        if (dim > 0 && route === 2) return w("Jedeš podle navigace v autě. Mapa z iPhonu se ukáže, až v ní trasu zrušíš.")
+        if (dim === 0) return w("Zatím pokus: zapínej jen ve stojícím autě. S bezdrátovým adaptérem nezapínej, systém auta se může restartovat.")
+        if (dim === 1) return w("V nastavení auta zapni mapu na displeji řidiče a v jeho navigaci nezadávej trasu. Pak připoj iPhone.")
         if (dim === 3) return w("Čekám na mapu z iPhonu.")
         if (dim === 4) return w("Tenhle iPhone mapu neposílá.")
         if (dim === 5) return dimChoices
         return w("Odpoj iPhone a znovu ho připoj.")
     }
-    property string mapHint: dim === 2 ? w("Pro mapu odpoj a připoj iPhone") : car === 2 && dim === 3 ? w("Čekám na mapu z iPhonu") : car === 2 && (dim === 0 || dim === 1) ? w("Zkratky jdou jen s mapou mezi budíky") : dim === 4 ? w("iPhone mapu neposílá") : dim === -5 || dim === -6 ? w("Mapa se vypnula") : dim < 0 ? w("Mapa teď nejde") : ""
+    property string mapHint: dim === 2 ? w("Kvůli mapě znovu připoj iPhone") : car === 2 && dim === 3 ? w("Čekám na mapu z iPhonu") : car === 2 && (dim === 0 || dim === 1) ? w("Zkratky fungují jen s mapou mezi budíky") : dim === 4 ? w("iPhone mapu neposílá") : dim === -5 || dim === -6 ? w("Mapa se vypnula") : dim < 0 ? w("Mapa teď nejde") : ""
     property string pinchSays: {
-        if (pinch === -3) return w("Po připojení iPhonu to spadlo, proto je to vypnuté.")
-        if (pinch === -2) return w("S tímhle iPhonem to nejde. Jeden prst funguje dál.")
-        if (pinch === -1) return w("S verzí CarPlay v tomhle autě to nejde.")
-        if (pinch === 0) return w("Kdyby pak CarPlay nereagoval na dotyk, vypni to.")
+        if (pinch === -3) return w("Po připojení iPhonu došlo k pádu, proto je to vypnuté.")
+        if (pinch === -2) return w("S tímhle iPhonem to nejde. Jedním prstem ano.")
+        if (pinch === -1) return w("S verzí CarPlay v tomhle autě to nefunguje.")
+        if (pinch === 0) return w("Když CarPlay přestane reagovat na dotyk, vypni to.")
         if (pinch === 2) return w("Odpoj iPhone a znovu ho připoj.")
-        return w("Až po připojení iPhonu. Apple Mapy potřebují iOS 26.")
+        return w("Funguje po připojení iPhonu. Mapy Apple od iOS 26.")
     }
 
     // Until a typeface is there, and where it cannot be read, the unit's own is used
@@ -367,12 +377,12 @@ Item {
         // (rychlejší start); když ji řidič otevře dřív, načte se hned. Načítají se jen soubory a obrázky zvoleného motivu
         Loader { objectName: "tile"; anchors.fill: parent; visible: !plane.full && !plane.showing; active: plane.tileSeen || plane.later; asynchronous: !plane.tileSeen; source: skin.theme === 0 ? "Tile.qml" : "TileM.qml" }
         Loader { objectName: "home"; anchors.fill: parent; visible: plane.full && plane.scr === "home"; active: plane.homeSeen || plane.later; asynchronous: !plane.homeSeen; source: "Home" + skin.file + ".qml" }
-        Loader { objectName: "car"; anchors.fill: parent; active: plane.full && plane.scr === "car"; source: "Car.qml" }
-        Loader { objectName: "set"; anchors.fill: parent; active: plane.full && plane.scr === "set"; source: skin.theme === 1 ? "Settings2.qml" : "Settings.qml" }
-        Loader { objectName: "theme"; anchors.fill: parent; active: plane.full && plane.scr === "theme"; source: "Themes.qml" }
-        Loader { objectName: "lab"; anchors.fill: parent; active: plane.full && plane.scr === "lab"; source: "Lab.qml" }
-        Loader { objectName: "dials"; anchors.fill: parent; active: plane.full && plane.scr === "dials"; source: "Dials.qml" }
-        Loader { objectName: "look"; anchors.fill: parent; active: plane.full && plane.scr === "look"; source: "Look.qml" }
+        Loader { objectName: "car"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "car"; source: "Car.qml" }
+        Loader { objectName: "set"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "set"; source: skin.theme === 1 ? "Settings2.qml" : "Settings.qml" }
+        Loader { objectName: "theme"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "theme"; source: "Themes.qml" }
+        Loader { objectName: "lab"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "lab"; source: "Lab.qml" }
+        Loader { objectName: "dials"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "dials"; source: "Dials.qml" }
+        Loader { objectName: "look"; anchors.fill: parent; onLoaded: settle.restart(); active: plane.full && plane.scr === "look"; source: "Look.qml" }
 
         Column {                                   // CarPlay, while there is no picture
             objectName: "wait"
@@ -387,7 +397,7 @@ Item {
                 width: parent.width; height: 110
                 kind: 2; normal: skin.go; pressed: skin.goDown
                 onTapped: { if (!plane.large) plane.command(1, 1); if (plane.car === 2) plane.show() }
-                Say { objectName: "againText"; anchors.centerIn: parent; text: plane.car === 1 ? w("Použít celou obrazovku") : plane.live < 0 ? w("Zkusit znovu") : "CarPlay"; weight: 6; font.pixelSize: 36; color: skin.theme === 0 ? skin.text : skin.dark }      // 0.8.0: na barvě motivu je text tmavý
+                Say { objectName: "againText"; anchors.centerIn: parent; text: plane.car === 1 ? w("Zvětšit na celou obrazovku") : plane.live < 0 ? w("Zkusit znovu") : "CarPlay"; weight: 6; font.pixelSize: 36; color: skin.theme === 0 ? skin.text : skin.dark }      // 0.8.0: na barvě motivu je text tmavý
             }
         }
         Say {
@@ -396,7 +406,7 @@ Item {
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600
             color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap
-            text: w("Aby byl CarPlay velký, odpoj iPhone a znovu ho připoj. Když to nepomůže, nech zamčené auto asi půl hodiny stát.")
+            text: w("CarPlay zvětšíš tak, že iPhone odpojíš a znovu připojíš. Když to nepomůže, zamkni auto a nech ho asi půl hodiny stát.")
         }
         MouseArea {
             objectName: "touch"

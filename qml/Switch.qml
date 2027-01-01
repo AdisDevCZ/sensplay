@@ -14,5 +14,5 @@ Item {
         color: item.on ? skin.switched : skin.off
         Rectangle { x: item.on ? 40 : 4; y: 4; width: 48; height: 48; radius: 24; color: item.on ? skin.knobOn : skin.knobOff }
     }
-    MouseArea { anchors.fill: parent; onClicked: item.chosen(!item.on) }
+    Tap { anchors.fill: parent; onTapped: item.chosen(!item.on) }
 }
