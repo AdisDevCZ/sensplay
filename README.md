@@ -63,7 +63,7 @@ The model or the year does not reliably tell which CarPlay program a car has, an
 
 ## What has been tried in a car
 
-One car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran the author's own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
+Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran the author's own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
 
 **0.8.0: nothing yet.**
 
@@ -154,7 +154,7 @@ It reads and changes the memory of the car's own CarPlay program while that runs
 | Folder or file | What it is |
 |---|---|
 | `qml/` | The pages of the app |
-| `shell.cpp`, `main.cpp`, `car.c`, `song.c`, `dial.c`, `strip.c`, `letters.c`, `boot.c` | The app's program: window, the car's values, the song, the clock and the texts between the dials |
+| `shell.cpp`, `main.cpp`, `car.c`, `song.c`, `dial.c`, `strip.c`, `letters.c`, `menuicon.c`, `boot.c` | The app's program: window, the car's values, the song, the icon in the car's menu, the clock and the texts between the dials |
 | `start/` | A small program that can open the app when the car starts, off after installing |
 | `carplay-core/` | CarPlay Core, changed |
 | `obrazky/` | What the pictures and the typeface are made from |
@@ -233,7 +233,7 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 
 ### Co se zkoušelo v autě
 
-Jen v jednom autě, V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm autorova verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
+Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm autorova verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
 
 * **0.8.0: zatím nic.**
 * **Zprávy testerů, starší verze:** v XC90 s IHU 3.2 aplikace fungovala, jen se mezi budíky neměnil název skladby, a **po spuštění s bezdrátovým adaptérem se restartovala celá jednotka**.
