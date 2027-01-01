@@ -124,7 +124,7 @@ Po instalaci je zapnuté jen tlačítko z CarPlay zpět do aplikace a navigace j
 | Po připojení iPhonu rovnou CarPlay | CarPlay se otevře hned, jak iPhone připojíš. |
 | Tlačítko z CarPlay zpět do aplikace | Ikona auta v dolní liště CarPlay. |
 | Navigace | Waze, Google Mapy nebo Apple Mapy. V autě jsme zkoušeli Waze a Google Mapy. |
-| Záznam pro hledání chyb, Uložit | Uloží na flashku záznam o tom, co aplikace dělala. Je jen pro tebe, viz kapitola 9. |
+| Záznam pro hledání chyb, Uložit | Uloží na flashku záznam o tom, co aplikace dělala. Je jen pro tebe. Nejdřív odpoj iPhone, viz kapitola 9. |
 | Motiv a auto | Vzhled aplikace, jeho barva, dojezd na palivo a auto. Viz níž. |
 | Přibližování dvěma prsty | Mapu přiblížíš dvěma prsty. Začne platit po novém připojení iPhonu. Apple Mapy k tomu potřebují iOS 26. |
 
@@ -174,7 +174,7 @@ Místo kresby můžeš mít **vlastní obrázek**:
 
 1. Připrav obrázek auta šikmo zepředu, přídí doleva, s průhledným pozadím. Ořízni ho těsně kolem auta.
 2. Ulož ho jako PNG pod názvem `auto.png`, široký 660 bodů. Větší než 1320 × 580 bodů nebo 1 MB aplikace nevezme.
-3. Zkopíruj ho na flashku přímo, ne do složky. Flashku zapoj do auta.
+3. Zkopíruj ho na flashku přímo, ne do složky. Odpoj iPhone a pak zapoj flashku do auta.
 4. Na stránce Vzhled auta přepni vpravo nahoře na **Vlastní obrázek** a ťukni na **Načíst z flashky**. Pak ji můžeš vytáhnout.
 
 Dokud platí vlastní obrázek, model se nevolí. Zpátky ke kresbě vede tlačítko **Původní auto**. Když aplikace při načítání obrázku skončí, příště ho sama vypne a na téhle stránce nabídne **Zkusit znovu**. Použij jen obrázek, na který máš právo. Aplikace ho nikam neposílá.
@@ -237,7 +237,15 @@ Projdi seznam **[Co vyzkoušet](co-vyzkouset.md)**. Pak vyplň krátké hlášen
 
 > **Hlášení na GitHubu vidí každý.** Nedávej do něj SPZ, VIN, adresu, polohu, jména ani záznam z flashky.
 
-**Záznam:** nikam ho neposílej a nezveřejňuj. Tlačítko **Uložit** u záznamu v **Nastavení** ho dá na flashku do složky `CarPlayV60-zaznam`. Můžeš se do něj podívat sám(a): na jednom z prvních řádků je za slovem `DiPO.exe` číslo programu CarPlay a v hlášení nám stačí to. Aplikace si pamatuje jen poslední tři spuštění.
+**Záznam:** nikam ho neposílej a nezveřejňuj. Můžeš se do něj podívat sám(a): na jednom z prvních řádků je za slovem `DiPO.exe` číslo programu CarPlay a v hlášení nám stačí to. Aplikace si pamatuje jen poslední tři spuštění.
+
+**Jak záznam uložit:** flashka a iPhone nejdou zároveň. Ve V60 auto flashku zablokuje, dokud je iPhone připojený kabelem, a pustí místo ní CarPlay. Jak se chovají jiná auta, nevíme, proto to všude dělej v tomhle pořadí:
+
+1. Vyzkoušej, co chceš, s připojeným iPhonem.
+2. Zaparkuj a odpoj iPhone. Aplikaci nezavírej.
+3. Zasuň flashku.
+4. V **Nastavení** ťukni u záznamu na **Uložit** a počkej, až aplikace napíše **Uloženo**. Záznam je na flashce ve složce `CarPlayV60-zaznam`.
+5. Flashku vytáhni. Pak můžeš iPhone zase připojit.
 
 **Co v záznamu je:** číslo programu CarPlay, nastavení aplikace, jazyk auta, kdy aplikace běžela, kdy se připojil iPhone, kdy byla kamera nebo hovor, kdy běžela navigace, jak plynulý byl obraz, dojezd, spotřeba a tlaky. **Co do něj aplikace nepíše:** polohu, cíl cesty, názvy skladeb, kontakty ani jméno telefonu.
 

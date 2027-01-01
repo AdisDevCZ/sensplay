@@ -121,7 +121,7 @@ After installing, only the button from CarPlay back to the app is on, and the na
 | Open CarPlay when the app opens | Skips the start page. |
 | Open CarPlay when an iPhone connects | CarPlay opens as soon as you connect the iPhone. |
 | Button from CarPlay back to the app | The car icon in the CarPlay dock. |
-| Log for finding faults, Save | Puts a record of what the app did on a USB stick. It is for yourself, see chapter 9. |
+| Log for finding faults, Save | Puts a record of what the app did on a USB stick. It is for yourself. Unplug the iPhone first, see chapter 9. |
 | Navigation | Waze, Google Maps or Apple Maps. Waze and Google Maps have been tried in a car. |
 | Theme and car | The look of the app, its colour, the fuel range, and the car. See below. |
 | Pinch to zoom | Zoom the map with two fingers. Takes effect once the iPhone is connected again. Apple Maps needs iOS 26 for it. |
@@ -172,7 +172,7 @@ You can also have **your own picture** instead of the drawing:
 
 1. Prepare a picture of the car from the front and side, facing left, with a transparent background. Crop it close to the car.
 2. Save it as a PNG named `auto.png`, 660 points wide. The app does not take more than 1320 × 580 points or 1 MB.
-3. Copy it to the stick itself, not into a folder. Plug the stick into the car.
+3. Copy it to the stick itself, not into a folder. Unplug the iPhone, then plug the stick into the car.
 4. On the page Car look switch to **Own picture** at the top right and tap **Load from stick**. Then you can take the stick out.
 
 While your own picture is on, there is no choice of model. The button **Original car** brings the drawing back. If the app ends while it loads the picture, it turns the picture off next time and offers **Try again** on this page. Use only a picture you have the right to use. The app sends it nowhere.
@@ -235,7 +235,15 @@ Go through the list **[What to try](what-to-try.md)**. Then fill in the short re
 
 > **Everyone can see a report on GitHub.** Do not put number plates, the VIN, addresses, locations, names or the log from the USB stick in it.
 
-**The log:** do not send it and do not post it anywhere. In **Settings** the button **Save** beside the log puts it on a USB stick, in the folder `CarPlayV60-zaznam`. You can use it yourself: one of its first lines has the number of your car's CarPlay program after the word `DiPO.exe`, and that number is all we need in a report. The app keeps only its last three runs.
+**The log:** do not send it and do not post it anywhere. You can use it yourself: one of its first lines has the number of your car's CarPlay program after the word `DiPO.exe`, and that number is all we need in a report. The app keeps only its last three runs.
+
+**Saving the log:** the stick and the iPhone do not work at the same time. In the V60, the car blocks the stick while the iPhone is connected by cable and runs CarPlay instead. We do not know how other cars behave, so do it in this order everywhere:
+
+1. Try what you want to try, with the iPhone connected.
+2. Park and unplug the iPhone. Do not close the app.
+3. Plug in the stick.
+4. In **Settings** tap **Save** beside the log and wait until the app says **Saved**. The log is on the stick in the folder `CarPlayV60-zaznam`.
+5. Take the stick out. Then you can connect the iPhone again.
 
 **What the log contains:** the number of the CarPlay program, the app's settings, the car's language, when the app ran, when the iPhone was connected, when the camera or a call was on, when navigation was running, how smooth the picture was, range, fuel consumption and tyre pressures. **What the app does not write into it:** your location, your destination, song names, contacts or the name of your phone.
 

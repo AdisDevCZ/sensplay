@@ -48,7 +48,7 @@ body:
     id: program
     attributes:
       label: "Číslo programu CarPlay"
-      description: "Když ho aplikace ukázala. Je i v prvních řádcích záznamu za slovem DiPO.exe, třeba 4971FD1F"
+      description: "Když ho aplikace ukázala. Je i v prvních řádcích záznamu za slovem DiPO.exe, třeba 4971FD1F. Než záznam uložíš na flashku, odpoj iPhone"
   - type: dropdown
     id: mapa
     attributes:

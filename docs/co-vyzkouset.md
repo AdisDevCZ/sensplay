@@ -63,7 +63,7 @@ Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a
 ## E. Vzhled auta, ve stoje a kdykoli
 
 - [ ] **26. Výběr modelu.** V Nastavení, Vzhled auta vyber svůj model. Zmenši aplikaci tlačítkem Domů a zase ji otevři. *Stejné auto je na úvodní stránce i v dlaždici.* Vyzkoušej i všechna čtyři pozadí.
-- [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. *Obrázek se načte a zůstane i bez flashky.*
+- [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. Než zasuneš flashku, odpoj iPhone. *Obrázek se načte a zůstane i bez flashky.*
 
 ## F. Novinky v 0.7.2 a 0.8.0, ve stoje
 
@@ -75,5 +75,7 @@ Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a
 - [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Dojezd na palivo vedle data. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
 
 ## Hotovo
+
+Když si chceš uložit záznam, nejdřív odpoj iPhone, aplikaci nech otevřenou a teprve potom zasuň flashku. Kroky jsou v [návodu](navod.md) v kapitole 9.
 
 Vyplň hlášení na GitHubu: [Issues](../../../issues/new/choose). Jak na to, je v [návodu](navod.md) v kapitole 9. Pomůže i zpráva, že je všechno v pořádku.

@@ -48,7 +48,7 @@ body:
     id: program
     attributes:
       label: "Number of the CarPlay program"
-      description: "If the app showed one. It is also in the first lines of the log after the word DiPO.exe, for example 4971FD1F"
+      description: "If the app showed one. It is also in the first lines of the log after the word DiPO.exe, for example 4971FD1F. Unplug the iPhone before you save the log to a stick"
   - type: dropdown
     id: mapa
     attributes:

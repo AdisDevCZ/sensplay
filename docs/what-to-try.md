@@ -63,7 +63,7 @@ Numbers 23 to 25 and 28 are left out for that reason. If you have already used a
 ## E. Car look, parked, at any time
 
 - [ ] **26. Choosing the model.** In Settings, Car look choose your model. Make the app small with the Home button and open it again. *The same car is on the start page and in the tile.* Try all four backgrounds too.
-- [ ] **27. Own picture.** Optional, chapter 6 of the guide says how. *The picture loads and stays without the stick.*
+- [ ] **27. Own picture.** Optional, chapter 6 of the guide says how. Unplug the iPhone before you plug in the stick. *The picture loads and stays without the stick.*
 
 ## F. New in 0.7.2 and 0.8.0, parked
 
@@ -75,5 +75,7 @@ Numbers 23 to 25 and 28 are left out for that reason. If you have already used a
 - [ ] **35. Fuel range.** On the page Theme and car turn on Fuel range next to the date. *The number is the same as on the driver display.* Some cars do not send it. Nothing is shown then.
 
 ## Done
+
+If you want to save the log for yourself, unplug the iPhone first, leave the app open and only then plug in the stick. Chapter 9 of the [guide](guide.md) has the steps.
 
 Fill in the report on GitHub: [Issues](../../../issues/new/choose). Chapter 9 of the [guide](guide.md) says how. Hearing that everything works helps too.
