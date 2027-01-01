@@ -5,6 +5,9 @@
  * upper half of Waze's strip with the time of arrival (about y 348 to 407), and higher up it lies over the car's arrow. The owner chose it under the map (31 December): while there is a line, the map is made
  * seven eighths as large by the core, 560 x 336 in rows 40 to 375 (dim_picture.under, 48 rows), and the line is in the rows that this leaves, 378 to 411, where the display is black. What can be
  * seen of the display ends at about row 415.
+ * 0.7.2, from the car (0.7.0, 31 December evening): the smaller map had sharp edges beside the gauges and black between them. The owner: the map as large as without a line, cut at its top and its bottom.
+ * The core now cuts 20 rows at each (UNDER 40), the map is in rows 40 to 383 in its whole width, and the line is in rows 384 to 417, its letters well above 415. The iPhone is told that its cards
+ * belong into rows 16 to 367 of its 384 (SAFE_Y, SAFE_H in the core's map.c), so 4 rows of them can be lost at each end; on the photos Google Maps' card of the turn begins at about row 21.
  *
  * 0.7.0: how it looks is the picture that the owner chose (31 December, "design udělat jinak"): no plate and no time, a note, the title in white and the artist in grey behind it, all of it in the
  * middle. What does not fit loses the end of the artist first, then the artist, then the end of the title. Paused, it is dimmer. */
@@ -13,7 +16,7 @@
 #include "carplay_core.h"
 #include "util.h"
 
-enum { W = 448, H = 34, X = 96, Y = 378, UNDER = 48, PAD = 8, NOTE_STEP = 22, GAP = 12, LEAST = 48 };
+enum { W = 448, H = 34, X = 96, Y = 384, UNDER = 40, PAD = 8, NOTE_STEP = 22, GAP = 12, LEAST = 48 };
 enum { BLACK = 0xFF000000u, WHITE = 0xFFFFFF, GREY = 0xB2BCC7, NOTE = 0xC5CCD4, DIM = 0x7D8894, DIMMER = 0x5E6873 };      /* the colours of the page */
 
 static letters bold, plain;

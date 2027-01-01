@@ -6,6 +6,7 @@ Item {
     id: own
     property bool tile: false
     property bool ready: plane.ownCar === 1 && photo.status === Image.Ready
+    property bool bad: plane.ownCar === 1 && photo.status === Image.Error      // 0.7.2: uložený soubor Qt nepřečte
     x: tile ? 212 : 44; y: tile ? 198 : 310; width: tile ? 517 : 660; height: tile ? 227 : 290
     Image { visible: own.ready; source: own.ready ? "img/stin.png" : ""; anchors.horizontalCenter: parent.horizontalCenter; width: photo.paintedWidth * 1.06; height: parent.height * .2; y: parent.height * .86; smooth: true }
     Image { id: photo; objectName: "own"; visible: own.ready; anchors.fill: parent; source: plane.ownCar === 1 ? "../../data/auto.png" : ""; fillMode: Image.PreserveAspectFit; verticalAlignment: Image.AlignBottom; smooth: true; cache: false

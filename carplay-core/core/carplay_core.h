@@ -133,6 +133,9 @@ extern volatile int log_more;                          /* V60 0.7.0. 1: the log 
 extern volatile int dim_far_slow;                      /* V60 0.7.0. 1: the larger picture (dim_far 1) was too much for the unit, so the usual size is told until dim_view() is called again */
 extern volatile int dim_far;                           /* V60 0.6: how far the map is seen from. 0: as the display is, 1: a quarter farther, 2: a half */
 void dim_view(int far);                                /* remembered too; from the next connection of the iPhone on */
+extern volatile int dim_low;                           /* V60 0.7.2. 1: the iPhone is asked for a map DIM_LOW_ROWS rows lower, 640 x 336, so that the app's line (dim_picture.under) has its room under a map of the whole width, which is then not made smaller. From the next connection on. No car has shown it */
+void dim_lower(int low);
+enum { DIM_LOW_ROWS = 48 };
 extern volatile int dim_typed;
 void dim_type(int typed);                              /* V60 0.7.0: 1: the iPhone is told the type of the second screen (111), which some adapters for CarPlay without a cable need. Remembered, from the next connection on */
 void dim_way(int chip);                                /* what decodes it. 0: the processor, so that the video chip is the middle screen's alone; 1: the video chip. Remembered too */
@@ -148,6 +151,8 @@ extern volatile int map_guided;                        /* read only. 1: the iPho
 void carplay_open(int which);
 /* ---- V60, 0.6: for what an app reads and draws by itself. Nothing of it does anything until the app sets it ---- */
 extern void (*volatile carplay_beat)(unsigned now, int phone);      /* called on the core's own thread after each look at the unit's CarPlay program, some ten times a second, once that program is known. phone: 1 an iPhone is connected with CarPlay, 0 none, -1 (said once) that program has ended */
+unsigned carplay_library(void);                        /* V60 0.7.2: where DipoClient.dll is in that program, 0: not known (yet). From carplay_beat only */
+unsigned carplay_session(unsigned *to, unsigned words);      /* the first words of the iPhone's session there, and where it is; 0: none */
 int carplay_peek(unsigned at, void *to, unsigned n);  /* that program's memory, read only; 0: it cannot be read there. From carplay_beat only */
 /* A picture of the app's over the iPhone's map on the driver display: w x h dots at x, y of the display's 640 x 480, each alpha, red, green, blue with the colours times alpha already. It has to stay as it is while
  * it is named here; to change it, name another one and raise dim_over_number. 0: none. It is seen only while the map is */

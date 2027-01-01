@@ -1,7 +1,7 @@
 # Co vyzkoušet
-## CarPlay TEST 0.7.0
+## SensPlay 0.7.2
 
-> **Verze 0.7.0 zatím běžela jen v jednom autě, ve V60, a to ve stoje.** Začni jen částí A v zaparkovaném autě a vyplň hlášení (jak na to, je na konci). **S jízdou (část C) počkej, až ti odpovíme.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.7.2 zatím neběžela v žádném autě.** Verze 0.7.0 ano, v jednom V60 a jen ve stoje. Začni jen částí A v zaparkovaném autě a vyplň hlášení (jak na to, je na konci). **S jízdou (část C) počkej, až ti odpovíme.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -40,7 +40,7 @@ S menším displejem za volantem (8") zkus body 13 a 14 a do hlášení napiš, 
 - [ ] **13. Zkratky.** Zapni okno mezi budíky poslední ikonou na úvodní stránce. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
 - [ ] **14. Hodiny.** V Nastavení, Mezi budíky zvol Hodiny a datum. Trasu nezadávej. *Jsou tam hodiny.*
 - [ ] **15. Mapa.** Spusť trasu v iPhonu. *Do 10 sekund je tam mapa.*
-- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se změní.* O ostrých okrajích mapy a černé mezeře po stranách víme.
+- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se změní.* *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
 - [ ] **17. Mapa a kamera.** S mapou mezi budíky zopakuj bod 5. *Mapa se vrátí.*
 - [ ] **18. Konec trasy.** Trasu ukonči. *Vrátí se hodiny.*
 
@@ -68,6 +68,13 @@ Dobrovolné a ve stoje, až když část A projde s kabelem. Zatím jsme to nezk
 
 - [ ] **26. Výběr modelu.** V Nastavení, Vzhled auta vyber svůj model. Zmenši aplikaci tlačítkem Domů a zase ji otevři. *Stejné auto je na úvodní stránce i v dlaždici.* Vyzkoušej i všechna čtyři pozadí.
 - [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. *Obrázek se načte a zůstane i bez flashky.*
+
+## F. Novinky v 0.7.2, ve stoje
+
+- [ ] **29. Styl hodin.** Ťukni na hodiny na úvodní stránce a vyzkoušej písma, tloušťky, velikosti a barvy. *Číslice jsou ostré, hodiny nesahají do auta a stejný vzhled je v dlaždici i mezi budíky.* Zavři aplikaci a znovu ji otevři. *Styl zůstal.*
+- [ ] **30. Nižší mapa.** Nepovinné. Na třetí stránce Zkoušek zapni Nižší mapa od iPhonu ke skladbě, připoj iPhone znovu a zopakuj bod 16. *Nad skladbou je celá mapa.* Když vypadá špatně, vypni to a iPhone připoj znovu.
+- [ ] **31. Ikona budíku.** Se zapnutým oknem ťukni na poslední ikonu na úvodní stránce. *Přepíná mapu a hodiny.*
+- [ ] **32. Aktualizace.** Jen když v autě byla starší verze a neodebral(a) jsi ji. *Nastavení zůstalo a auto ukazuje název SensPlay a novou ikonu.*
 
 ## Hotovo
 

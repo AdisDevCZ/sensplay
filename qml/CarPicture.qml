@@ -13,6 +13,7 @@ Item {
     property variant box: M.place(model, tile)
     property variant paint: P.paints[plane.paint] || P.paints[0]
     property variant wheel: P.wheels[plane.wheel] || P.wheels[0]
+    property alias ownBad: mine.bad
     property alias own: mine.ready                 // 0.7.0: vlastní obrázek z flashky je načtený: místo auta, laku a kol
     Image { objectName: "car"; source: picture.model === 0 && !mine.ready ? (picture.tile ? "img/uvod-dlazdice.png" : "img/uvod.png") : "" }
     OwnCar { id: mine; tile: picture.tile }

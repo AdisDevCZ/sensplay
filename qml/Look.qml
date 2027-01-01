@@ -29,10 +29,10 @@ Item {
                 Press {
                     objectName: "model" + index
                     property bool on: index === M.known(plane.model)
-                    width: index ? 92 : 136; height: 64; radius: 24
+                    width: index ? 80 : 128; height: 64; radius: 24
                     normal: on ? T.white : T.card; pressed: on ? T.whiteDown : T.down
                     onTapped: if (!on) plane.command(50, index)
-                    Say { anchors.centerIn: parent; text: plane.w(M.models[index].name); weight: 5; font.pixelSize: 26; color: parent.on ? T.dark : T.text }
+                    Say { anchors.centerIn: parent; text: plane.w(M.models[index].name); weight: 5; font.pixelSize: 24; color: parent.on ? T.dark : T.text }
                 }
             }
         }
@@ -47,7 +47,7 @@ Item {
                     : plane.ownSaid === -1 ? plane.w("Flashka tu není, zasuň ji.") : plane.ownSaid === -2 ? plane.w("Na flashce není soubor auto.png.")
                     : plane.ownSaid === -3 ? plane.w("Soubor je větší než 1 MB.") : plane.ownSaid === -4 ? plane.w("Soubor není obrázek PNG.")
                     : plane.ownSaid === -5 ? plane.w("Obrázek je větší než 1320 × 580 bodů.") : plane.ownSaid === -6 ? plane.w("Obrázek se nepodařilo uložit. Platí původní auto.")
-                    : plane.ownCar === 1 ? plane.w("Ukazuje se tvůj obrázek. Model ani lak se k němu nevolí.") : plane.ownKept === 1 ? plane.w("Obrázek je vypnutý, aplikace při něm skončila. Zkus ho znovu.") : plane.w("Ukazuje se původní auto.") }
+                    : plane.ownCar === 1 ? (pictureShown.ownBad ? plane.w("Uložený obrázek nejde zobrazit. Zůstává původní auto.") : plane.w("Ukazuje se tvůj obrázek. Model ani lak se k němu nevolí.")) : plane.ownKept === 1 ? plane.w("Obrázek je vypnutý, aplikace při něm skončila. Zkus ho znovu.") : plane.w("Ukazuje se původní auto.") }
         Press {
             objectName: "ownTake"; x: 28; y: 248; width: 300; height: 64; radius: 24
             normal: T.line; pressed: T.down

@@ -8,7 +8,8 @@ var models = [
     { file: "v90", name: "V90", at: [40, 367, 671, 235] },
     { file: "s90", name: "S90", at: [40, 368, 669, 234] },
     { file: "xc60", name: "XC60", at: [40, 341, 675, 261] },
-    { file: "xc90", name: "XC90", at: [40, 280, 672, 322] }
+    { file: "xc90", name: "XC90", at: [40, 280, 672, 322] },
+    { file: "xc40", name: "XC40", at: [40, 280, 671, 322] }
 ]
 // Číslo, které stránka nezná, je základní obrázek
 function known(n) { return n > 0 && n < models.length ? n : 0 }

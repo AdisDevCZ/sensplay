@@ -36,6 +36,7 @@ enum { SAFE_X = 96, SAFE_Y = 16, SAFE_W = 448, SAFE_H = 352 };
  * 2: only the millimetres, 172 x 103 with the same 640 x 384 dots: it changes something only if the iPhone then draws one dot for a point instead of two. Costs nothing. */
 enum { WIDE_MM = 115, HIGH_MM = 69 };                  /* as many dots in a millimetre as on the middle screen */
 static volatile int choice = 1;                         /* dim_far or dim_shows may be another than DiPO.exe has: looked at only then, as map_beat() runs very often */
+static int low_next;                                   /* V60 0.7.2: dim_low, as far_next */
 static int far_next, shows_next, next_set;             /* what DiPO.exe is told: dim_far and dim_shows as they were when no iPhone was connected last (or at the first look), so that nothing of a choice reaches an iPhone that is there */
 static int larger(void) { return far_next == 1 && !carplay_plane; }
 /* V60 0.7.0: a fuse for the larger picture. If the decoder does not keep up with it, which shows as pictures lost FAR_LOST_MOST times within FAR_LOST_MS or as a rest from asking, that is
@@ -57,6 +58,7 @@ static void told_size(u32 *size, u32 *safe)                /* width, height, wid
   safe[0] = SAFE_X; safe[1] = SAFE_Y; safe[2] = SAFE_W; safe[3] = SAFE_H;
   if (larger()) { size[0] = FAR_W; size[1] = FAR_H; size[2] = 172; size[3] = 104; for (int i = 0; i < 4; i++) safe[i] = safe[i] * 3 / 2; }
   else if (far_next == 2) { size[2] = WIDE_MM * 3 / 2; size[3] = HIGH_MM * 3 / 2; }
+  if (low_next && !larger()) { size[3] = size[3] * (MAP_H - DIM_LOW_ROWS) / MAP_H; size[1] = MAP_H - DIM_LOW_ROWS; safe[3] = SAFE_H - DIM_LOW_ROWS; }      /* V60 0.7.2: as many dots in a millimetre as before */
 }
 typedef char order_check[__builtin_offsetof(inside, height) == __builtin_offsetof(inside, width) + 4 && __builtin_offsetof(inside, wide_mm) == __builtin_offsetof(inside, width) + 8 && __builtin_offsetof(inside, high_mm) == __builtin_offsetof(inside, width) + 12 ? 1 : -1];
 #define TOLD_NEXT (dim_rate + 1000 * far_next + 100000 * shows_next)       /* what the next /info says */
@@ -421,8 +423,8 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
   if (choice && (!next_set || (!(session == 3 || session == 4) && !stream))) {      /* V60 0.6: the first look, or no iPhone and none that still sends */
     choice = 0;                                        /* before they are read: one that is made just now is seen the next time */
     static int typed_next;
-    int other = !next_set || far_next != far_wanted() || shows_next != dim_shows || typed_next != dim_typed;
-    next_set = 1; far_next = far_wanted(); shows_next = dim_shows; typed_next = dim_typed;
+    int other = !next_set || far_next != far_wanted() || shows_next != dim_shows || typed_next != dim_typed || low_next != dim_low;
+    next_set = 1; far_next = far_wanted(); shows_next = dim_shows; typed_next = dim_typed; low_next = dim_low;
     if (other && there) tell((u32)on);
   }
   if (changed) {
@@ -517,6 +519,8 @@ void dim_view(int far)
   LOG("[map] more around the car: %d (1: a larger picture, 2: millimetres only), from the next connection on", dim_far);
   choice = 1;
 }
+volatile int dim_low;
+void dim_lower(int low) { dim_low = low != 0; keep_mark(L"map-low", dim_low); LOG("[map] the iPhone is asked for a map of %d rows, from the next connection on", dim_low ? MAP_H - DIM_LOW_ROWS : MAP_H); choice = 1; }
 volatile int dim_typed;
 void dim_type(int typed) { dim_typed = typed != 0; keep_mark(L"map-type", dim_typed); LOG("[map] the second screen is said %s its type, from the next connection on", dim_typed ? "with" : "without"); choice = 1; }
 void dim_way(int chip) { dim_chip = chip != 0; keep_mark(L"map-chip", dim_chip); LOG("[map] decoded by %s, from the next connection on", dim_chip ? "the video chip" : "the processor"); }      /* from the next connection on: another decoder would need a whole picture */

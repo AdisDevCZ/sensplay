@@ -1,4 +1,4 @@
-# CarPlay TEST for Volvo Sensus
+# SensPlay for Volvo Sensus
 
 An unofficial app that shows Apple CarPlay in a large view on the centre screen of a Volvo with Sensus, with a start page of its own. On the 12.3" driver display it can also show the iPhone's map, a clock or the current song between the dials.
 
@@ -6,12 +6,12 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 
 <p>
 <img src="docs/img/home-en.png" width="32%" alt="Start page with the clock, a line drawing of the car and five icons">
-<img src="docs/img/look-en.png" width="32%" alt="The page Car look with a choice of seven drawings">
-<img src="docs/img/dials-en.png" width="32%" alt="Settings of the window between the dials">
+<img src="docs/img/look-en.png" width="32%" alt="The page Car look with a choice of eight drawings">
+<img src="docs/img/clock-style-en.png" width="32%" alt="Panel with the clock styles">
 </p>
 
 > [!IMPORTANT]
-> **This is a test version for a few people.** Version 0.7.0 has run in one car, a V60 with IHU 3.2, and only while parked. Nobody has tried a longer drive with it yet. The source code is here. The installation file will be added to [Releases](../../releases) once five testers have tried the app without a serious fault.
+> **This is a test version for a few people.** Version 0.7.2 has been tested on a computer and **has not run in any car yet**. Version 0.7.0 has, in one V60 with IHU 3.2 and only while parked. Until then the app was called CarPlay TEST. The source code is here. The installation file will be added to [Releases](../../releases) once five testers have tried the app without a serious fault.
 
 > [!CAUTION]
 > Installing unofficial software can damage your car's display unit. There is no warranty and you use it entirely at your own risk.
@@ -23,8 +23,9 @@ Not affiliated with Volvo or Apple. No Volvo software or firmware is included, a
 * **Large CarPlay:** 748 × 856 points instead of the car's own 748 × 480. The car's own CarPlay has to work already, the app does not add it.
 * **Start page:** clock, date, a drawing of your car and five icons for CarPlay, navigation, music, phone and the window between the dials.
 * **Between the dials:** the iPhone's map, a clock or the current song, with a choice for driving with and without a route.
+* **Clock style:** tap the clock to choose one of six typefaces, its weight, size and colour, for the start page and the driver display together or each on its own.
 * **Navigation icon** opens Waze, Google Maps or Apple Maps.
-* **Car look:** line drawings of the V60, S60, V90, S90, XC60 and XC90, four backgrounds, or your own picture from a USB stick.
+* **Car look:** line drawings of the V60, S60, V90, S90, XC60, XC90 and XC40, four backgrounds, or your own picture from a USB stick.
 * **Czech and English.**
 
 No other app for large CarPlay is needed. If one is installed (CarPlay Full, Lysview or similar), uninstall it first, because two of them get in each other's way.
@@ -37,7 +38,7 @@ No other app for large CarPlay is needed. If one is installed (CarPlay Full, Lys
 <img src="docs/img/car-map-song.jpg" width="32%" alt="Google Maps between the dials with the song under it">
 </p>
 
-Version 0.7.0 in the V60 on 31 December 2026. The map is blurred on purpose, for privacy. In the third photo you can see the known fault of 0.7.0: with a song under it, the map has sharp edges.
+The older version 0.7.0 in the V60 on 31 December 2026. The map is blurred on purpose, for privacy. With a song under it, the map had sharp edges in 0.7.0. Version 0.7.2 should fix that, but no car has shown it yet.
 
 ## What to expect in your car
 
@@ -47,7 +48,7 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 
 | Equipment | What to expect | How we know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60, version 0.7.0 only while parked, see [what has been tried](#what-has-been-tried-in-a-car) |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60, version 0.7.0 and only while parked, see [what has been tried](#what-has-been-tried-in-a-car) |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work, probably with the navigation, music and phone icons too | An estimate, nobody has tried it |
@@ -74,7 +75,7 @@ One car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 20
 | Start page, drawings of the V60 and XC90, backgrounds | Worked |
 | Icons for Waze, Google Maps, music and phone | Worked |
 | Clock, song and map between the dials | Worked. The map ran at 29 to 34 pictures a second, with Waze and Google Maps |
-| Song under the map | Shown under the map. **Known fault:** the map gets sharp edges and a black gap at its sides |
+| Song under the map | Shown under the map. **Fault:** the map had sharp edges and a black gap at its sides. Changed in 0.7.2, not seen in a car yet |
 | Reversing camera, twice | CarPlay came back to the whole screen within half a second and the map kept running |
 | Buttons on the steering wheel | Do not work, the car does not pass them on |
 
@@ -85,9 +86,9 @@ One car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 20
 | Large CarPlay with Waze, clock between the dials | Worked (0.5.0) |
 | Map with a wider area, while driving | **Failed (0.6.0).** The map flickered, then disappeared until the iPhone was connected again. CarPlay on the centre screen stayed smooth. The fix in 0.7.0 has not been driven yet |
 | CarPlay after connecting the iPhone | Once it came up small. Unplugging and connecting the iPhone helped (0.5.0) |
-| Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.7.0 |
+| Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.7.2 |
 
-**Not tried in a car, or no result noted:** a longer drive with 0.7.0; opening the app when the car starts; phone calls; parking sensors; Apple Maps; your own picture from a USB stick; the things on the Trials pages; wireless adapters; the 8" driver display; IHU 3.0.
+**Not tried in a car, or no result noted:** everything new in 0.7.2 (clock styles, the map with a song, the name and icon after an update); a longer drive; opening the app when the car starts; phone calls; parking sensors; Apple Maps; your own picture from a USB stick; the things on the Trials pages; wireless adapters; the 8" driver display; IHU 3.0.
 
 ## Documents
 
@@ -119,6 +120,7 @@ It reads and changes the memory of the car's own CarPlay program while that runs
 | `start/` | A small program that can open the app when the car starts, off after installing |
 | `carplay-core/` | CarPlay Core, changed |
 | `obrazky/` | What the pictures and the typeface are made from |
+| `tools/` | A script that gets the build tools |
 | `tests/` | Tests on a computer |
 
 Comments in the pages and picture scripts are mostly in Czech.
@@ -135,8 +137,8 @@ The app and the core are under GPL-2.0, see [LICENSE](LICENSE). These parts are 
 
 * `carplay-core/third_party/ffmpeg`: FFmpeg's H.264 decoder, LGPL-2.1 or later.
 * `carplay-core/ihu/openihu`: from OpenIHU, MIT. Reading the car's values comes from Glance, also MIT.
-* The Figtree typeface: SIL Open Font License 1.1.
-* `qml/img/modely`: the line drawings of the six models. They were traced from Volvo's pictures and are **not** offered under the GPL. See [NOTICE.txt](NOTICE.txt).
+* The typefaces (Figtree, and five more for the clock): SIL Open Font License 1.1.
+* `qml/img/modely`: the line drawings of the seven models. They were traced from Volvo's pictures and are **not** offered under the GPL. See [NOTICE.txt](NOTICE.txt).
 * The build tools are not in this repository. They are aaayd's, under PolyForm Noncommercial, and [a script](docs/build.md) gets them.
 
 The app is free. **Please do not sell it or charge for installing it.**
@@ -147,7 +149,7 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-**Tohle je zkušební verze pro pár lidí.** Verze 0.7.0 běžela v jednom autě, ve V60 s jednotkou IHU 3.2, a to jen ve stoje. Delší jízdu s ní zatím nikdo nevyzkoušel. Zdrojový kód je tady, soubor k instalaci přidáme do [Releases](../../releases), až aplikaci vyzkouší pět testerů bez vážné chyby.
+**Tohle je zkušební verze pro pár lidí.** Verze 0.7.2 prošla zkouškami na počítači a **zatím neběžela v žádném autě**. Verze 0.7.0 ano, v jednom V60 s jednotkou IHU 3.2 a jen ve stoje. Do té doby se aplikace jmenovala CarPlay TEST. Zdrojový kód je tady, soubor k instalaci přidáme do [Releases](../../releases), až aplikaci vyzkouší pět testerů bez vážné chyby.
 
 **Je bez záruky a na vlastní riziko.** Neoficiální program může displej auta poškodit. Aplikace není od Volva ani od Applu.
 
@@ -156,8 +158,9 @@ Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prost
 * **Velký CarPlay:** 748 × 856 bodů místo původních 748 × 480. Původní CarPlay od Volva už musí v autě fungovat, aplikace ho sama nepřidá.
 * **Úvodní stránka:** hodiny, datum, kresba auta a pět ikon pro CarPlay, navigaci, hudbu, telefon a okno mezi budíky.
 * **Mezi budíky:** mapa z iPhonu, hodiny nebo co hraje. Zvlášť se volí, co ukázat s trasou a bez ní.
+* **Styl hodin:** ťuknutím na hodiny vybereš jedno ze šesti písem, tloušťku, velikost a barvu, pro úvodní stránku a displej řidiče společně i zvlášť.
 * **Ikona navigace** otevře Waze, Google Mapy nebo Apple Mapy.
-* **Vzhled auta:** linkové kresby V60, S60, V90, S90, XC60 a XC90, čtyři pozadí, nebo vlastní obrázek z flashky.
+* **Vzhled auta:** linkové kresby V60, S60, V90, S90, XC60, XC90 a XC40, čtyři pozadí, nebo vlastní obrázek z flashky.
 * **Čeština a angličtina.**
 
 Žádnou jinou aplikaci pro velký CarPlay k tomu nepotřebuješ. Když ji v autě máš (CarPlay Full, Lysview a podobné), nejdřív ji odinstaluj, dvě vedle sebe se ruší.
@@ -170,7 +173,7 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 jen ve stoje, viz níž |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 a jen ve stoje, viz níž |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat, nejspíš i s ikonami navigace, hudby a telefonu | Odhad, nikdo to nezkoušel |
@@ -188,10 +191,10 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 Jen v jednom autě, V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", dne 31. 12. 2026. Běžela v něm autorova verze. Její program se od tohoto liší jen jménem aplikace, jiné má i obrázky auta a ikonu.
 
 * **0.7.0 ve stoje fungovala:** instalace, úvodní stránka, kresby V60 a XC90 a pozadí, ikony pro Waze, Google Mapy, hudbu a telefon, hodiny, skladba i mapa mezi budíky (29 až 34 snímků za sekundu). Po dvou couváních se CarPlay do půl sekundy vrátil na celou obrazovku.
-* **Známá vada 0.7.0:** když je pod mapou řádek se skladbou, má mapa po stranách ostré okraje a černou mezeru.
+* **Vada 0.7.0:** když byl pod mapou řádek se skladbou, měla mapa po stranách ostré okraje a černou mezeru. Verze 0.7.2 to má opravené, v autě to ale ještě nikdo neviděl.
 * **Nefunguje:** tlačítka na volantu, auto je aplikaci nepředává.
 * **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. Oprava v 0.7.0 za jízdy ještě neběžela.
-* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** delší jízda s 0.7.0, otevření po nastartování, hovory, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, stránky Zkoušky, bezdrátové adaptéry, displej řidiče 8" a IHU 3.0.
+* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** všechno nové v 0.7.2 (styly hodin, mapa se skladbou, jméno a ikona po aktualizaci), delší jízda, otevření po nastartování, hovory, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, stránky Zkoušky, bezdrátové adaptéry, displej řidiče 8" a IHU 3.0.
 
 ### Návod a hlášení
 

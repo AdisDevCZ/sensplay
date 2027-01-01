@@ -1,14 +1,15 @@
-This repository, December 2026
+This repository, January 2027
 The app and the core are under the GNU General Public License version 2, whose text is in LICENSE. The names of licence files below are those inside the package for
 the car. Here they are: GPL-2.0.txt = LICENSE, openihu.txt = carplay-core/ihu/openihu/LICENSE, carplay-core.txt = carplay-core/NOTICE.txt. FFmpeg's is
 carplay-core/third_party/ffmpeg/COPYING.LGPLv2.1.
 carplay-core/ is a changed copy of CarPlay Core, commit 3af7ee7. Changed in December 2026: build.py, tests/speed.json, tests/test_unit.py and, in core/, carplay.c,
-carplay_core.h, convert.c, display.c, inside.c, inside.h, internal.h, log.c, map.c, screen.c and video.c. New: tests/data/far.h264 (a made-up test picture).
+carplay_core.h, convert.c, display.c, inside.c, inside.h, internal.h, into.c, log.c, map.c, screen.c and video.c. New: tests/data/far.h264 (a made-up test picture).
 Left out: the build tools in carplay-core/ihu by aaayd, under PolyForm Noncommercial 1.0.0. tools/get-build-tools.py gets them unchanged from CarPlay Core.
-Not under the GPL: qml/img/modely (see below), third_party/ffmpeg (LGPL 2.1 or later), ihu/openihu (MIT) and the Figtree typeface (OFL 1.1).
+Not under the GPL: qml/img/modely (see below), third_party/ffmpeg (LGPL 2.1 or later), ihu/openihu (MIT) and the typefaces: Figtree and those in
+qml/hodiny and obrazky/pisma-hodin (OFL 1.1, the licences lie beside them).
 The photos in docs/img (car-*.jpg) are the author's own.
 
-CarPlay V60 | Personal, noncommercial project
+SensPlay (formerly CarPlay V60) | Personal, noncommercial project
 A changed copy of CarPlay Full 0.6.16 by nis057489 (https://github.com/nis057489/Sensus_Fullscreen_Carplay, commit 112f550), on CarPlay Core
 (https://github.com/nis057489/Sensus-CarPlay-Core, commit 3af7ee7). Changed in December 2026: name, IDs and icon (0.1.0); the page, the car's values, touches, the hole for a button and saving the log (0.3.0); a new home page, a clock between the dials and the camera's end (0.5.0).
 How the car's values are read comes from Glance by hex (https://github.com/hex/sensus-glance, MIT): see qml/licence/glance.txt.
@@ -22,8 +23,8 @@ The cause of the lost touches was found by sanchoo1 (https://github.com/sanchoo1
 The typeface is Figtree (SIL Open Font License 1.1, renamed cuts): see qml/licence/figtree-OFL.txt.
 0.7.0: that a map connection that lived clears the count of failed ones is from the core's later commit 2aece26 (nis057489, GPL 2). The row of icons, the page of the driver
 display, the two languages, letters.c and the new song line are this project's own work.
-The icons of the home page are this project's own drawings. CarPlay, Waze and Google Maps are marks of their owners. Not affiliated with Volvo, Apple, Google or Waze.
-Tester edition, changed in December 2026: the app's name, its icon, the pictures of the cars and the sign of CarPlay; no choice of paint and wheels. The basic car, the outline from above and the icons are this project's own drawings, GPL 2. The line drawings of six models (qml/img/modely) were traced for this project, each from one of Volvo's pictures of that model, and are without Volvo's badge; no part of a picture is in them. The shapes and names of the models belong to Volvo. Not affiliated with Volvo. These drawings are NOT offered under the GPL and no licence to them is given here. The app works without them, see docs/build.md.
+0.7.2: the app's icon (icon.png) and the sign for CarPlay on the home page (qml/img/rada-carplay*.png, a circle with ">") are this project's own drawings; no mark of Apple's is drawn any more. CarPlay, Waze and Google Maps are marks of their owners. Not affiliated with Volvo, Apple, Google or Waze.
+Edition for testers and the public, changed in January 2027: the pictures of the cars; no choice of paint and wheels; the button that copies the car's own CarPlay programs to a stick is not shown (qml/Build.js). The basic car, the outline from above and the icons are this project's own drawings, GPL 2. The line drawings of seven models (qml/img/modely) were traced for this project, each from one of Volvo's pictures of that model, and are without Volvo's badge; no part of a picture is in them. The shapes and names of the models belong to Volvo. Not affiliated with Volvo. These drawings are NOT offered under the GPL and no licence to them is given here. The app works without them, see docs/build.md.
 What follows is the notice of CarPlay Full.
 
 CarPlay Full | Personal, noncommercial project
@@ -55,3 +56,9 @@ is a finding from luka-dev/mib2q-carplay-rgi (GPL 3): only the finding is used, 
 0.7.0, third build: the line that tells the iPhone the kind of the second screen ("type" 111, behind a switch that is off) is from
 nis057489/Sensus-CarPlay-Core 4a2a447 by ppftt (GPL-2.0). Reading the owner's picture of the car from a USB stick is an idea of Lysview
 (GPL-2.0, view/start.c); the code here is this project's own.
+
+0.7.2: the clock's typefaces (qml/hodiny/*.ttf, and the digit pictures *.bin drawn from them) are cut from Figtree (The Figtree Project Authors),
+Nunito (The Nunito Project Authors), Source Serif 4 (The Source Serif 4 Project Authors), Sofia Sans Extra Condensed (The Sofia Sans Project
+Authors), Saira (The Saira Project Authors) and Unbounded (The Unbounded Project Authors), each under the SIL Open Font License 1.1: the
+licences are beside them (qml/hodiny/LICENCE-*.txt). They are modified versions (digits and the colon only, other widths and line height) and
+carry names of their own, not the originals'. The drawing of a seventh car (xc40.png) is this project's own, as the other six.

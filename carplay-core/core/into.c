@@ -176,4 +176,12 @@ int into_ready(u32 now)
   if (is < 0) refused = is;
   return is;
 }
+/* V60 0.7.2: for a copy of the library to look at at a desk. Read only: where DipoClient.dll is, 0 if not known yet; and the words of the session that the iPhone has now, 0 if there is none */
+unsigned carplay_library(void) { return into_at ? lib : 0; }
+unsigned carplay_session(unsigned *to, unsigned words)
+{
+  u32 session = 0;
+  if (!into_at || !dipo_peek(AT(client_session), &session, 4) || !session || !dipo_peek(session, to, words * 4)) return 0;
+  return session;
+}
 void into_gone(void) { into_at = 0; refused = 0; }     /* DiPO.exe has ended, and with it all that was in it */

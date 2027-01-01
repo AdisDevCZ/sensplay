@@ -244,6 +244,7 @@ public:
     else if (what == 4) dim_map(v);
     else if (what == 5) dim_way(v);
     else if (what == 48) dim_type(v);
+    else if (what == 52) dim_lower(v);                   /* 0.7.2: a lower map of the whole width where the song's line is under it */
     else if (what == 49) {                               /* 0.7.0: the owner's own picture of the car. 1: taken from a stick, 2: the kept one again, 0: the car that the app came with */
       int said = 0;
       if (v == 2) { if (car_own_there()) car_keep(L"set-own", 1); }      /* the one that is kept, which a start turned off as the app had ended while it was read: once more, as its owner asks */
@@ -266,6 +267,9 @@ public:
     else if (what == 40) { car_keep(L"set-idle", v < 0 || v > IDLE_OWN ? IDLE_OWN : v); dials(1); }
     else if (what == 41) { car_keep(L"set-guided", v < 0 || v > GUIDED_CLOCK ? GUIDED_MAP : v); dials(1); }
     else if (what == 42) { car_keep(L"set-plain", v != 0); dials(1); }
+    else if (what == 53) { v = styled(v); car_keep(L"set-face-mid", v & 255); car_keep(L"set-ink-mid", v >> 8); dials(1); }      /* 0.7.2: the clock's typeface, weight, size and colour, on the page and between the dials: styled() */
+    else if (what == 54) { v = styled(v); car_keep(L"set-face-dim", v & 255); car_keep(L"set-ink-dim", v >> 8); dials(1); }      /* a kept number is one byte: the colour has its own */
+    else if (what == 55) { car_keep(L"set-face-both", v < 0 || v > 2 ? 0 : v); dials(0); }      /* what the page's choice changes: 0 both, 1 the page's clock, 2 the one between the dials */
     else if (what == 43) { car_keep(L"set-tint", v < 0 || v >= DIAL_TINTS ? 0 : v); dials(1); }
     else if (what == 21) carplay_open(v);
     else if (what == 13) { facts_wanted = v != 0; facts_from = beats; }
@@ -419,11 +423,22 @@ public:
     const unsigned char *picture = 0;
     if (kind && dial_load(path)) {
       dial_look(tint, back, english);
+      if (face_dim == STYLE_OLD) dial_face(0, 0, 0, 0);
+      else {
+        static const wchar_t *const FACES[DIAL_FACES] = { L"dnesni", L"oble", L"patkove", L"vysoke", L"technicke", L"siroke" };
+        static const int WEIGHTS[DIAL_WEIGHTS] = { 300, 400, 500, 700, 900 };
+        wchar_t digits[340];
+        wsprintfW(digits, L"%sapp\\qml\\hodiny\\%s-%d.bin", g_base, FACES[face_dim & 7], WEIGHTS[face_dim >> 3 & 7]);
+        dial_face(digits, face_dim & 63, face_dim >> 6 & 3, face_dim >> 8 & 7);      /* where it cannot be read, the digits of old are drawn */
+      }
       if (kind == 3) picture = dial_song(playing.title, playing.artist, playing.plays);
       if (!picture) picture = dial_draw(t[4], t[5], t[2], t[3], t[1], kind != 2);
     }
     dim_own(picture);
   }
+  /* 0.7.2: a clock's look in one number: the typeface in bits 0 to 2 (0 to 5), the weight in 3 to 5 (0 to 4), the size in 6 and 7 (0 to 2), the colour in 8 to 10. Anything else is the look of old */
+  enum { STYLE_OLD = 0 | 2 << 3 | 1 << 6 };
+  static int styled(int v) { return v < 0 || v >> 11 || (v & 7) >= DIAL_FACES || (v >> 3 & 7) >= DIAL_WEIGHTS || (v >> 6 & 3) >= DIAL_SIZES ? (int)STYLE_OLD : v; }
   /* 0.7.0: one line with all that somebody who reads the log would otherwise have to ask for: at the start and with each saving */
   void summary()
   {
@@ -454,9 +469,13 @@ public:
     guided = car_kept(L"set-guided", car_kept(L"set-song", 0) ? GUIDED_SONG : GUIDED_MAP); if (guided < 0 || guided > GUIDED_CLOCK) guided = GUIDED_MAP;
     back = car_kept(L"set-plain", 0) != 0; tint = car_kept(L"set-tint", 0); if (tint < 0 || tint >= DIAL_TINTS) tint = 0;
     song_on = guided == GUIDED_SONG; dim_own_first = guided == GUIDED_CLOCK; song_want(song_on || idle == IDLE_SONG);
+    face_mid = styled(car_kept(L"set-face-mid", STYLE_OLD) | car_kept(L"set-ink-mid", 0) << 8); face_dim = styled(car_kept(L"set-face-dim", STYLE_OLD) | car_kept(L"set-ink-dim", 0) << 8);
+    int both = car_kept(L"set-face-both", 0);
+    set("clockMid", face_mid); set("clockDim", face_dim); set("clockPlace", both < 0 || both > 2 ? 0 : both);
     look++;
     set("dialIdle", idle); set("dialGuided", guided); set("dialPlain", back); set("dialTint", tint); set("dialClock", idle != IDLE_OWN); set("songOn", song_on || idle == IDLE_SONG);
     if (say) LOG("[dial] without a route %d (0 clock and date, 1 clock, 2 the song, 3 the car's own), with one %d (0 map, 1 map and song, 2 clock), plain %d, colour %d", idle, guided, back, tint);
+    if (say) LOG("[dial] the clock's look: on the page %x, on the driver display %x (typeface, weight << 3, size << 6, colour << 8; %x is the look of old)", face_mid, face_dim, (int)STYLE_OLD);
     tell_time();
   }
 
@@ -521,7 +540,7 @@ private:
     }
     if (carplay_link == LINK_OTHER) set("sum", (int)carplay_sum);
     set("car", carplay_link); set("size", carplay_size); set("live", carplay_live);
-    set("dim", dim_state); set("dimRate", dim_rate); set("dimChip", dim_chip); set("dimTyped", dim_typed); if (far_said != dim_far) set("dimFar", far_said = dim_far); if (far_slow_said != dim_far_slow) set("dimFarSlow", far_slow_said = dim_far_slow); if (shows_said != dim_shows) set("dimShows", shows_said = dim_shows); set("route", carplay_route); set("lent", carplay_lent);
+    set("dim", dim_state); set("dimRate", dim_rate); set("dimChip", dim_chip); set("dimTyped", dim_typed); if (low_said != dim_low) set("dimLow", low_said = dim_low); if (far_said != dim_far) set("dimFar", far_said = dim_far); if (far_slow_said != dim_far_slow) set("dimFarSlow", far_slow_said = dim_far_slow); if (shows_said != dim_shows) set("dimShows", shows_said = dim_shows); set("route", carplay_route); set("lent", carplay_lent);
     if (pinch != pinch_state) { pinch = pinch_state; set("pinch", pinch); }
   }
 
@@ -561,12 +580,14 @@ private:
   enum { FACTS_LATER = 200 };                          /* beats */
   int button = 1, strip = 0, time_is = -1, facts_wanted = 0, saved = 0;
   enum { IDLE_DATE, IDLE_CLOCK, IDLE_SONG, IDLE_OWN, GUIDED_MAP = 0, GUIDED_SONG, GUIDED_CLOCK };
+  int face_mid = 0 | 2 << 3 | 1 << 6, face_dim = 0 | 2 << 3 | 1 << 6;      /* 0.7.2: STYLE_OLD */
   int idle = IDLE_OWN, guided = GUIDED_MAP, back = 0, tint = 0, look = 0, look_drawn = -1, own_kind = -1, own_key = -1, song_number = 0;      /* 0.7.0: between the dials */
   song_now playing = {};
   int english = 0;
   int song_on = 0, dumped = 0, booted = 0, key_on = 0, key_learnt = 0, learning = 0, key_taps = 0;      /* 0.6 */
   unsigned keys_logged = 0, keys_seen = 0;
-  int far_said = -1, shows_said = -1, far_slow_said = -1;                   /* dim_far and dim_shows, as the page has them */
+  int far_said = -1, shows_said = -1, far_slow_said = -1;
+  int low_said = -1;                                   /* 0.7.2: told to the page when it changes, not each time: each telling is some twenty calls into the system */                   /* dim_far and dim_shows, as the page has them */
   unsigned facts_from = 0;
   unsigned changing_at = 0, settled_at = GetTickCount() - 300;
   bool full_later = false;

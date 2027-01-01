@@ -10,23 +10,27 @@ Item {
     Image { objectName: "scene"; source: M.scene(plane.scene, false); width: 748; height: 856 }
     CarPicture { }                                 // 0.7.0: zvolený lak a kola nebo skica modelu jako vrstvy přes obrázek
 
-    Say { objectName: "date"; x: 28; y: 32; text: plane.dateText; weight: 5; color: T.pale; font.pixelSize: 30 }
+    Say { objectName: "date"; x: 28; y: 32; text: plane.dateText; weight: 5; color: plane.clockPale[(plane.clockMid >> 8) & 7]; font.pixelSize: 30 }
     // Číslice jsou obrázky 103 široké a posun k další je 99, dvojtečka 43 a 39 (obrazky/vyrob.py)
     Row {
         objectName: "clock"
         x: 20; y: 74; spacing: -4
-        visible: plane.clock >= 0
+        visible: plane.clock >= 0 && plane.clockMid === 80
         property string shown: plane.clockText
         Repeater { model: 5; Image { source: index === 2 ? "img/hx.png" : "img/h" + (plane.clockText.charAt(index) || "0") + ".png" } }
     }
 
+    // 0.7.2: jiný styl hodin než dosavadní kreslí písmo (ClockFace.qml); účaří číslic je na stejném řádku jako u obrázků
+    Loader { objectName: "clockFace"; x: 26; y: 98; active: plane.clockMid !== 80; visible: plane.clock >= 0; source: "ClockFace.qml" }
+
     // Tlaky jen v autě, které je posílá, nebo když se na ně aplikace přestala ptát
     MouseArea { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 250; width: 748; height: 370; onClicked: plane.scr = "car" }
+    MouseArea { objectName: "toClock"; x: 0; y: 78; width: 640; height: plane.clockMid === 80 ? 170 : 240; onClicked: plane.clockSheet = true }      // ťuknutí na hodiny otevře nabídku jejich stylu
     Press { objectName: "toSet"; x: 652; y: 20; width: 76; height: 76; radius: 38; onTapped: plane.scr = "set"; Image { anchors.centerIn: parent; source: "img/nastaveni.png" } }
 
     Press {
         objectName: "low"
-        visible: plane.lowTyre
+        visible: plane.lowTyre && !plane.clockSheet
         x: 28; y: 632; width: lowWords.width + 90; height: 60; radius: 30
         normal: T.amber; pressed: "#d9962f"
         onTapped: plane.scr = "car"
@@ -36,12 +40,12 @@ Item {
     // Jen když mapa sama nepřijde a řidič s tím má něco udělat
     Say {
         id: mapWords; objectName: "mapText"
-        visible: plane.mapHint !== ""
+        visible: plane.mapHint !== "" && !plane.clockSheet
         anchors.right: parent.right; anchors.rightMargin: 24; y: plane.lowTyre ? 584 : 658
         text: plane.mapHint; color: T.sub; font.pixelSize: 26
     }
     // Stav CarPlay, jen když nejde hned otevřít
-    Say { objectName: "cpText"; x: 28; y: plane.lowTyre ? 584 : 658; visible: text !== ""; text: plane.shortly; color: T.sub; font.pixelSize: 26
+    Say { objectName: "cpText"; x: 28; y: plane.lowTyre ? 584 : 658; visible: text !== "" && !plane.clockSheet; text: plane.shortly; color: T.sub; font.pixelSize: 26
           width: Math.min(implicitWidth, 692 - (mapWords.visible ? mapWords.width + 24 : 0)); elide: Text.ElideRight }      // nikdy přes hlášku o mapě vpravo
 
     // 0.6.1: jedna řada pěti stejných ikon 128 x 128: stejná plocha, velikost znaku i tah. CarPlay má jen zelený znak. Bez iPhonu zešedne on i zkratky
@@ -57,11 +61,14 @@ Item {
             onTapped: {
                 if (index === 0) plane.openCarPlay()
                 else if (index < 4) plane.openApp(index)
-                else if (plane.dimOn) plane.dimOff()
-                else plane.dimBest()
+                else if (!plane.dimOn) plane.dimBest()
+                else plane.dimSwap()                 // 0.7.2: zapnuté přepíná mapu a hodiny; vypnout úplně jde na stránce „Mezi budíky“. Vypnutím zmizely i zkratky a mezi budíky zůstala mapa auta
             }
             Image { objectName: "icon" + index; anchors.centerIn: parent; source: "img/rada-" + modelData + (parent.ready ? ".png" : "-ne.png") }
-            Rectangle { objectName: index === 4 ? "mapOn" : ""; visible: index === 4 && plane.dimOn; anchors.horizontalCenter: parent.horizontalCenter; y: 106; width: 40; height: 6; radius: 3; color: T.white }
+            Rectangle { objectName: index === 4 ? "mapOn" : ""; visible: index === 4 && plane.dimOn; anchors.horizontalCenter: parent.horizontalCenter; y: 106; width: plane.dialGuided === 2 ? 6 : 40; height: 6; radius: 3; color: T.white }      // čárka: s trasou mapa; tečka: vždy hodiny
         }
     }
+    // 0.7.2: nabídka stylu hodin přes spodní část stránky; hodiny nad ní zůstávají vidět. Dotyk nad ní ji zavře
+    MouseArea { objectName: "clockAway"; visible: plane.clockSheet; x: 0; y: 0; width: 748; height: 326; onClicked: plane.clockSheet = false }
+    Loader { objectName: "clockSheet"; y: 326; active: plane.clockSheet; source: "ClockSheet.qml" }
 }

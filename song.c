@@ -296,11 +296,23 @@ void song_want(int on) { wanted = on != 0; LOG("[song] %s", on ? "wanted" : "not
 /* ---- a copy of DiPO.exe as it lies in memory, for looking at it at a desk: 10000 to 190000, where it cannot be read zeros. Read on the core's thread, a piece at each look; written by a thread
  * of its own, as a stick may be slow. Beside it a text with what the places around the expected one hold: numbers only. What a song is called is not in the program itself but elsewhere in memory,
  * which is not copied. ---- */
-enum { DUMP_FROM = 0x10000, DUMP_BYTES = 0x180000, DUMP_EACH = 0x20000, PAGE = 4096 };
+/* 0.7.2: behind it DipoClient.dll in the same way (LIB_BYTES from where it is), and in the text the words of the iPhone's session, as numbers and as places in the library: the icon among the iPhone's
+ * apps needs to know which of them says that the icon was tapped, and that is not known for an IHU 3.2. Nothing is written into DiPO.exe for it. */
+/* 0.7.2: and what the cover of the album needs, read in the same way and nothing else. Found by reading the copy of DiPO.exe 4971FD1F (the function at 29600, "writeSharedMem"): the picture that
+ * the iPhone sends is copied whole into shared memory with the key "DiPOAppSharedMemoryKey", by an object (UI_ProcSharedSyncMemory, of one of the unit's libraries) that lies 12C behind the
+ * beginning of the store with the five songs. What that object holds is NOT KNOWN: so its words go into the text, with the first bytes of what each of them leads to, and if one leads to a
+ * JPEG or a PNG, up to ART_BYTES from there go into a file of their own (the program takes pictures up to 399 kB). Besides that the code of that library around its function CAlloc, whose
+ * address the program has at C1ACC, so that the object can be understood at a desk. The shared memory itself is not opened: that could create it, and it is the car's. */
+enum { DUMP_FROM = 0x10000, DUMP_BYTES = 0x180000, DUMP_EACH = 0x20000, PAGE = 4096, LIB_BYTES = 0x100000, SESSION_WORDS = 32 };
+enum { ART_BYTES = 0x64000, SHARED_AT = 0x12C, SHARED_WORDS = 24, CALLOC_SLOT = 0xC1ACC, CODE_BYTES_LIB = 0x8000, CODE_BEFORE = 0x3000, PARTS = 4, ALL_BYTES = DUMP_BYTES + LIB_BYTES + ART_BYTES + CODE_BYTES_LIB };
+static u32 lib_at, lib_readable, art_at, art_readable, code_at, code_readable, store_at, shared[SHARED_WORDS];
+static u8 led[SHARED_WORDS][16]; static u8 leads[SHARED_WORDS];      /* the first bytes of what each word of the object leads to; leads: 1 they could be read */
+static int part;
+static u32 shared_fn;
 volatile int song_dump_said;
 static u8 *copy;
 static u32 copied, readable;
-static char about[6000];
+static char about[16000];
 static int about_n;
 
 static void say(const char *f, ...)
@@ -337,6 +349,9 @@ static DWORD dump_thread(void *unused)
       int ok = to_file(path, copy, DUMP_BYTES);
       wsprintfW(path, L"\\%s\\CarPlayV60-zaznam\\dipo-%08x.txt", r.cFileName, carplay_sum);
       ok = ok && to_file(path, about, (u32)about_n);
+      if (ok && lib_at) { wsprintfW(path, L"\\%s\\CarPlayV60-zaznam\\dipoclient-%08x.bin", r.cFileName, carplay_sum); ok = to_file(path, copy + DUMP_BYTES, LIB_BYTES); }
+      if (ok && art_at && art_readable) { wsprintfW(path, L"\\%s\\CarPlayV60-zaznam\\obal-%08x.bin", r.cFileName, carplay_sum); ok = to_file(path, copy + DUMP_BYTES + LIB_BYTES, art_readable); }
+      if (ok && code_at && code_readable) { wsprintfW(path, L"\\%s\\CarPlayV60-zaznam\\sdilena-%08x.bin", r.cFileName, carplay_sum); ok = to_file(path, copy + DUMP_BYTES + LIB_BYTES + ART_BYTES, CODE_BYTES_LIB); }
       if (ok) said = DUMP_DONE; else if (said != DUMP_DONE) said = DUMP_NOT_TAKEN;
     } while (FindNextFileW(h, &r));
     FindClose(h);
@@ -350,7 +365,28 @@ static void describe(void)                             /* numbers only */
 {
   u32 w[WINDOW_WORDS], m[MANAGER_WORDS], five[ENTRIES_MOST * EACH / 4 + ENTRIES / 4];
   about_n = 0;
-  say("CarPlay V60 " APP_VERSION ": DiPO.exe %08x, %u of %u bytes from %x could be read. The place that was found: %x, way %d", carplay_sum, readable, (u32)DUMP_BYTES, (u32)DUMP_FROM, info, way);
+  say(APP_NAME " " APP_VERSION ": DiPO.exe %08x, %u of %u bytes from %x could be read. The place that was found: %x, way %d", carplay_sum, readable, (u32)DUMP_BYTES, (u32)DUMP_FROM, info, way);
+  {
+    unsigned s[SESSION_WORDS], session = carplay_session(s, SESSION_WORDS);
+    if (!lib_at) say("DipoClient.dll: where it is is not known yet (the map on the driver display has to be on, and an iPhone must have been there)");
+    else say("DipoClient.dll at %x: %u of %u bytes could be read", lib_at, lib_readable, (u32)LIB_BYTES);
+    if (!session) say("no session of an iPhone now");
+    else say("session at %x", session);
+    if (session) for (int i = 0; i < SESSION_WORDS; i += 4)
+      say("session +%x: %x %x %x %x; in the library: %x %x %x %x", i * 4, s[i], s[i + 1], s[i + 2], s[i + 3],
+          lib_at && s[i] - lib_at < LIB_BYTES ? s[i] - lib_at : 0, lib_at && s[i + 1] - lib_at < LIB_BYTES ? s[i + 1] - lib_at : 0, lib_at && s[i + 2] - lib_at < LIB_BYTES ? s[i + 2] - lib_at : 0, lib_at && s[i + 3] - lib_at < LIB_BYTES ? s[i + 3] - lib_at : 0);
+  }
+  if (!store_at) say("the cover of the album: no store of songs is known (the song's name has to have been found: turn on the song between the dials and let one play)");
+  else {
+    say("the cover of the album: the store of songs at %x, the object for shared memory at %x; picture found at %x, %u bytes of it could be read", store_at, store_at + SHARED_AT, art_at, art_readable);
+    for (int i = 0; i < SHARED_WORDS; i++) {
+      const u8 *b = led[i];
+      if (!leads[i]) say("  +%x: %x", (u32)SHARED_AT + 4u * (u32)i, shared[i]);
+      else say("  +%x: %x -> %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x", (u32)SHARED_AT + 4u * (u32)i, shared[i], b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15]);
+    }
+  }
+  if (!code_at) say("the library with the shared memory: not looked for (another DiPO.exe than 4971FD1F) or its address at %x is none", (u32)CALLOC_SLOT);
+  else say("the library with the shared memory: its CAlloc at %x, copied from %x, %u of %u bytes could be read", shared_fn, code_at, code_readable, (u32)CODE_BYTES_LIB);
   if (!carplay_peek(WINDOW, w, sizeof w)) { say("the words from %x cannot be read", (u32)WINDOW); return; }
   for (int k = 0; k < WINDOW_WORDS; k++) {
     u32 at = WINDOW + 4u * (u32)k, v = w[k];
@@ -361,6 +397,34 @@ static void describe(void)                             /* numbers only */
       say("  +%x: %x %x %x %x %x %x %x %x %x %x %x %x", i * 4, five[i], five[i + 1], five[i + 2], five[i + 3], five[i + 4], five[i + 5], five[i + 6], five[i + 7], five[i + 8], five[i + 9], five[i + 10], five[i + 11]);
   }
 }
+/* where the cover may be, and the library's code: decided once, after the program and the library were copied */
+static void art_look(void)
+{
+  u32 m[MANAGER_WORDS];
+  art_at = art_readable = code_at = code_readable = store_at = shared_fn = 0;
+  memset(shared, 0, sizeof shared); memset(leads, 0, sizeof leads);
+  if (info && carplay_peek(info, m, 4) && is_pointer(m[0]) && carplay_peek(m[0], m, sizeof m) && is_pointer(m[STORE]) && carplay_peek(m[STORE] + SHARED_AT, shared, sizeof shared)) {
+    store_at = m[STORE];
+    for (int i = 0; i < SHARED_WORDS; i++) {
+      if (!is_pointer(shared[i]) || !carplay_peek(shared[i], led[i], 16)) continue;
+      leads[i] = 1;
+      const u8 *b = led[i];
+      int picture = (b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF) || (b[0] == 0x89 && b[1] == 'P' && b[2] == 'N' && b[3] == 'G');
+      if (picture && !art_at) art_at = shared[i];
+    }
+  }
+  if (carplay_sum == KNOWN_SUM && carplay_peek(CALLOC_SLOT, &shared_fn, 4) && is_pointer(shared_fn & ~3u) && (shared_fn & ~(u32)(PAGE - 1)) > CODE_BEFORE) code_at = (shared_fn & ~(u32)(PAGE - 1)) - CODE_BEFORE;
+  else shared_fn = 0;
+}
+/* copies up to DUMP_EACH of one part a look. 1: the part is done */
+static int part_beat(u32 from, u32 at_copy, u32 bytes, u32 *done, u32 *could, int stop_at_gap)
+{
+  for (u32 end = *done + DUMP_EACH; *done < end && *done < bytes; *done += PAGE) {
+    if (carplay_peek(from + *done, copy + at_copy + *done, PAGE)) *could += PAGE;
+    else { memset(copy + at_copy + *done, 0, PAGE); if (stop_at_gap) { memset(copy + at_copy + *done, 0, bytes - *done); *done = bytes; return 1; } }
+  }
+  return *done >= bytes;
+}
 static void dump_beat(void)
 {
   if (song_dump_said != DUMP_READS || !copy) return;
@@ -368,6 +432,17 @@ static void dump_beat(void)
   for (u32 end = copied + DUMP_EACH; copied < end && copied < DUMP_BYTES; copied += PAGE)
     if (carplay_peek(DUMP_FROM + copied, copy + copied, PAGE)) readable += PAGE; else memset(copy + copied, 0, PAGE);
   if (copied < DUMP_BYTES) return;
+  if (copied == DUMP_BYTES) { lib_at = carplay_library(); lib_readable = 0; }
+  if (lib_at && copied < DUMP_BYTES + LIB_BYTES) {
+    for (u32 end = copied + DUMP_EACH; copied < end && copied < DUMP_BYTES + LIB_BYTES; copied += PAGE)
+      if (carplay_peek(lib_at + (copied - DUMP_BYTES), copy + copied, PAGE)) lib_readable += PAGE; else memset(copy + copied, 0, PAGE);
+    if (copied < DUMP_BYTES + LIB_BYTES) return;
+  }
+  /* 0.7.2: the cover's picture, as far as it can be read without a gap, and the library's code */
+  static u32 art_done, code_done;
+  if (part == 0) { art_look(); art_done = code_done = 0; part = 1; }
+  if (part == 1) { if (art_at && !part_beat(art_at, DUMP_BYTES + LIB_BYTES, ART_BYTES, &art_done, &art_readable, 1)) return; part = 2; }
+  if (part == 2) { if (code_at && !part_beat(code_at, DUMP_BYTES + LIB_BYTES + ART_BYTES, CODE_BYTES_LIB, &code_done, &code_readable, 0)) return; part = 3; }
   describe();
   LOG("[song] the program was read, %u bytes of %u: to a USB stick", readable, (u32)DUMP_BYTES);
   song_dump_said = DUMP_WRITES;
@@ -378,7 +453,9 @@ void song_dump(void)                                   /* the window's thread */
 {
   if (song_dump_said == DUMP_READS || song_dump_said == DUMP_WRITES) return;
   if (!carplay_sum || carplay_link < LINK_READY) { song_dump_said = DUMP_NO_PROGRAM; return; }
-  u8 *room = ihu_alloc(DUMP_BYTES);
+  u8 *room = ihu_alloc(ALL_BYTES);
+  part = 0;
+  if (!room) { room = ihu_alloc(DUMP_BYTES + LIB_BYTES); part = 3; art_at = art_readable = code_at = code_readable = store_at = 0; LOG("[song] no memory for the cover's part of the copy: without it"); }      /* 0.7.2: then as 0.7.2 did it */
   if (!room) { song_dump_said = DUMP_NOT_TAKEN; return; }
   copied = readable = 0;
   copy = room;

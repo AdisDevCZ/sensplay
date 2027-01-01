@@ -414,16 +414,17 @@ static const u8 *fit(const u8 *y, const u8 **uv, int *w, int *h, int anew, int u
 {
   enum { ROOM = FAR_W * FAR_H * 2 / 3 };               /* a picture of 640 x 384 */
   int far = *w == FAR_W && *h == FAR_H, full_w = far ? FAR_W * 2 / 3 : *w, full_h = far ? FAR_H * 2 / 3 : *h;
-  int th = under > 0 && under <= full_h / 2 ? (full_h - under) & ~1 : full_h, tw = th == full_h ? full_w : (full_w * th / full_h) & ~15;      /* V60 0.6.1: room under the map for the app's line */
-  if ((!far && th == full_h) || tw < 16 || th < 16 || tw * th * 3 / 2 > ROOM) return y;
-  if (!fitted) { if (!(fitted = ihu_alloc(ROOM))) return y; anew = 1; }
-  if (anew) {
-    u32 s = GetTickCount();
-    if (th == full_h) thirds_off(fitted, y, FAR_W, FAR_H); else scale_nv12(fitted, y, *w, *h, tw, th);
-    display_ms += GetTickCount() - s;
+  /* V60 0.6.1: room under the map for the app's line: the map was made smaller, 560 x 336, with black at both sides. V60 0.7.2, as that had sharp edges beside the gauges in the car: the map keeps its
+   * size and its whole width, and gives up `under` rows, half of them at its top and half at its bottom. A picture that is low enough already (dim_low) is left as it is */
+  int cut = under > 0 && under <= full_h / 4 && full_h > 384 - under ? under & ~1 : 0, top = (cut / 2 + 1) & ~1;
+  if (!far && !cut) return y;
+  if (far) {
+    if (!fitted) { if (!(fitted = ihu_alloc(ROOM))) return y; anew = 1; }
+    if (anew) { u32 s = GetTickCount(); thirds_off(fitted, y, FAR_W, FAR_H); display_ms += GetTickCount() - s; }
+    y = fitted; *uv = fitted + full_w * full_h; *w = full_w;
   }
-  *w = tw; *h = th; *uv = fitted + tw * th;
-  return fitted;
+  *h = full_h - cut; *uv += (top / 2) * full_w;
+  return y + top * full_w;
 }
 
 static DWORD show_thread(void *unused)

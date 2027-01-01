@@ -22,7 +22,7 @@ STORIES = ["show", "small", "menu", "jam", "silent", "nothing", "gone", "stale",
 STORIES += [s + unit for s in ("freedgone", "pinch", "pinchpulled", "pinchuntied", "pinchlate", "pinchother", "together", "otherleft") for unit in ("", "_new", "_30")]
 STORIES += ["freed", "freed_30"]
 STORIES += ["ghost", "ghost_new", "ghost_30"]
-STORIES += ["song", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
+STORIES += ["song", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "libdump", "libdumpnone", "artdump", "artdumpnone", "maplow", "dialface", "dialfacekept", "dialfacebad", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
 STORIES += ["starterprobe", "starterprobeless", "starteroff", "starterfirst", "starterdead", "starterbad", "starterbadwell", "starterbadfour", "starterstick", "startersticklate", "startercamera", "startercall", "starternodipo", "starterother_new", "starterhand", "starteropen", "starterupdate"]      # V60 0.6
 STORIES += ["owncar", "owncarkept", "owncarcrash", "owncarlost", "carvalues", "carkept", "carother", "carboth", "carodd", "carmissing", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "logstick", "logstickfull", "logstickcrash", "logstickphone", "hole", "dock", "dockstill", "dockless", "dockmixless", "firststart", "firstbad", "maphome", "homequick", "homequick_new", "camerahold", "camerastays", "camerablips", "otherservice", "parkwindows", "dial", "dialguide", "dialoff", "dialalone", "openapp", "secondword", "crash", "crash_30", "ringlater", "mapend", "mapcamera", "mapcamerakey", "mapsilent", "mapreturn", "cameramap", "camerapages", "unitends", "unitendscovered", "unitendstile", "unitendscamera"]
 STORIES += [s + "_30" for s in ("older", "map", "mapthreads", "mapother", "mapdown", "maptries", "mapback", "mapwrong", "mapdeaf", "mapslow", "maptaken", "mapover", "mapforced", "mapnospare", "mapneeds", "mapdriver", "plane", "small", "menu", "jam", "playerless", "lateend", "silent", "nothing", "gone", "stale", "other", "wrongplaces", "closed", "refused", "back", "busy", "leave", "own", "faster", "clock", "swipes", "broken", "early", "again",
@@ -233,7 +233,7 @@ running, free_mb = ["nk.exe", "QtArbiter.exe", "DiPO.exe", EXE], 2000
 owned = []                                                                   # names that other programs have
 SHARED_LOGS = "\\HDD3\\homebrew\\logs\\" + EXE[:-4]                         # ihu/applog.h
 MENU = int(os.environ.get("MENU_WORD", "0x1E0000"), 0)   # the first word of the menu's calls: iPlayView (de3eba9) has it that the upper half is the number of the service, and only the lower one that of the function; 0 is what was taken for it before
-MAY_WRITE = re.compile(re.escape(HOME) + r"data|" + re.escape(HOME) + r"app\\ManifestFile\.ini$|^\\UH\d\\CarPlayV60-zaznam\\dipo-[0-9a-f]{8}\.(bin|txt)$|^\\UH\d\\CarPlayV60-zaznam(\\(view-\d+\.log|restart-\d{14}_R-(HL\.TXT|Exception\.log|Error\.log|SER_MSG\.LOG)))?$|^\\HDD3\\homebrew(\\logs(\\%s(\\view(\.\d)?\.log)?)?)?$" % EXE[:-4], re.I)
+MAY_WRITE = re.compile(re.escape(HOME) + r"data|" + re.escape(HOME) + r"app\\ManifestFile\.ini$|^\\UH\d\\CarPlayV60-zaznam\\(dipo-[0-9a-f]{8}\.(bin|txt)|(dipoclient|obal|sdilena)-[0-9a-f]{8}\.bin)$|^\\UH\d\\CarPlayV60-zaznam(\\(view-\d+\.log|restart-\d{14}_R-(HL\.TXT|Exception\.log|Error\.log|SER_MSG\.LOG)))?$|^\\HDD3\\homebrew(\\logs(\\%s(\\view(\.\d)?\.log)?)?)?$" % EXE[:-4], re.I)
 
 
 class Share:
@@ -2435,6 +2435,16 @@ def mapchipfar():
     n = len(Dim.led); advance(2000); check("pictures are drawn", len(Dim.led) - n >= 40, len(Dim.led) - n)
 
 
+def maplow():
+    """V60 0.7.2: a switch, off after installing: the iPhone is asked for a map 48 rows lower, so that the song's line has its room under a map that is not cut. From the next connection on"""
+    map_on(60); advance(1200); check("as ever at first", until(lambda: props["dim"] == 5, 4000) and of_the_screen() == NEAR and now_is("dimLow") == (0,), (props, of_the_screen()))
+    press(52, 1); advance(300); check("chosen: remembered, shown, said in the log, and this iPhone keeps what it has", os.path.exists(real(HOME + "data\\map-low")) and now_is("dimLow") == (1,) and "asked for a map of 336 rows" in the_log() and of_the_screen() == NEAR and props["dim"] == 5, props)
+    Dim.alive = False; Car.unplug(); advance(1000); Dim.server(); advance(200); Dim.connect(); Car.connect()
+    check("the next connection is told 640 x 336, as many dots in a millimetre, and a place for the cards that is as much lower", until(lambda: props["dim"] == 5, 6000) and of_the_screen() == (640, 336, 115, 60, 96, 16, 448, 304), of_the_screen())
+    Dim.alive = False; Car.unplug(); advance(1000); press(52, 0); advance(300); check("turned off: forgotten", not os.path.exists(real(HOME + "data\\map-low")) and now_is("dimLow") == (0,), props)
+    Dim.server(); advance(200); Dim.connect(); Car.connect(); check("and the connection after that has the usual one", until(lambda: props["dim"] == 5, 6000) and of_the_screen() == NEAR, of_the_screen())
+
+
 def mapadapter():
     """0.8, from the core's commit 4a2a447 (ppftt): an adapter for CarPlay without a cable may need the type of the second screen. A switch, off after installing."""
     map_on(30, typed=1); advance(1200)
@@ -3299,7 +3309,7 @@ def logstickcrash():
     before = {f: open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(real("\\HDD6")) for f in fs}
     start(); place(3); press(15, 0); advance(4000); to = real("\\UH1\\CarPlayV60-zaznam"); got = sorted(f for f in os.listdir(to) if f.startswith("restart"))
     check("0.7.0: as installed they do not go along: the app's own log alone", not got and sorted(os.listdir(to)) == ["view-0001.log"] and props["logFull"] == 0 and "own notes of its restarts" not in the_log(), sorted(os.listdir(to)))
-    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] CarPlay TEST 0.7.0: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
+    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] SensPlay 0.7.2: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
     press(47, 1); advance(200); check("asked for: kept", props["logFull"] == 1 and open(real(HOME + "data\\set-more"), "rb").read() == b"\1", props); press(15, 0); advance(300); until(lambda: props["logSaid"] != 1, 12000); advance(500); got = sorted(f for f in os.listdir(to) if f.startswith("restart")); days = ("20261229080000", "20261230180000", "20261230190000", "20261230193300")
     check("said to be saved", props["logSaid"] == 2, props["logSaid"])
     check("the four newest, though the numbers have gone round, and only what says what failed", got == sorted(["restart-%s_R-%s" % (d, f) for d in days for f in ("HL.TXT", "Exception.log")] + ["restart-20261230193300_R-Error.log"]), got)
@@ -3477,14 +3487,23 @@ def dial_cover(Y, UV, x, y, c, w, h, stride, ink):
 def dial_fresh(plain):
     raw = open(os.path.join(PKG, "qml", "img", "hodiny.raw"), "rb").read()
     return (bytearray(b"\x10" * (640 * 384)), bytearray(b"\x80" * (640 * 192)), raw) if plain else (bytearray(raw[:640 * 384]), bytearray(raw[640 * 384:640 * 576]), raw)
-def dial_picture(hour, minute, weekday, day, month, date=1, tint=0, plain=0, english=0):
-    Y, UV, raw = dial_fresh(plain); at = 640 * 384 * 3 // 2; body = at + 61 * 12
+INKS = TINTS + ((0x8F, 0xDD, 0xE0), (0xCD, 0xBD, 0xF5), (0xF5, 0xBF, 0xD0), (0xEF, 0xE5, 0x8F))      # 0.7.2: the clock's eight
+FACES = ("dnesni", "oble", "patkove", "vysoke", "technicke", "siroke"); WEIGHTS = (300, 400, 500, 700, 900); STYLE_OLD = 0 | 2 << 3 | 1 << 6
+styled = lambda f, w, s, c=0: f | w << 3 | s << 6 | c << 8
+def dial_picture(hour, minute, weekday, day, month, date=1, tint=0, plain=0, english=0, face=None):
+    """face, 0.7.2: the clock's look as one number (styled): its digits come out of qml/hodiny/<typeface>-<weight>.bin, the date goes down or up with their size, and both have the look's colour unless that is 0"""
+    Y, UV, raw = dial_fresh(plain); at = 640 * 384 * 3 // 2; body = at + 61 * 12; lower = 0; colour = TINTS[tint]
+    if face is not None:
+        d = open(os.path.join(PKG, "qml", "hodiny", "%s-%d.bin" % (FACES[face & 7], WEIGHTS[face >> 3 & 7])), "rb").read(); g = [struct.unpack_from("<IHHHH", d, 12 * ((face >> 6 & 3) * 11 + k)) for k in (hour // 10, hour % 10, 10, minute // 10, minute % 10)]
+        line = 150 + g[0][4] // 2; lower = line - 183; x = 320 - sum(k[3] for k in g) // 2 - 2
+        if face >> 8: colour = INKS[face >> 8]
+        for o, w, h, step, _ in g: dial_cover(Y, UV, x, line - g[0][4] - 6 + (0 if date else 26), d[33 * 12 + o:33 * 12 + o + w * h], w, h, w, ink_of(colour, 256)); x += step
     if date and english:
         small = letters_of("pismena-24.bin"); c, w = text_line(small, "%s %d %s" % ("Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split()[weekday], day, "January February March April May June July August September October November December".split()[month - 1]), 380)
-        dial_cover(Y, UV, 320 - w // 2, 205, c, w, small[0], 380, ink_of(TINTS[tint], 204))
-    for signs, y, part in (([hour // 10, hour % 10, 10, minute // 10, minute % 10], 102 if date else 128, 256), ([11 + weekday, 17 + day, 48 + month], 209, 204))[:2 if date and not english else 1]:
+        dial_cover(Y, UV, 320 - w // 2, 205 + lower, c, w, small[0], 380, ink_of(colour, 204))
+    for signs, y, part in (([hour // 10, hour % 10, 10, minute // 10, minute % 10], 102 if date else 128, 256), ([11 + weekday, 17 + day, 48 + month], 209 + lower, 204))[1 if face is not None else 0:2 if date and not english else 1]:
         g = [struct.unpack_from("<IHHHH", raw, at + 12 * k) for k in signs]; x = 320 - sum(k[3] for k in g) // 2 - 2
-        for o, w, h, step, _ in g: dial_cover(Y, UV, x, y, raw[body + o:body + o + w * h], w, h, w, ink_of(TINTS[tint], part)); x += step
+        for o, w, h, step, _ in g: dial_cover(Y, UV, x, y, raw[body + o:body + o + w * h], w, h, w, ink_of(colour, part)); x += step
     return Y, UV
 def letters_of(name):
     d = open(os.path.join(PKG, "qml", "img", name), "rb").read(); tall, count = struct.unpack_from("<HH", d, 4)
@@ -3629,6 +3648,74 @@ def diallook():
     n = len(Dim.led); advance(5000); check("drawn once, not again and again", len(Dim.led) - n <= 2, len(Dim.led) - n)
     check("said in the log", "[dial] without a route 1 (0 clock and date, 1 clock, 2 the song, 3 the car's own), with one 0 (0 map, 1 map and song, 2 clock), plain 1, colour 3" in the_log())
     check("the car's own pictures were not drawn in", all(Dim.screen(a) == b"\x77" * (640 * 480 * 4) for a in Dim.CAR))
+
+
+def dialface():
+    """0.7.2: the clock between the dials in another typeface, weight, size and colour. Each of the thirty files is drawn, in its three sizes; the date moves with the size and takes the colour;
+    the page's clock has its own look, which changes nothing here; a number that is no look is the look of old"""
+    kept = lambda: tuple(open(real(HOME + "data\\set-" + n), "rb").read()[0] if os.path.exists(real(HOME + "data\\set-" + n)) else None for n in ("face-mid", "ink-mid", "face-dim", "ink-dim", "face-both"))
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000); advance(1000)
+    check("as installed: the look of old for both clocks, and nothing kept", now_is("clockMid", "clockDim", "clockPlace") == (STYLE_OLD, STYLE_OLD, 0) and kept() == (None,) * 5, (props, kept()))
+    press(40, 0); check("the clock and the date as they have been", until(lambda: Dim.on_ours() and dial_shown(*WHEN) < 10, 3000), dial_shown(*WHEN))
+    look = styled(3, 4, 2, 5); press(54, look)
+    check("the tall typeface, heaviest, large, lavender: so it is drawn, the date lower and lavender too", until(lambda: dial_shown(*WHEN, face=look) < 10, 2000) and dial_shown(*WHEN) > 30, (dial_shown(*WHEN, face=look), dial_shown(*WHEN)))
+    check("kept in two numbers, as one is a byte; the page's clock is as it was", kept() == (None, None, look & 255, 5, None) and now_is("clockMid", "clockDim") == (STYLE_OLD, look), (kept(), props))
+    worst = 0
+    for f in range(6):
+        for w in range(5):
+            for size in range(3):
+                look = styled(f, w, size, (f + w + size) % 8)
+                if look == STYLE_OLD: continue
+                press(54, look); ok = until(lambda: dial_shown(*WHEN, face=look) < 10, 2000); worst = max(worst, dial_shown(*WHEN, face=look))
+                check("%s %d, size %d, colour %d" % (FACES[f], WEIGHTS[w], size, look >> 8), ok and props["clockDim"] == look, dial_shown(*WHEN, face=look))
+    print("    the farthest any of them was from what it has to be:", worst)
+    look = styled(5, 0, 2); press(54, look); press(43, 2); check("a look without a colour of its own has the colour of all the rest", until(lambda: dial_shown(*WHEN, face=look, tint=2) < 10, 2000), dial_shown(*WHEN, face=look, tint=2))
+    press(40, 1); check("the clock alone: lower, no date", until(lambda: dial_shown(*WHEN, face=look, tint=2, date=0) < 10, 2000) and dial_shown(*WHEN, face=look, tint=2) > 30, dial_shown(*WHEN, face=look, tint=2, date=0))
+    press(42, 1); press(40, 0); press(46, 2); check("black behind it, and the date in English under it", until(lambda: dial_shown(*WHEN, face=look, tint=2, plain=1, english=1) < 10, 2000), dial_shown(*WHEN, face=look, tint=2, plain=1, english=1))
+    press(46, 1); press(42, 0); press(43, 0); check("Czech, the hills and white again", until(lambda: dial_shown(*WHEN, face=look) < 10, 2000), dial_shown(*WHEN, face=look))
+    n = len(Dim.led); press(53, styled(1, 3, 0, 7)); advance(600)
+    check("the page's clock gets its own look: kept, told to the page, and the dials' clock stays", now_is("clockMid", "clockDim") == (styled(1, 3, 0, 7), look) and kept()[:2] == (styled(1, 3, 0), 7) and dial_shown(*WHEN, face=look) < 10, (props, kept()))
+    press(55, 2); advance(200); check("what the sheet changes is kept as well", props["clockPlace"] == 2 and kept()[4] == 2, (props, kept())); press(55, 9); advance(200); check("a number that is none: both", props["clockPlace"] == 0, props)
+    for bad in (7, 5 << 3, 3 << 6, 1 << 11, -1, 0x7FFFFFFF):
+        press(54, look); until(lambda: dial_shown(*WHEN, face=look) < 10, 2000); press(54, bad)
+        check("%x is no look: the clock of old, and that is what is kept" % (bad & 0xFFFFFFFF), until(lambda: dial_shown(*WHEN) < 10, 2000) and props["clockDim"] == STYLE_OLD and kept()[2:4] == (STYLE_OLD, 0), (dial_shown(*WHEN), props, kept()))
+    press(54, styled(0, 2, 1, 6)); check("today's typeface, weight and size in pink: drawn from its file, where the old digits are", until(lambda: dial_shown(*WHEN, face=styled(0, 2, 1, 6)) < 10, 2000), dial_shown(*WHEN, face=styled(0, 2, 1, 6)))
+    press(54, STYLE_OLD); check("and the look of old is the pictures of old, dot for dot", until(lambda: dial_shown(*WHEN) < 10, 2000), dial_shown(*WHEN))
+    n = len(Dim.led); advance(5000); check("drawn once, not again and again", len(Dim.led) - n <= 2, len(Dim.led) - n)
+    check("said in the log", "[dial] the clock's look: on the page %x, on the driver display %x" % (styled(1, 3, 0, 7), STYLE_OLD) in the_log(), [l for l in the_log().split("\n") if "clock's look" in l][-2:])
+    check("the car's own pictures were not drawn in", all(Dim.screen(a) == b"\x77" * (640 * 480 * 4) for a in Dim.CAR))
+
+
+def dialfacekept():
+    """0.7.2: the clock's look is there after the next start, for both clocks"""
+    put(HOME + "data\\set-idle", b"\0"); put(HOME + "data\\set-face-dim", bytes([styled(4, 0, 2)])); put(HOME + "data\\set-ink-dim", b"\4"); put(HOME + "data\\set-face-mid", bytes([styled(2, 4, 0)])); put(HOME + "data\\set-ink-mid", b"\1"); put(HOME + "data\\set-face-both", b"\1")
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("as it was chosen", now_is("clockMid", "clockDim", "clockPlace") == (styled(2, 4, 0, 1), styled(4, 0, 2, 4), 1) and until(lambda: Dim.on_ours() and dial_shown(*WHEN, face=styled(4, 0, 2, 4)) < 10, 3000), (props, dial_shown(*WHEN, face=styled(4, 0, 2, 4))))
+
+
+def dialfacebad():
+    """0.7.2: a file of digits that is not there, is cut short, or says of itself what cannot be: the digits of old are drawn, the log says so once, and nothing is read outside the file.
+    And kept numbers that are no look are the look of old"""
+    put(HOME + "data\\set-idle", b"\0"); put(HOME + "data\\set-face-dim", b"\xFF"); put(HOME + "data\\set-ink-dim", b"\x09"); put(HOME + "data\\set-face-mid", bytes([6])); put(HOME + "data\\set-face-both", b"\7")
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("kept numbers that are no look: the look of old", now_is("clockMid", "clockDim", "clockPlace") == (STYLE_OLD, STYLE_OLD, 0) and until(lambda: Dim.on_ours() and dial_shown(*WHEN) < 10, 3000), (props, dial_shown(*WHEN)))
+    name = lambda f, w: real(HOME + "app\\qml\\hodiny\\%s-%d.bin" % (FACES[f], WEIGHTS[w])); whole = open(name(1, 0), "rb").read()
+    os.remove(name(1, 0)); press(54, styled(1, 0, 1, 3)); advance(800)
+    check("no file: the digits of old, in the look's colour, the choice stays", until(lambda: dial_shown(*WHEN, tint=3) < 10, 2000) and props["clockDim"] == styled(1, 0, 1, 3) and the_log().count("[dial] no ") == 1, (dial_shown(*WHEN, tint=3), props))
+    advance(61000); check("asked for again a minute later, said once", the_log().count("[dial] no ") == 1)
+    head = lambda i, at, w, h, step, none: whole[:12 * i] + struct.pack("<IHHHH", at, w, h, step, none) + whole[12 * i + 12:]
+    first = struct.unpack_from("<IHHHH", whole, 0); room = len(whole) - 33 * 12
+    wrong = {"cut short": whole[:len(whole) // 2], "only its head": whole[:33 * 12], "empty": b"", "over half a megabyte": whole + bytes((512 << 10) - len(whole) + 1),
+             "a picture that begins past the end": head(5, room, *first[1:]), "one that ends past it": head(32, room - 10, *struct.unpack_from("<IHHHH", whole, 32 * 12)[1:]), "one that begins near four gigabytes": head(7, 0xFFFFFFF0, *first[1:]),
+             "one 60000 wide": head(3, first[0], 60000, *first[2:]), "one of no width": head(3, first[0], 0, *first[2:]), "one 161 high": head(0, first[0], first[1], 161, first[3], 149), "one higher than the others of its size": head(4, first[0], first[1], first[2] - 1, first[3], first[4] - 1),
+             "a step wider than the picture": head(2, first[0], first[1], first[2], first[1] + 1, first[4]), "digits said higher than the picture": head(11, *struct.unpack_from("<IHHHH", whole, 11 * 12)[:4], 500)}
+    for n, (what, data) in enumerate(wrong.items()):
+        f, w = (2 + n) % 6, n % 5
+        if (f, w) == (1, 0): f = 4
+        open(name(f, w), "wb").write(data); before = the_log().count("cannot be used"); press(54, STYLE_OLD); advance(300); press(54, styled(f, w, 2, 1)); advance(800)
+        check(what + ": the digits of old, and the log says that the file cannot be used", until(lambda: dial_shown(*WHEN, tint=1) < 10, 2000) and the_log().count("cannot be used") == before + 1, (dial_shown(*WHEN, tint=1), the_log().count("cannot be used") - before))
+    press(54, styled(0, 1, 0)); check("a file that is right is drawn after all that", until(lambda: dial_shown(*WHEN, face=styled(0, 1, 0)) < 10, 2000), dial_shown(*WHEN, face=styled(0, 1, 0)))
+    open(name(1, 0), "wb").write(whole); press(54, styled(1, 0, 1, 3)); advance(800); check("the one that was missing is not asked for again while the app runs", dial_shown(*WHEN, tint=3) < 10)
 
 
 def diallookkept():
@@ -4048,7 +4135,7 @@ def songother():
     start(); place(4); advance(900); press(30, 1); Car.connect(); advance(5000); check("another program: said, and nothing is read for a song", props["songState"] == -1 and not Song.looked(), (props, Song.looked()[:3]))
 
 
-def strip_dots(): s = Dim.screen(Dim.shown()); return [s[4 * (y * 640 + 96):4 * (y * 640 + 96 + 448)] for y in range(378, 412)]
+def strip_dots(): s = Dim.screen(Dim.shown()); return [s[4 * (y * 640 + 96):4 * (y * 640 + 96 + 448)] for y in range(384, 418)]
 
 
 def songstrip():
@@ -4059,13 +4146,10 @@ def songstrip():
     press(30, 1); Song.play("Želva", "Olympic"); check("the song is found", until(lambda: props["songIs"] == 1, 9000), props); advance(1500)
     line = strip_dots(); check("the line is drawn, though no new picture of the map came", line != plain and line != plain0)
     small = Dim.screen(Dim.shown()); dot = lambda s, x, y: tuple(s[4 * (y * 640 + x):4 * (y * 640 + x) + 3])
-    def between(x, y):                                  # what the whole map has at that place of the small one: between four dots
-        fx, fy = (x - 40) * 640 / 560, (y - 40) * 384 / 336 + 40; x0, y0 = int(fx), int(fy); a, b = fx - x0, fy - y0; x1, y1 = min(x0 + 1, 639), min(y0 + 1, 423)
-        return tuple((dot(whole, x0, y0)[c] * (1 - a) + dot(whole, x1, y0)[c] * a) * (1 - b) + (dot(whole, x0, y1)[c] * (1 - a) + dot(whole, x1, y1)[c] * a) * b for c in range(3))
-    away = [abs(p - q) for y in range(42, 374, 9) for x in range(42, 598, 11) for p, q in zip(dot(small, x, y), between(x, y))]
-    check("0.6.1: the map is seven eighths as large above it, 560 x 336 in the middle, and the same picture", sum(away) / len(away) < 4 and sorted(away)[len(away) * 95 // 100] < 24, (sum(away) / len(away), max(away)))
-    check("black beside it, between it and the line, and under the line", all(dot(small, x, y) == (0, 0, 0) for y in range(40, 424, 5) for x in (0, 20, 39, 600, 620, 639)) and all(dot(small, x, y) == (0, 0, 0) for x in range(0, 640, 3) for y in (376, 377, 412, 420, 423)))
-    check("the map itself reaches its edges", any(dot(small, x, 40) != (0, 0, 0) for x in range(40, 600)) and any(dot(small, x, 375) != (0, 0, 0) for x in range(40, 600)) and any(dot(small, 40, y) != (0, 0, 0) for y in range(40, 376)) and any(dot(small, 599, y) != (0, 0, 0) for y in range(40, 376)))
+    away = [abs(p - q) for y in range(40, 384, 9) for x in range(0, 640, 11) for p, q in zip(dot(small, x, y), dot(whole, x, y + 20))]
+    check("V60 0.7.2: the map keeps its size and its whole width above the line, 640 x 344: 20 rows are cut at its top and 20 at its bottom", max(away) == 0, (sum(away) / len(away), max(away)))
+    check("black between it and what can be seen no more, beside the line and under it", all(dot(small, x, y) == (0, 0, 0) for y in range(384, 424, 3) for x in (0, 20, 39, 95, 544, 600, 620, 639)) and all(dot(small, x, y) == (0, 0, 0) for x in range(0, 640, 3) for y in (418, 420, 423)))
+    check("the map itself reaches its edges", any(dot(small, x, 40) != (0, 0, 0) for x in range(640)) and any(dot(small, x, 383) != (0, 0, 0) for x in range(640)) and any(dot(small, 0, y) != (0, 0, 0) for y in range(40, 384)) and any(dot(small, 639, y) != (0, 0, 0) for y in range(40, 384)))
     if os.environ.get("STRIP_SHOT"):                     # for the screenshots folder: the driver display as the emulator has it, BGRA
         from PIL import Image
         Image.frombuffer("RGBA", (640, 480), bytes(Dim.screen(Dim.shown())), "raw", "BGRA", 0, 1).convert("RGB").save(os.environ["STRIP_SHOT"])
@@ -4113,6 +4197,53 @@ def songdump():
     check("no name of a song is in either", "elva".encode("utf-16le") not in b and "Olympic" not in t and b"O\0l\0y\0m\0p\0i\0c" not in b)
     check("what was on the stick is untouched", open(real("\\UH1\\holiday.jpg"), "rb").read() == b"mine"); check("nothing was written into DiPO.exe", not [a for a in Car.written if isinstance(a, int) and a >= 0xD0300])
     press(31, 0); check("once more: the same", until(lambda: props["dumpSaid"] == 3, 15000)); Car.connect(); advance(1500); live(); check("CarPlay is as ever", props["live"] == 2)
+
+
+def libdump():
+    """V60 0.7.2: with the map on, the same tap also saves the car's DipoClient.dll as it lies in memory and the words of the iPhone's session, to find where the icon among the iPhone's apps would be heard"""
+    Song.code_uses(); map_on(60, pictures=100); advance(1200); live(); until(lambda: props["dim"] == 5, 3000); until(lambda: Dim.given == 100, 9000); advance(400); os.makedirs(real("\\UH1"))
+    before = list(Car.written); press(31, 0); check("a tap: it reads", props["dumpSaid"] == 1, props); check("and then it is there", until(lambda: props["dumpSaid"] == 3, 30000), props)
+    to = real("\\UH1\\CarPlayV60-zaznam"); check("three files", sorted(os.listdir(to)) == ["dipo-4971fd1f.bin", "dipo-4971fd1f.txt", "dipoclient-4971fd1f.bin"], os.listdir(to))
+    t = open(os.path.join(to, "dipo-4971fd1f.txt"), encoding="latin-1").read(); found = re.search(r"DipoClient.dll at (\w+): (\d+) of 1048576 bytes", t); check("the text says where the library is", found, t[:600])
+    at = int(found.group(1), 16); b = open(os.path.join(to, "dipoclient-4971fd1f.bin"), "rb").read(); check("the library as it lies in memory", len(b) == 0x100000 and at == Dim.LIB and found.group(2) == "1048576", (hex(at), len(b), found.group(2))); m = bytes(uc.mem_read(at, 0x100000)); check("byte for byte", b == m, [hex(i) for i in range(0, 0x100000, 0x1000) if b[i:i + 0x1000] != m[i:i + 0x1000]][:20])
+    words = re.findall(r"session \+(\w+): (\w+) (\w+) (\w+) (\w+); in the library: (\w+) (\w+) (\w+) (\w+)", t); check("eight lines of the session's words", [w[0] for w in words] == ["0", "10", "20", "30", "40", "50", "60", "70"], t[-900:])
+    where = re.search(r"session at (\w+)", t); mem = where and bytes(uc.mem_read(int(where.group(1), 16), 128)); check("they are the session's, as they lie there", where and [int(x, 16) for w in words for x in w[1:5]] == list(struct.unpack("<32I", mem)), (where, words))
+    check("and those that point into the library are told as places in it", all(int(w[5 + i], 16) == (int(w[1 + i], 16) - at if 0 <= int(w[1 + i], 16) - at < 0x100000 else 0) for w in words for i in range(4)), words)
+    check("nothing was written into DiPO.exe for it", Car.written == before, Car.written[len(before):]); check("CarPlay goes on", props["live"] == 2 and props["dim"] == 5, props)
+    press(31, 0); check("once more: the same", until(lambda: props["dumpSaid"] == 3, 30000)); check("CarPlay is as ever", props["live"] == 2)
+
+
+def artdump():
+    """V60 0.7.2: the same tap also saves what the album's cover needs: the words of the object for shared memory behind the store of songs, the picture that one of them leads to, as far as it
+    can be read, and the code of the library whose function the program calls for it. All of it read, nothing written, and no name of a song in the text"""
+    song_begins(); Song.play("Želva", "Olympic"); check("the song's place is found", until(lambda: Song.now()[0] == 3, 9000), props); os.makedirs(real("\\UH1"))
+    picture = b"\xFF\xD8\xFF\xE0" + bytes((i * 7 + i // 251) & 255 for i in range(0x6000 - 4)); uc.mem_map(0x7F0000, 0x6000); uc.mem_write(0x7F0000, picture)      # behind it nothing: there the copy has to end
+    Car.put(0xBF300, 0x12345678, 0x9ABCDEF0); Car.put(Song.STORE + 0x12C, 0xBF300, 0x44, 0x7F0000, 0x5123, 0x7F0001, 0x90000000); Car.put(0xC1ACC, 0x7E3234); uc.mem_map(0x7E0000, 0x8000); uc.mem_write(0x7E0000, bytes((i * 13 + i // 97) & 255 for i in range(0x8000)))
+    before = list(Car.written); press(31, 0); check("a tap: it reads", props["dumpSaid"] == 1, props); check("and then it is there", until(lambda: props["dumpSaid"] == 3, 30000), props)
+    to = real("\\UH1\\CarPlayV60-zaznam"); check("four files", sorted(os.listdir(to)) == ["dipo-4971fd1f.bin", "dipo-4971fd1f.txt", "obal-4971fd1f.bin", "sdilena-4971fd1f.bin"], os.listdir(to))
+    t = open(os.path.join(to, "dipo-4971fd1f.txt"), encoding="latin-1").read()
+    check("the text says where the store and the object are, and where the picture was found", "the store of songs at 209000, the object for shared memory at 20912c; picture found at 7f0000, 24576 bytes of it could be read" in t, t[:900])
+    check("the object's words, and the first bytes of what each leads to", "  +12c: bf300 -> 78 56 34 12 f0 de bc 9a 00 00" in t and "  +130: 44\n" in t and "  +134: 7f0000 -> ff d8 ff e0 " in t and "  +138: 5123\n" in t and "  +13c: 7f0001\n" in t and "  +140: 90000000\n" in t, t[:1500])
+    check("the picture, up to where memory ends", open(os.path.join(to, "obal-4971fd1f.bin"), "rb").read() == picture)
+    check("the library's code around the function that the program calls", "its CAlloc at 7e3234, copied from 7e0000, 32768 of 32768 bytes" in t and open(os.path.join(to, "sdilena-4971fd1f.bin"), "rb").read() == bytes(uc.mem_read(0x7E0000, 0x8000)), t[:1500])
+    b = open(os.path.join(to, "dipo-4971fd1f.bin"), "rb").read(); check("no name of a song is in the text or the program's copy", "Olympic" not in t and "elva" not in t and b"O\0l\0y\0m\0p\0i\0c" not in b)
+    check("nothing was written into DiPO.exe for it", Car.written == before, Car.written[len(before):]); check("the song is named as before", Song.now() == (3, 1, 1, "Želva", "Olympic"), props)
+    Car.put(Song.STORE + 0x134, 0x7F0000 + 0x6000); press(31, 0); check("once more, and now no word leads to a picture", until(lambda: props["dumpSaid"] == 3, 30000))
+    t = open(os.path.join(to, "dipo-4971fd1f.txt"), encoding="latin-1").read(); check("said so: found at 0", "picture found at 0, 0 bytes" in t and "  +134: 7f6000\n" in t, t[:900])
+
+
+def artdumpnone():
+    """0.7.2: no song's place is known and the program has no address of that library: the text says so, and there are the two files of before"""
+    Song.code_uses(); start(before=Song.begin); place(4); advance(900); os.makedirs(real("\\UH1")); press(31, 0); check("saved", until(lambda: props["dumpSaid"] == 3, 15000), props)
+    to = real("\\UH1\\CarPlayV60-zaznam"); check("two files", sorted(os.listdir(to)) == ["dipo-4971fd1f.bin", "dipo-4971fd1f.txt"], os.listdir(to))
+    t = open(os.path.join(to, "dipo-4971fd1f.txt"), encoding="latin-1").read(); check("and it says so", "no store of songs is known" in t and "its address at c1acc is none" in t, t)
+
+
+def libdumpnone():
+    """no map and no iPhone: the copy of DiPO.exe is saved as before, and the text says that the library is not known"""
+    Song.code_uses(); start(before=Song.begin); place(4); advance(900); os.makedirs(real("\\UH1")); press(31, 0); check("saved", until(lambda: props["dumpSaid"] == 3, 15000), props)
+    to = real("\\UH1\\CarPlayV60-zaznam"); check("two files", sorted(os.listdir(to)) == ["dipo-4971fd1f.bin", "dipo-4971fd1f.txt"], os.listdir(to))
+    t = open(os.path.join(to, "dipo-4971fd1f.txt"), encoding="latin-1").read(); check("and it says so", "where it is is not known yet" in t and "no session of an iPhone now" in t, t)
 
 
 def songdumpless():
@@ -4363,17 +4494,17 @@ def mapfar():
 
 
 def songstripfar():
-    """0.6.1: the line under the map with the larger picture: 960 x 576 is made 560 x 336 in one step"""
+    """0.6.1: the line under the map with the larger picture. 0.7.2: 960 x 576 is made 640 x 384 as ever, and 20 rows are cut at its top and its bottom"""
     Song.way = 6; Song.code_uses(); map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000); press(35, 1); advance(400); anew()
     check("the larger picture is there", of_the_screen() == FAR and until(lambda: props["dim"] == 5 and Dim.on_ours(), 6000), props); until(lambda: Dim.given >= 100, 9000); advance(600); check("in the full size", look_at(99) < 6, look_at(99))
     Song.begin(); press(30, 1); Song.play("Želva", "Olympic"); check("the song is found", until(lambda: props["songIs"] == 1, 9000), props); advance(1500)
     small = Dim.screen(Dim.shown()); dot = lambda x, y: tuple(small[4 * (y * 640 + x):4 * (y * 640 + x) + 3])
-    check("black beside the map, between it and the line, and under the line", all(dot(x, y) == (0, 0, 0) for y in range(40, 424, 5) for x in (0, 20, 39, 600, 620, 639)) and all(dot(x, y) == (0, 0, 0) for x in range(0, 640, 3) for y in (376, 377, 412, 420, 423)))
-    check("the map reaches its edges", any(dot(x, 40) != (0, 0, 0) for x in range(40, 600)) and any(dot(x, 375) != (0, 0, 0) for x in range(40, 600)) and any(dot(40, y) != (0, 0, 0) for y in range(40, 376)) and any(dot(599, y) != (0, 0, 0) for y in range(40, 376)))
-    def light(x0, y0): b = [dot(40 + (x0 + i) * 7 // 8, 40 + (y0 + j) * 7 // 8) for j in range(0, 32, 4) for i in range(0, 40, 4)]; return sum((29 * p[0] + 150 * p[1] + 77 * p[2]) / 256 for p in b) / len(b)
-    want = [int(v) for v in open(os.path.join(ROOT, "tests", "data", "map.txt")).read().splitlines()[99].split()]; d = max(abs(a - b) for a, b in zip([light(x, r) for r in range(0, 384, 32) for x in range(0, 640, 40)], want))
-    check("and is the same picture, seven eighths as large, as ffmpeg has it", d < 8, d)
-    check("the line is under it", any(dot(x, y) != (0, 0, 0) for y in range(378, 412) for x in range(96, 544)))
+    check("V60 0.7.2: the map in its whole width above the line; black beside the line and under it", any(dot(x, y) != (0, 0, 0) for y in range(40, 384, 5) for x in (0, 20, 620, 639)) and all(dot(x, y) == (0, 0, 0) for y in range(384, 424, 3) for x in (0, 20, 39, 95, 544, 600, 620, 639)) and all(dot(x, y) == (0, 0, 0) for x in range(0, 640, 3) for y in (418, 420, 423)))
+    check("the map reaches its edges", any(dot(x, 40) != (0, 0, 0) for x in range(640)) and any(dot(x, 383) != (0, 0, 0) for x in range(640)) and any(dot(0, y) != (0, 0, 0) for y in range(40, 384)) and any(dot(639, y) != (0, 0, 0) for y in range(40, 384)))
+    def light(x0, y0): b = [dot(x0 + i, 40 + y0 - 20 + j) for j in range(0, 32, 4) for i in range(0, 40, 4)]; return sum((29 * p[0] + 150 * p[1] + 77 * p[2]) / 256 for p in b) / len(b)
+    want = [int(v) for v in open(os.path.join(ROOT, "tests", "data", "map.txt")).read().splitlines()[99].split()]; d = max(abs(a - b) for a, b in zip([light(x, r) for r in range(32, 352, 32) for x in range(0, 640, 40)], want[16:16 * 11]))
+    check("and is the same picture in the same size, without 20 rows at its top and at its bottom, as ffmpeg has it", d < 8, d)
+    check("the line is under it", any(dot(x, y) != (0, 0, 0) for y in range(384, 418) for x in range(96, 544)))
     press(30, 0); advance(1500); check("turned off: the full size again", look_at(99) < 6, look_at(99))
     check("the code that was put there never left its own memory and the library's", not Dim.strayed, Dim.strayed[:5])
 
@@ -4462,7 +4593,7 @@ def sizekept30():
 
 MEANT = {"mapshowslater": ["told once more to show the map"], "wheelless": ["what needs it stays off"], "songwordless": ["what needs it stays off"], "songnocode": ["the code does not use that place"], "songwrong": ["does not lead to a song's manager any more", "DiPO.exe has ended", "DiPO.exe cannot be read"],      # V60 0.6: the errors that a story is about, and no others
          "starterdead": ["the app does not open"], "starterbad": ["did not go well: it goes off"], "starterbadfour": ["did not go well: it goes off"], "starterprobeless": ["the unit's libraries lack a function"],
-         "bootnot": ["the small program does not load in this unit"], "bootbad": ["and it did not go well: that goes off"]}
+         "dialfacebad": ["[dial] no ", "cannot be used"], "bootnot": ["the small program does not load in this unit"], "bootbad": ["and it did not go well: that goes off"]}
 print("----", CASE)
 globals()[STORY]()
 broken = [hex(a) for a, n in sizes.items() if bytes(uc.mem_read(a + n, 16)) != b"\xA5" * 16]

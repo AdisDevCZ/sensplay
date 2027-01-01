@@ -834,6 +834,7 @@ static void map_remembered(void)
   dim_shows = there(L"dim-eta") ? SHOWS_ETA : there(L"dim-plain") ? SHOWS_MAP : SHOWS_TURNS;
   dim_far = there(L"map-far-2") ? 2 : there(L"map-far") ? 1 : 0;      /* V60 0.6 */
   dim_far_slow = there(L"map-far-slow");               /* 0.7.0 */
+  dim_low = there(L"map-low");                         /* 0.7.2 */
   dim_typed = there(L"map-type");                      /* 0.7.0 */
   dim_chip = there(L"map-chip");                       /* up to 0.3.0 the page had a choice, in dim-chip: not read any more */
   if (there(L"soft-try")) { LOGE("[map] the last start ended while the processor's decoder began: the unit's own is used"); no_mark(L"soft-try"); dim_chip = 1; leave_mark(L"map-chip"); }

@@ -275,6 +275,21 @@ Item {
     property bool dimOn: dim > 0 || dim < -3
     property bool dimClock: dialIdle !== 3         // 0.7.0: something of ours is between the dials while nobody guides
     function dimSet(clock) { if (dimClock !== clock) command(20, clock ? 1 : 0); if (!dimOn) dimBest() }
+    // 0.7.2: styl hodin. Jedno číslo: písmo v bitech 0 až 2, tloušťka 3 až 5, velikost 6 a 7, barva 8 až 10 (shell.cpp styled()). 80 je dosavadní vzhled, který kreslí obrázky
+    property int clockMid: 80                     // on the home page and the tile
+    property int clockDim: 80                     // between the dials
+    property int clockPlace: 0                    // what the sheet changes: 0 both, 1 the page's clock, 2 the one between the dials
+    property bool clockSheet: false               // the sheet with the choices is open over the lower part of the home page
+    property var clockInks: ["#ffffff", "#a6ccf7", "#f0d3a0", "#b2dcc3", "#8fdde0", "#cdbdf5", "#f5bfd0", "#efe58f"]      // bílá, ledová, písková, šalvějová, tyrkysová, levandulová, růžová, citronová
+    property var clockPale: ["#c5ccd4", "#85a3c6", "#c0a980", "#8eb09c", "#72b1b3", "#a497c4", "#c499a6", "#bfb772"]      // datum: táž barva na 80 %, u bílé jako dosud
+    function clockWith(v, k, x) { var sh = [0, 3, 6, 8][k], m = [7, 7, 3, 7][k]; return (v & ~(m << sh)) | (x << sh) }
+    function clockChoose(k, x) { if (clockPlace !== 2) command(53, clockWith(clockMid, k, x)); if (clockPlace !== 1) command(54, clockWith(clockDim, k, x)) }
+    function clockWhere(p) { var q = clockPlace === 2 ? clockDim : clockMid; command(55, p); if (p === 0) { command(53, q); command(54, q) } }      // „Všude“: oboje hodiny dostanou to, co bylo právě vidět v nabídce
+    function clockReset() { command(55, 0); command(53, 80); command(54, 80) }
+    onScrChanged: if (scr !== "home") clockSheet = false
+    onFullChanged: if (!full) clockSheet = false
+    property int dimLow: 0                        // 0.7.2
+    function dimSwap() { if (dialGuided === 2) command(41, 0); else { command(41, 2); if (dialIdle === 3) command(40, 0) } }      // 0.7.2, ikona Budíky: s trasou mapa <-> vždy hodiny (kdyby bez trasy bylo okno auta, i tam hodiny a datum)
     function dimBest() { command(4, 60) }           // 0.7.0: what decodes the map is a trial's switch now (command 5), no longer set back with each turning on
     function dimOff() { command(4, 0) }
     // 0.7.0, druhé sestavení: věta platí i pro „okno auta“ a pro hodiny při trase; dřív tam stálo „Mapa je zapnutá.“, i když se mapa neukáže

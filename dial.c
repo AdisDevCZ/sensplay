@@ -4,7 +4,10 @@
  *
  * 0.7.0: how it looks can be chosen (dial_look): the hills behind it or black, as the display's layer is not see-through, and one of four colours for the clock and the text. The clock can be
  * alone, without the date, and instead of the clock there can be the song that plays (dial_song), with letters of two sizes (letters.h). A colour needs the picture's other half too: besides how
- * bright each dot is (Y), what colour each four of them have (U and V). */
+ * bright each dot is (Y), what colour each four of them have (U and V).
+ *
+ * 0.7.2: the clock's digits can be of another typeface, weight and size and of one of eight colours (dial_face): one file for each typeface and weight, with the digits and the colon
+ * in three sizes, made by obrazky/styl.py as the proposal that the owner saw has them. Only the chosen file is in memory. Without one all is as it was. */
 #include "dial.h"
 #include "letters.h"
 #include "carplay_core.h"
@@ -15,6 +18,9 @@ enum { MIDDLE = 320, CLOCK_Y = 102, DATE_Y = 209, ALONE = 26 /* rows lower, a cl
 enum { NOTE_Y = 92, TITLE_Y = 160, ARTIST_Y = 208, TITLE_TALL = 52, LINE_WIDE = 480 };
 typedef struct { u8 y, u, v; } ink;
 static const u8 TINTS[DIAL_TINTS][3] = { { 255, 255, 255 }, { 0xA6, 0xCC, 0xF7 }, { 0xF0, 0xD3, 0xA0 }, { 0xB2, 0xDC, 0xC3 } };      /* white, ice, sand, sage: the proposal of 31 December */
+static const u8 INKS[DIAL_INKS][3] = { { 255, 255, 255 }, { 0xA6, 0xCC, 0xF7 }, { 0xF0, 0xD3, 0xA0 }, { 0xB2, 0xDC, 0xC3 }, { 0x8F, 0xDD, 0xE0 }, { 0xCD, 0xBD, 0xF5 }, { 0xF5, 0xBF, 0xD0 }, { 0xEF, 0xE5, 0x8F } };      /* 0.7.2, for the clock: those four, then turquoise, lavender, pink, lemon */
+enum { FACE_SIZES = 3, FACE_SIGNS = 11, FACE_ALL = FACE_SIZES * FACE_SIGNS, FACE_MOST = 512 << 10, FACE_PAD = 6 /* rows above the digits and under their line in each picture */, FACE_LINE = 150 /* the digits' line is at this row plus half their height: with those of old at 183 */, LINE_OLD = 183 };
+static u8 *face; static int face_id = -1, face_size, face_ink;
 static int tint, plain, english;      /* the part that the driver sees goes from 122 to 518, and from row 20 to 375 */
 typedef struct { u32 at; u16 w, h, step, none; } sign;
 
@@ -76,10 +82,8 @@ int dial_load(const wchar_t *path)
   return 1;
 }
 
-static void line(u8 *to, const int *which, int n, int y, ink k)
+static void line_of(u8 *to, const sign *s, const u8 *all, const int *which, int n, int y, ink k)
 {
-  const sign *s = (const sign *)(file + PICTURE);
-  const u8 *all = (const u8 *)(s + SIGNS);
   int x = 0;
   for (int i = 0; i < n; i++) x += s[which[i]].step;
   x = MIDDLE - x / 2 - 2;                              /* each picture begins two dots before its sign */
@@ -89,12 +93,49 @@ static void line(u8 *to, const int *which, int n, int y, ink k)
   }
 }
 
+static void line(u8 *to, const int *which, int n, int y, ink k) { const sign *s = (const sign *)(file + PICTURE); line_of(to, s, (const u8 *)(s + SIGNS), which, n, y, k); }
+
+/* 0.7.2: the digits of another typeface. path 0: those of old. id: which file it is, so that it is read once. size 0 to 2, colour 0 to 7, 0: the colour of all the rest (dial_look).
+ * 0: the file is not there or is not as it has to be, and the digits of old are drawn */
+int dial_face(const wchar_t *path, int id, int size, int colour)
+{
+  static u32 bad[2];                                   /* asked for each minute; once for each file is enough for the log */
+  id &= 63;
+  face_size = size < 0 || size >= FACE_SIZES ? 1 : size; face_ink = colour < 0 || colour >= DIAL_INKS ? 0 : colour;
+  if (!path) { if (face) ihu_free(face); face = 0; face_id = -1; return 1; }
+  if (face && id == face_id) return 1;
+  if (face) { ihu_free(face); face = 0; face_id = -1; }
+  if (bad[id >> 5] >> (id & 31) & 1) return 0;
+  HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+  if (f == INVALID_HANDLE_VALUE) { LOGE("[dial] no %S: error %u", path, GetLastError()); bad[id >> 5] |= 1u << (id & 31); return 0; }
+  DWORD n = GetFileSize(f, 0), got = 0;
+  u8 *p = n > FACE_ALL * sizeof(sign) && n <= FACE_MOST ? ihu_alloc(n) : 0;
+  int ok = p && ReadFile(f, p, n, &got, 0) && got == n;
+  CloseHandle(f);
+  const sign *s = (const sign *)p;
+  u32 room = n - FACE_ALL * (u32)sizeof(sign);
+  for (int i = 0; ok && i < FACE_ALL; i++)             /* nothing of it is believed: each picture has to lie in the file, be no larger than fits, and all of one size are as tall */
+    ok = s[i].w && s[i].w <= 200 && s[i].step && s[i].step <= s[i].w && s[i].h > 2 * FACE_PAD && s[i].h <= 160 && s[i].h == s[i - i % FACE_SIGNS].h && s[i].none == s[i].h - 2 * FACE_PAD
+         && s[i].at < room && (u32)s[i].w * s[i].h <= room - s[i].at;
+  if (!ok) { LOGE("[dial] %S cannot be used: %u bytes", path, n); if (p) ihu_free(p); bad[id >> 5] |= 1u << (id & 31); return 0; }
+  face = p; face_id = id;
+  return 1;
+}
+
 const u8 *dial_draw(int hour, int minute, int weekday, int day, int month, int with_date)
 {
   if (!file || hour < 0 || hour > 23 || minute < 0 || minute > 59 || weekday < 0 || weekday > 6 || day < 1 || day > 31 || month < 1 || month > 12) return 0;
   u8 *to = fresh();
   int clock[5] = { hour / 10, hour % 10, COLON, minute / 10, minute % 10 }, date[3] = { WEEKDAY + weekday, DAY + day - 1, MONTH + month - 1 };
-  line(to, clock, 5, CLOCK_Y + (with_date ? 0 : ALONE), ink_of(TINTS[tint], 256));
+  const u8 *colour = face_ink ? INKS[face_ink] : TINTS[tint];      /* the chosen colour also where the chosen digits cannot be read */
+  int lower = 0;                                       /* rows by which the date goes down with larger digits, up with smaller ones */
+  if (face) {
+    const sign *s = (const sign *)face + face_size * FACE_SIGNS;
+    int at = FACE_LINE + s->none / 2;
+    lower = at - LINE_OLD;
+    line_of(to, s, face + FACE_ALL * sizeof(sign), clock, 5, at - s->none - FACE_PAD + (with_date ? 0 : ALONE), ink_of(colour, 256));
+  }
+  else line(to, clock, 5, CLOCK_Y + (with_date ? 0 : ALONE), ink_of(colour, 256));
   if (with_date && english && small.count) {           /* the pictures of the days and months are Czech: in English the date is written with the letters that the song's artist has */
     static const char *const DAYS[7] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
     static const char *const MONTHS[12] = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
@@ -105,9 +146,9 @@ const u8 *dial_draw(int hour, int minute, int weekday, int day, int month, int w
     for (const char *c = MONTHS[month - 1]; *c; c++) text[n++] = (u16)*c;
     text[n] = 0;
     int w = letters_line(&small, text, room, SEEN);
-    cover(to, MIDDLE - w / 2, DATE_Y - 4, room, w, small.tall, SEEN, ink_of(TINTS[tint], 204));
+    cover(to, MIDDLE - w / 2, DATE_Y - 4 + lower, room, w, small.tall, SEEN, ink_of(colour, 204));
   }
-  else if (with_date) line(to, date, 3, DATE_Y, ink_of(TINTS[tint], 204));
+  else if (with_date) line(to, date, 3, DATE_Y + lower, ink_of(colour, 204));
   return to;
 }
 

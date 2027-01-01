@@ -2,6 +2,29 @@
 
 The versions before 0.7.0 were private and are listed only to show what has been tried.
 
+## 0.7.2 (1 January 2027): test version
+
+Tested on a computer only. It has not run in a car yet. There is no separate 0.7.1, its changes are here.
+
+New:
+- The app is now called **SensPlay** (before: CarPlay TEST), with a new icon and a new sign for CarPlay on the start page.
+- Clock style: tap the clock to choose one of six typefaces, five weights, three sizes and eight colours, for the start page and the driver display together or each on its own. After installing the clock looks as before.
+- Car look: a line drawing of the XC40.
+- In the trials, off after installing: a lower map from the iPhone when a song is shown under it.
+
+Changed:
+- With a song under it, the map keeps its full width and is cut a little at the top and bottom. In 0.7.0 it was made smaller, which gave it sharp edges and a black gap at its sides.
+- Once the window between the dials is on, the dial icon changes between the map and the clock. Turning it off is on the page Driver display.
+- Date and clock in the tile are higher, away from the car.
+
+Fixed:
+- If a saved own picture cannot be shown, the page says so after a restart too.
+- Long dates fit in the tile, and two texts that were cut short or too close to an edge are right.
+
+Known faults:
+- Two taps on the dial icon change Map and now playing to Map. Choose it again on the page Driver display.
+- Buttons on the steering wheel do not work. The car does not pass them on.
+
 ## 0.7.0 (31 December 2026): test version
 
 The first version for testers. Tried in one car, a V60 with IHU 3.2, only while parked.

@@ -5,6 +5,7 @@ import "Theme.js" as T
 Item {
     id: page
     property variant tints: ["#ffffff", "#a6ccf7", "#f0d3a0", "#b2dcc3"]      // stejné jako v dial.c
+    property color ink: ((plane.clockDim >> 8) & 7) > 0 ? plane.clockInks[(plane.clockDim >> 8) & 7] : (tints[plane.dialTint] || "#ffffff")
     Head { x: 20; y: 20; width: 708; title: plane.w("Mezi budíky"); to: "set" }
     Row {
         anchors.right: parent.right; anchors.rightMargin: 20; y: 28; spacing: 8
@@ -31,13 +32,13 @@ Item {
                 objectName: "previewClock"
                 visible: plane.dialIdle < 2 || (plane.dialIdle === 2 && plane.songLine === "")
                 anchors.horizontalCenter: parent.horizontalCenter; y: plane.dialIdle === 1 ? 58 : 44
-                text: plane.clockText !== "" ? plane.clockText : "12:00"; weight: 5; font.pixelSize: 46; color: page.tints[plane.dialTint] || "#ffffff"
+                text: plane.clockText !== "" ? plane.clockText : "12:00"; weight: 5; font.pixelSize: 46; color: page.ink      // 0.7.2: barva zvolená ve stylu hodin má přednost; písmo náhled neukazuje
             }
             Say {
                 objectName: "previewDate"
                 visible: plane.dialIdle === 0 || (plane.dialIdle === 2 && plane.songLine === "")
                 anchors.horizontalCenter: parent.horizontalCenter; y: 102
-                text: plane.dateText !== "" ? plane.dateText : plane.w("čtvrtek 31. prosince"); font.pixelSize: 13; color: Qt.darker(page.tints[plane.dialTint] || "#ffffff", 1.28)
+                text: plane.dateText !== "" ? plane.dateText : plane.w("čtvrtek 31. prosince"); font.pixelSize: 13; color: Qt.darker(page.ink, 1.28)
             }
             Image { visible: previewSong.visible; anchors.horizontalCenter: parent.horizontalCenter; y: 40; source: "img/nahled-nota.png" }
             Say {

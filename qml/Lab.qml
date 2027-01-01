@@ -1,6 +1,7 @@
 // Zkoušky: novinky, které se teprve zkoušejí. Každá má vlastní vypínač a po instalaci je vypnutá.
 import QtQuick 2.0
 import "Theme.js" as T
+import "Build.js" as B
 
 Item {
     id: page
@@ -80,7 +81,7 @@ Item {
                     model: [plane.w("Odbočku"), plane.w("Příjezd"), plane.w("Jen mapu")]
                     Press {
                         objectName: "shows" + index
-                        width: 108; height: 56; radius: 22
+                        width: 116; height: 56; radius: 22
                         normal: plane.dimShows === index ? T.white : T.line; pressed: plane.dimShows === index ? T.whiteDown : T.down
                         onTapped: if (plane.dimShows !== index) plane.command(36, index)
                         Say { anchors.centerIn: parent; weight: 5; font.pixelSize: 22; color: plane.dimShows === index ? T.dark : T.text; text: modelData }
@@ -101,6 +102,29 @@ Item {
             Switch { objectName: "swTyped"; x: 28; width: 652; height: 72; label: plane.w("Mapa i přes bezdrátový adaptér"); on: plane.dimTyped === 1; onChosen: plane.command(48, yes ? 1 : 0) }
             Say { objectName: "typedSays"; x: 28; y: 70; width: 652; height: 96; color: T.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
                   text: plane.w("Zapni, když iPhone připojuješ adaptérem a chceš mapu mezi budíky. Platí od dalšího připojení. S kabelem to nech vypnuté.") }
+        }
+        Rectangle {                                // 0.7.2: mapa se skladbou v plné šířce
+            visible: page.part === 2
+            width: 708; height: 176; radius: 32; color: T.card
+            Switch { objectName: "swLow"; x: 28; width: 652; height: 72; label: plane.w("Nižší mapa od iPhonu ke skladbě"); on: plane.dimLow === 1; onChosen: plane.command(52, yes ? 1 : 0) }
+            Say { objectName: "lowSays"; x: 28; y: 70; width: 652; height: 96; color: T.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
+                  text: plane.w("iPhone nakreslí nižší mapu, aby se kvůli řádku skladby nemusela ořezávat. Platí od dalšího připojení. Vypnuté: mapa se nahoře a dole o kousek ořízne.") }
+        }
+        Rectangle {                                // 0.7.2: jen čtení, jen v sestavení pro majitele (Build.js)
+            visible: page.part === 2 && B.owner
+            width: 708; height: 250; radius: 32; color: T.card
+            Say { x: 28; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.w("Podklad pro ikonu v CarPlay"); font.pixelSize: 28 }
+            Say { objectName: "libSays"; x: 28; y: 66; width: 652; height: 100; color: T.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
+                  text: plane.w("Uloží na flashku kopii programů auta pro CarPlay. Jen čte. Měj zapnutou mapu mezi budíky a připojený iPhone. Soubory nezveřejňuj.") }
+            Rectangle { x: 28; y: 172; width: 652; height: 1; color: T.line }
+            Say { objectName: "libDumpSays"; x: 28; y: 173; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.dumpSays; font.pixelSize: 28 }
+            Press {
+                objectName: "saveLib"
+                anchors.right: parent.right; anchors.rightMargin: 28; y: 179; width: 150; height: 60; radius: 24
+                normal: T.line; pressed: T.down
+                onTapped: if (plane.dumpSaid !== 1 && plane.dumpSaid !== 2) plane.command(31, 0)
+                Say { anchors.centerIn: parent; text: plane.w("Uložit"); weight: 5 }
+            }
         }
         Rectangle {                                // 0.7.0
             visible: page.part === 1
