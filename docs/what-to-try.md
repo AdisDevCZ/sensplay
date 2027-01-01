@@ -1,7 +1,7 @@
 # What to try
 ## SensPlay 0.8.0
 
-> **Version 0.8.0 runs in one car so far, a V60, and the test is not finished.** The reversing camera is not confirmed with it yet. Use the Classic theme, touch is bad in the others. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
+> **Version 0.8.0 runs in one car so far, a V60, and the test is not finished.** Try the reversing camera in a parked car first. Use the Classic theme, touch is bad in the others. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
 
 Go in order and tick the boxes. If something is not right, note the number and the time. **Do numbers 1 to 22 with a cable.**
 
@@ -40,7 +40,7 @@ With the smaller display behind the wheel (8"), try numbers 13 and 14 and say in
 - [ ] **13. Shortcuts.** Tap the last icon on the start page and turn on the window between the dials. Unplug the iPhone and connect it again. Try navigation, music and phone. *Each opens the right thing.*
 - [ ] **14. Clock.** In Settings, Driver display choose Clock and date. Set no route. *The clock is there.*
 - [ ] **15. Map.** Start a route on the iPhone. *The map is there within 10 seconds.*
-- [ ] **16. Song.** In Settings, Driver display choose Map and now playing, keep the route running and play music. *The name is shown, covers nothing important and changes with the song within a few seconds.* Skip a few songs quickly too. An empty line is a known fault, an old name that stays is not. *The map reaches the dials on both sides, and the turn and arrival cards are not cut off.*
+- [ ] **16. Song.** In Settings, Driver display choose Map and now playing, keep the route running and play music. *The name is shown, covers nothing important and changes with the song within a few seconds.* Skip a few songs quickly too. We know that the line can be empty or keep the old name until the iPhone is connected again. Tell us if you find out when it happens. *The map reaches the dials on both sides, and the turn and arrival cards are not cut off.*
 - [ ] **17. Map and camera.** With the map between the dials, repeat number 5. *The map comes back.*
 - [ ] **18. End of the route.** End the route. *The clock comes back.*
 

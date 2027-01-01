@@ -1,7 +1,7 @@
 # Co vyzkoušet
 ## SensPlay 0.8.0
 
-> **Verze 0.8.0 zatím běží v jediném autě, ve V60, a zkouška ještě neskončila.** Couvací kamera s ní zatím není potvrzená. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.8.0 zatím běží v jediném autě, ve V60, a zkouška ještě neskončila.** Couvací kameru vyzkoušej nejdřív ve stoje. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -40,7 +40,7 @@ S menším displejem za volantem (8") zkus body 13 a 14 a do hlášení napiš, 
 - [ ] **13. Zkratky.** Ťukni na poslední ikonu na úvodní stránce a zapni okno mezi budíky. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
 - [ ] **14. Hodiny.** V Nastavení, Mezi budíky zvol Hodiny a datum. Trasu nezadávej. *Jsou tam hodiny.*
 - [ ] **15. Mapa.** Spusť trasu v iPhonu. *Do 10 sekund je tam mapa.*
-- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Prázdný řádek je známá vada, starý název, který zůstane, ne. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
+- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Víme, že řádek může být prázdný nebo v něm může zůstat starý název, dokud iPhone znovu nepřipojíš. Napiš nám, když přijdeš na to, kdy se to stává. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
 - [ ] **17. Mapa a kamera.** S mapou mezi budíky zopakuj bod 5. *Mapa se vrátí.*
 - [ ] **18. Konec trasy.** Trasu ukonči. *Vrátí se hodiny.*
 

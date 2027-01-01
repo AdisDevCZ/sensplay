@@ -3,7 +3,7 @@
 
 > **Version 0.8.0 runs in one car so far, and the test is not finished**
 >
-> - The car is a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. **The reversing camera is not confirmed with 0.8.0 yet.** With 0.7.2 it worked in the same car.
+> - The car is a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. On the first drive it ran for 35 minutes without a crash, and CarPlay came back after the camera both times. **Try the reversing camera in a parked car first all the same.**
 > - **Stay with the Classic theme for now.** In the other three the start page sometimes responds only to the third tap. More in chapter 7.
 > - The app was called CarPlay TEST until 0.7.0.
 > - **Try it for the first time only in a parked car.** Do not install it right before a trip on which you need the display.
@@ -60,7 +60,7 @@ The model does not matter. What decides is the head unit, the version of the car
 
 1. If the car already has another app for large CarPlay (CarPlay Full, Lysview or similar), uninstall it. Two of them get in each other's way.
 2. Make a folder on the stick, for example `carplay`, and copy `SensPlay_v0.8.0.vbf` into it. It has to be in a folder, or the car may offer it as an update of its own. Decline such an offer.
-3. Unplug the iPhone from the car. **If you have SensPlay 0.7.2**, close it and do not uninstall it, so that your settings stay. They should, as the name is the same, but no car has shown it yet. Coming from CarPlay TEST 0.7.0 the settings are lost in any case, because Homebrew takes the new name for another app.
+3. Unplug the iPhone from the car. **If you have SensPlay 0.7.2**, close it and do not uninstall it, so that your settings stay. They did in the V60. Coming from CarPlay TEST 0.7.0 the settings are lost in any case, because Homebrew takes the new name for another app.
 4. Plug in the stick and open **Homebrew** on the display.
 5. Tap **Repositories**, then **Install from USB**. Open the folder and choose the file.
 6. Wait until Homebrew says it is done. Take the stick out.
@@ -138,7 +138,7 @@ First allow it in the car: **Settings, My Car, Displays, Driver Display Informat
 | Off, On | The whole window between the dials. Off after installing. **Keep it off with a wireless adapter.** |
 | Without navigation | Clock and date, Clock only, Playing, Car's own. After installing it is Car's own, so there is no clock. |
 | With iPhone navigation | Map, Map and now playing, Clock. After installing it is Map. With Map and now playing the map keeps its full width and loses a narrow strip at the top and bottom. |
-| Map view | Near view, Wider view. Changes once you unplug and reconnect the iPhone. **Keep it on Near view.** With the wider one in 0.6.0 the map disappeared during a drive. The fix has not run in a car yet. |
+| Map view | Near view, Wider view. Changes once you unplug and reconnect the iPhone. **Keep it on Near view**, it gives 30 pictures a second. With the wider one it is only 14 to 15. In 0.6.0 the map even disappeared during a drive, which did not happen on the first drive with 0.8.0. |
 | Behind the clock | Hills, None |
 | Colour of clock and text | Four colours. A colour chosen in the clock style (chapter 5) comes first. |
 
@@ -215,11 +215,11 @@ Do none of this while driving. Stop in a safe place first. Then go in order, and
 | The start page responds only to the second or third tap | A known fault of the themes Tiles, Calm and Landscape. Choose Classic in Settings, Theme and car. |
 | The car's own menu opens instead of the settings | In Tiles and Landscape the settings icon is right under the car's top bar. Close the menu and tap a little lower. |
 | The app's language has changed by itself | A known fault: one tap on the settings icon can also switch the language, in every theme. Tap the language button at the top right of the settings until it is right. |
-| The song's name between the dials is missing | It may come back with the next song. If not, unplug the iPhone and connect it again when parked. We do not know the cause yet. |
+| The song's name between the dials is missing, or the old one stays | It may come back with the next song. If not, unplug the iPhone and connect it again when parked. We do not know the cause yet. |
 | The map between the dials is gone | Unplug the iPhone and connect it again. If it keeps going away, turn the window between the dials off. |
 | The app says it cannot work with this car's CarPlay version | It has changed nothing in the car. Put the number it shows in a report and uninstall the app. |
 | Homebrew does not see the file | Check that the stick is FAT32 and that the file still has its full name `SensPlay_v0.8.0.vbf`. |
-| SensPlay has no icon in the car's menu | We saw this with 0.7.2 after the display's next start. The app itself opens all the same. Try number 34 in [What to try](what-to-try.md) and tell us. |
+| SensPlay has no icon in the car's menu | A known fault. We saw it with 0.7.2, and with 0.8.0 the icon's files were missing in the V60 too. The app itself opens all the same. Try number 34 in [What to try](what-to-try.md) and tell us. |
 | The display restarted | Uninstall the app and write at once in [Issues](../../../issues/new/choose). If it keeps restarting, step 4 above. |
 
 ## 8. Uninstalling

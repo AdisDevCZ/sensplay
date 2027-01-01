@@ -3,7 +3,7 @@
 
 > **Verze 0.8.0 zatím běží v jediném autě a zkouška ještě neskončila**
 >
-> - Je to V60 s jednotkou IHU 3.2 (počítač, který řídí prostřední displej), displejem řidiče 12,3" a kabelem. **Couvací kamera s 0.8.0 zatím není potvrzená.** S verzí 0.7.2 ve stejném autě fungovala.
+> - Je to V60 s jednotkou IHU 3.2 (počítač, který řídí prostřední displej), displejem řidiče 12,3" a kabelem. Při první jízdě běžela 35 minut bez pádu a CarPlay se po kameře pokaždé (dvakrát) vrátil. **Couvací kameru i tak vyzkoušej nejdřív ve stoje.**
 > - **Zatím zůstaň u motivu Původní.** V ostatních třech úvodní stránka někdy reaguje až na třetí ťuknutí. Víc je v kapitole 7.
 > - Do verze 0.7.0 se aplikace jmenovala CarPlay TEST.
 > - **Poprvé ji zkoušej jen v zaparkovaném autě.** Neinstaluj ji těsně před cestou, na které displej potřebuješ.
@@ -62,7 +62,7 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 
 1. Když už máš v autě jinou aplikaci pro velký CarPlay (CarPlay Full, Lysview a podobné), odinstaluj ji. Dvě takové vedle sebe se ruší.
 2. Na flashce vytvoř složku, třeba `carplay`, a soubor `SensPlay_v0.8.0.vbf` do ní zkopíruj. Musí být ve složce, jinak ho může auto samo nabídnout jako svou aktualizaci. Takovou nabídku odmítni.
-3. Odpoj iPhone od auta. **Když máš SensPlay 0.7.2**, zavři ho a neodinstalovávej, ať zůstane nastavení. Zůstat by mělo, protože se jméno nemění, v autě to ale ještě nikdo neviděl. Při přechodu z CarPlay TEST 0.7.0 se nastavení ztratí vždycky, Homebrew bere nové jméno jako jinou aplikaci.
+3. Odpoj iPhone od auta. **Když máš SensPlay 0.7.2**, zavři ho a neodinstalovávej, ať zůstane nastavení. Ve V60 zůstalo. Při přechodu z CarPlay TEST 0.7.0 se nastavení ztratí vždycky, Homebrew bere nové jméno jako jinou aplikaci.
 4. Zapoj flashku a na displeji otevři **Homebrew**.
 5. Ťukni na **Repositories**, potom na **Install from USB**. Otevři složku a vyber soubor.
 6. Počkej, až Homebrew napíše, že je hotovo. Flashku vytáhni.
@@ -140,7 +140,7 @@ Nejdřív to povol v autě: **Nastavení, Moje auto, Displeje, Informace na disp
 | Vypnuto, Zapnuto | Celé okno mezi budíky. Po instalaci je vypnuté. **S bezdrátovým adaptérem ho nech vypnuté.** |
 | Když nejedeš podle navigace | Hodiny a datum, Jen hodiny, Co hraje, Okno auta. Po instalaci platí Okno auta, tedy bez hodin. |
 | Když jedeš podle navigace v iPhonu | Mapa, Mapa a co hraje, Hodiny. Po instalaci platí Mapa. S volbou Mapa a co hraje zůstane mapa v plné šířce a nahoře a dole se o kousek ořízne. |
-| Záběr mapy | Blízké okolí, Širší okolí. Změní se, až iPhone odpojíš a připojíš. **Nech Blízké okolí.** Se širším v 0.6.0 mapa za jízdy zmizela. Oprava v autě ještě neběžela. |
+| Záběr mapy | Blízké okolí, Širší okolí. Změní se, až iPhone odpojíš a připojíš. **Nech Blízké okolí**, mapa pak má 30 snímků za vteřinu. Se širším jich je jen 14 až 15. Ve verzi 0.6.0 s ním mapa za jízdy dokonce zmizela, při první jízdě s 0.8.0 se to nestalo. |
 | Pozadí za hodinami | Hory, Žádné |
 | Barva hodin a textu | Čtyři barvy. Přednost má barva zvolená ve stylu hodin (kapitola 5). |
 
@@ -217,11 +217,11 @@ Za jízdy nic neřeš. Nejdřív zastav na bezpečném místě. Pak jdi po řad�
 | Úvodní stránka reaguje až na druhé nebo třetí ťuknutí | Známá vada motivů Dlaždice, Klid a Krajina. V Nastavení, Motiv a auto vyber Původní. |
 | Místo Nastavení se otevře nabídka auta | V Dlaždicích a Krajině je ikona Nastavení hned pod horní lištou auta. Nabídku zavři a ťukni kousek níž. |
 | Jazyk aplikace se sám přepnul | Známá vada všech motivů: jedno ťuknutí na ikonu Nastavení může zároveň změnit jazyk. Ťukej na tlačítko jazyka v Nastavení vpravo nahoře, dokud tam nebude ten správný. |
-| Mezi budíky chybí název skladby | Někdy se vrátí s další skladbou. Když ne, zaparkuj, odpoj iPhone a znovu ho připoj. Příčinu zatím neznáme. |
+| Mezi budíky chybí název skladby nebo tam zůstal starý | Někdy se vrátí s další skladbou. Když ne, zaparkuj, odpoj iPhone a znovu ho připoj. Příčinu zatím neznáme. |
 | Mapa mezi budíky zmizela | Odpoj a připoj iPhone. Když mizí pořád, okno mezi budíky vypni. |
 | Aplikace píše, že s verzí CarPlay v tomhle autě neumí pracovat | Nic v autě nezměnila. Číslo, které ukazuje, napiš do hlášení a aplikaci odinstaluj. |
 | Homebrew soubor nevidí | Zkontroluj, že je flashka FAT32 a soubor má celé jméno `SensPlay_v0.8.0.vbf`. |
-| SensPlay nemá v nabídce auta ikonu | U verze 0.7.2 se to stalo po dalším startu displeje. Aplikace se i tak otevře. Zkus bod 34 ze seznamu [Co vyzkoušet](co-vyzkouset.md) a napiš nám. |
+| SensPlay nemá v nabídce auta ikonu | Známá vada. Stalo se to s 0.7.2 a s 0.8.0 soubory ikony ve V60 chyběly také. Aplikace se i tak otevře. Zkus bod 34 ze seznamu [Co vyzkoušet](co-vyzkouset.md) a napiš nám. |
 | Displej se restartoval | Aplikaci odinstaluj a napiš hned do [Issues](../../../issues/new/choose). Když se restartuje dokola, krok 4 nahoře. |
 
 ## 8. Jak aplikaci odinstalovat

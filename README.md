@@ -12,7 +12,7 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 </p>
 
 > [!IMPORTANT]
-> **This is a test version. Version 0.8.0 runs in one car so far**, a V60 with IHU 3.2 and a cable. The test is not finished, and **the reversing camera is not confirmed with 0.8.0 yet**. Faults have already been found, see [known faults](#known-faults-of-080). Install it only if you accept that.
+> **This is a test version. Version 0.8.0 runs in one car so far**, a V60 with IHU 3.2 and a cable. On the first drive it ran for 35 minutes without a crash, but the test is not finished and there are [known faults](#known-faults-of-080). **Try the reversing camera in a parked car first.** Install it only if you accept that.
 > Get the file from [Releases](../../releases), read the [guide](docs/guide.md) and do the [first checks](docs/what-to-try.md) in a parked car: start page, CarPlay, reversing camera, parking sensors, a call. Drive only when they are all right.
 
 > [!CAUTION]
@@ -28,7 +28,9 @@ From the first use in a car, one V60 with IHU 3.2 and a cable:
 * **Touch in the new themes:** in Tiles, Calm and Landscape the start page responds badly, sometimes only to the third tap, probably worst in Landscape. Classic, set after installing, works well. Please stay with it for now.
 * **The language can change by itself, in every theme:** one tap on the settings icon can also switch the app's language. The language button at the top right of the settings brings it back.
 * **The car's own menu can open instead of the settings** in Tiles and Landscape, because the settings icon is right under the car's top bar.
-* **The song's name between the dials is sometimes missing** until the iPhone is unplugged and connected again. The cause is not known. The car itself did not show the name then either.
+* **The song's name between the dials is sometimes missing, and sometimes the old one stays**, until the iPhone is unplugged and connected again. The cause is not known. When the name was missing, the car itself did not show it either.
+* **Wider view makes the map between the dials less smooth:** 14 to 15 pictures a second. With Near view it is 30.
+* **The app's icon can be missing in the car's menu.** The app itself opens all the same.
 
 We are working on fixes for 0.8.1. More faults are in the [changelog](CHANGELOG.md). Have you found another one? [Tell us](../../issues/new/choose).
 
@@ -78,7 +80,7 @@ The model or the year does not reliably tell which CarPlay program a car has, an
 
 Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran the author's own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
 
-**0.8.0: the test has begun and is not finished.** In the V60 with a cable the app runs, the map from Waze is shown between the dials, and the Landscape theme and the fuel range appear. Touch works well in the Classic theme only, see [known faults](#known-faults-of-080). The reversing camera is not confirmed yet.
+**0.8.0: the test has begun and is not finished.** In the V60 with a cable the app runs, the map from Waze is shown between the dials, and the Landscape theme and the fuel range appear. From the log of the first drive: 35 minutes of use without a crash. The car took the screen for the camera twice, and CarPlay came back within half a second each time. CarPlay reaches the centre screen in 18 to 19 ms, the same as with 0.7.2, so 0.8.0 is not faster in this car. The map between the dials ran at 30 pictures a second with Near view and at 14 to 15 with Wider view. The settings from 0.7.2 stayed after the update. Touch works well in the Classic theme only, see [known faults](#known-faults-of-080).
 
 **Messages from testers, an earlier version:** in an XC90 with IHU 3.2 the app worked, but the song's name between the dials did not change with the song, and **starting it with a wireless adapter restarted the whole display unit**.
 
@@ -113,11 +115,11 @@ Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display,
 | What | Result |
 |---|---|
 | Large CarPlay with Waze, clock between the dials | Worked (0.5.0) |
-| Map with a wider area, while driving | **Failed (0.6.0).** The map flickered, then disappeared until the iPhone was connected again. CarPlay on the centre screen stayed smooth. The fix in 0.7.0 has not been driven yet |
+| Map with a wider area, while driving | **Failed (0.6.0).** The map flickered, then disappeared until the iPhone was connected again. CarPlay on the centre screen stayed smooth. With 0.8.0 the map ran on a drive, at 14 to 15 pictures a second |
 | CarPlay after connecting the iPhone | Once it came up small. Unplugging and connecting the iPhone helped (0.5.0) |
 | Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.8.0 |
 
-**Not tried in a car, or no result noted:** phone calls; the reversing camera with 0.8.0; the faster drawing and the repairs in 0.8.0; a longer drive; opening the app when the car starts; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
+**Not tried in a car, or no result noted:** phone calls; most of the repairs in 0.8.0; a longer drive; opening the app when the car starts; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
 
 ## What we plan next
 
@@ -126,7 +128,8 @@ No dates are promised, and the order and the content can change.
 **First**
 * Reliable touch in all themes, and a settings icon that does not switch the language.
 * Clearer texts in Czech.
-* The song's name, when it stays missing between the dials.
+* The right song's name between the dials.
+* A smoother map with Wider view.
 * Wireless adapters that work reliably, and the cause of the crash with one.
 * The car's own CarPlay does not stay black after you have used the app.
 * The icon does not disappear from the car's menu.
@@ -203,7 +206,7 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-> **Tohle je zkušební verze. Verze 0.8.0 zatím běží v jediném autě**, ve V60 s jednotkou IHU 3.2 a s kabelem. Zkouška ještě neskončila a **couvací kamera s 0.8.0 zatím není potvrzená**. Už se našly první vady, viz [známé vady](#známé-vady-080). Instaluj ji, jen když s tím počítáš.
+> **Tohle je zkušební verze. Verze 0.8.0 zatím běží v jediném autě**, ve V60 s jednotkou IHU 3.2 a s kabelem. Při první jízdě běžela 35 minut bez pádu, zkouška ale ještě neskončila a má [známé vady](#známé-vady-080). **Couvací kameru vyzkoušej nejdřív ve stoje.** Instaluj ji, jen když s tím počítáš.
 > Soubor je v [Releases](../../releases). Přečti si [návod](docs/navod.md) a v zaparkovaném autě projdi [první body](docs/co-vyzkouset.md): úvodní stránka, CarPlay, couvací kamera, parkovací senzory, hovor. Jeď, až když jsou v pořádku.
 
 > [!CAUTION]
@@ -216,7 +219,9 @@ Z prvního používání v autě, jedno V60 s IHU 3.2 a kabelem:
 * **Dotyk v nových motivech:** v Dlaždicích, Klidu a Krajině úvodní stránka reaguje špatně, někdy až na třetí ťuknutí, nejvíc asi v Krajině. Motiv Původní, který je nastavený po instalaci, funguje dobře. Zatím prosím zůstaň u něj.
 * **Jazyk se může sám přepnout, a to ve všech motivech:** jedno ťuknutí na ikonu Nastavení někdy zároveň změní jazyk aplikace. Zpátky ho vrátíš tlačítkem jazyka v Nastavení vpravo nahoře.
 * **Místo Nastavení se může otevřít nabídka auta**, a to v Dlaždicích a Krajině. Ikona Nastavení je tam hned pod horní lištou auta.
-* **Název skladby mezi budíky někdy chybí**, dokud iPhone neodpojíš a znovu nepřipojíš. Příčinu neznáme. Ve stejnou chvíli ho neukazovalo ani samo auto.
+* **Název skladby mezi budíky někdy chybí a někdy tam zůstane starý**, dokud iPhone neodpojíš a znovu nepřipojíš. Příčinu neznáme. Když chyběl, neukazovalo ho ani samo auto.
+* **Se Širším okolím je mapa mezi budíky méně plynulá:** 14 až 15 snímků za vteřinu. S Blízkým okolím jich je 30.
+* **V nabídce auta může chybět ikona aplikace.** Aplikace se i tak otevře.
 
 Opravy chystáme do verze 0.8.1. Další vady jsou anglicky v [seznamu změn](CHANGELOG.md). Našel(a) jsi jinou? [Napiš nám](../../issues/new/choose).
 
@@ -264,7 +269,7 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 
 Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm autorova verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
 
-* **0.8.0: zkouška začala a ještě neskončila.** Ve V60 s kabelem aplikace běží, mapa z Waze se mezi budíky ukazuje a je vidět motiv Krajina i dojezd na palivo. Dotyk funguje dobře jen v motivu Původní, viz [známé vady](#známé-vady-080). Couvací kamera zatím potvrzená není.
+* **0.8.0: zkouška začala a ještě neskončila.** Ve V60 s kabelem aplikace běží, mapa z Waze se mezi budíky ukazuje a je vidět motiv Krajina i dojezd na palivo. Podle záznamu z první jízdy běžela 35 minut bez pádu. Auto si dvakrát vzalo obrazovku na kameru a CarPlay se pokaždé vrátil do půl vteřiny. Zpoždění CarPlay na prostřední obrazovce je 18 až 19 ms, stejné jako s 0.7.2, v tomhle autě tedy 0.8.0 rychlejší není. Mapa mezi budíky měla 30 snímků za vteřinu s Blízkým okolím a 14 až 15 se Širším. Nastavení z 0.7.2 po aktualizaci zůstalo. Dotyk funguje dobře jen v motivu Původní, viz [známé vady](#známé-vady-080).
 * **Zprávy testerů, starší verze:** v XC90 s IHU 3.2 aplikace fungovala, jen se mezi budíky neměnil název skladby, a **po spuštění s bezdrátovým adaptérem se restartovala celá jednotka**.
 * **0.7.2 ve stoje fungovala:** styly hodin, úvodní stránka, dlaždice, mapa se skladbou v plné šířce, návrat mapy po odpojení iPhonu a návrat po kameře (pětkrát).
 * **Vady 0.7.2:** při aktualizaci z 0.7.0 se ztratilo nastavení, protože se změnilo jméno aplikace (dál už se nemění). Dvě ťuknutí na ikonu budíku zrušila řádek se skladbou a CarPlay jel při prvním spuštění pomalejší cestou, obojí má 0.8.0 opravené. Po dalším startu displeje chyběla v nabídce auta ikona aplikace, příčinu zatím neznáme.
@@ -272,8 +277,8 @@ Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem
 * **0.7.0 ve stoje fungovala:** instalace, úvodní stránka, kresby V60 a XC90 a pozadí, ikony pro Waze, Google Mapy, hudbu a telefon, hodiny, skladba i mapa mezi budíky (29 až 34 snímků za sekundu). Po dvou couváních se CarPlay do půl sekundy vrátil na celou obrazovku.
 * **Vada 0.7.0:** mapa se skladbou měla po stranách ostré okraje a černou mezeru, v 0.7.2 jsou pryč.
 * **Nefunguje:** tlačítka na volantu, auto je aplikaci nepředává.
-* **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. Oprava v 0.7.0 za jízdy ještě neběžela.
-* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** hovory, couvací kamera s 0.8.0, rychlejší kreslení a opravy v 0.8.0, delší jízda, otevření po nastartování, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
+* **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. S 0.8.0 mapa za jízdy běžela, a to 14 až 15 snímků za vteřinu.
+* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** hovory, většina oprav v 0.8.0, delší jízda, otevření po nastartování, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
 
 ### Co chystáme dál
 
@@ -282,7 +287,8 @@ Termíny neslibujeme a pořadí i obsah se můžou změnit.
 **Nejdřív**
 * Spolehlivý dotyk ve všech motivech a ikona Nastavení, která nepřepne jazyk.
 * Srozumitelnější české texty.
-* Název skladby, když mezi budíky chybí.
+* Správný název skladby mezi budíky.
+* Plynulejší mapa se Širším okolím.
 * Aby spolehlivě fungovaly bezdrátové adaptéry, a najít příčinu pádu.
 * Aby původní CarPlay z auta nezůstal po použití aplikace černý.
 * Aby z nabídky auta nemizela ikona aplikace.
