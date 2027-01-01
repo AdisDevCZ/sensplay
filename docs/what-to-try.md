@@ -1,7 +1,7 @@
 # What to try
 ## SensPlay 0.8.0
 
-> **Version 0.8.0 runs in one car so far, a V60, and the test is not finished.** Try the reversing camera in a parked car first. Use the Classic theme, touch is bad in the others. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
+> **Version 0.8.0 is tried in one car only, a V60 with a cable.** Yours can behave differently. Try the reversing camera in a parked car first. Use the Classic theme, touch is bad in the others. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
 
 Go in order and tick the boxes. If something is not right, note the number and the time. **Do numbers 1 to 22 with a cable.**
 

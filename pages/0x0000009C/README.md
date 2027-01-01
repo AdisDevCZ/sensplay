@@ -5,7 +5,7 @@ Apple CarPlay in a large view on the centre screen, with a start page of its own
 ![Start page](images/home-en.png)
 
 > [!WARNING]
-> This is a test version. 0.8.0 runs in one car so far, a V60 with IHU 3.2 and a cable. On the first drive it ran for 35 minutes without a crash. Try the reversing camera in a parked car first. There is no warranty and you use it at your own risk.
+> This is a test version. 0.8.0 is tried in one car, a V60 with IHU 3.2 and a cable: 35 minutes on a drive without a crash. Other cars, other CarPlay programs and wireless adapters are not tried with it. Try the reversing camera in a parked car first. There is no warranty and you use it at your own risk.
 
 ## Before you install
 

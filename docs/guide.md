@@ -1,9 +1,9 @@
 # SensPlay 0.8.0
 ## Guide for testers
 
-> **Version 0.8.0 runs in one car so far, and the test is not finished**
+> **Version 0.8.0 is a test version, tried in one car**
 >
-> - The car is a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. On the first drive it ran for 35 minutes without a crash, and CarPlay came back after the camera both times. **Try the reversing camera in a parked car first all the same.**
+> - The car is a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. It ran for 35 minutes on a drive without a crash, and CarPlay came back after the camera both times. Other cars, other CarPlay programs and wireless adapters are not tried with 0.8.0. **Try the reversing camera in a parked car first all the same.**
 > - **Stay with the Classic theme for now.** In the other three the start page sometimes responds only to the third tap. More in chapter 7.
 > - The app was called CarPlay TEST until 0.7.0.
 > - **Try it for the first time only in a parked car.** Do not install it right before a trip on which you need the display.
@@ -39,7 +39,7 @@ The model does not matter. What decides is the head unit, the version of the car
 
 | Equipment | What to expect | How we know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60, versions 0.7.0 and 0.7.2, only while parked. Version 0.8.0 only partly |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 on a drive, with known faults, and 0.7.0 and 0.7.2 while parked |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work | An estimate, nobody has tried it |

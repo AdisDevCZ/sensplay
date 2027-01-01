@@ -12,7 +12,7 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 </p>
 
 > [!IMPORTANT]
-> **This is a test version. Version 0.8.0 runs in one car so far**, a V60 with IHU 3.2 and a cable. On the first drive it ran for 35 minutes without a crash, but the test is not finished and there are [known faults](#known-faults-of-080). **Try the reversing camera in a parked car first.** Install it only if you accept that.
+> **This is a test version, tried in one car:** a V60 with IHU 3.2 and a cable. It ran for 35 minutes on a drive without a crash. We know [what works](#what-has-been-tried-in-a-car) and [what does not](#known-faults-of-080). Other cars, other CarPlay programs and wireless adapters are not tried with 0.8.0. **Try the reversing camera in a parked car first.** Install it only if you accept that.
 > Get the file from [Releases](../../releases), read the [guide](docs/guide.md) and do the [first checks](docs/what-to-try.md) in a parked car: start page, CarPlay, reversing camera, parking sensors, a call. Drive only when they are all right.
 
 > [!CAUTION]
@@ -66,7 +66,7 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 
 | Equipment | What to expect | How we know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60: versions 0.7.0 and 0.7.2 while parked, 0.8.0 only partly, see [what has been tried](#what-has-been-tried-in-a-car) |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 on a drive, with [known faults](#known-faults-of-080), and 0.7.0 and 0.7.2 while parked |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work, probably with the navigation, music and phone icons too | An estimate, nobody has tried it |
@@ -86,7 +86,7 @@ The model or the year does not reliably tell which CarPlay program a car has, an
 
 Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran the author's own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
 
-**0.8.0: the test has begun and is not finished.** In the V60 with a cable the app runs, the map from Waze is shown between the dials, and the Landscape theme and the fuel range appear. From the log of the first drive: 35 minutes of use without a crash. The car took the screen for the camera twice, and CarPlay came back within half a second each time. CarPlay reaches the centre screen in 18 to 19 ms, the same as with 0.7.2, so 0.8.0 is not faster in this car. The map between the dials ran at 30 pictures a second with Near view and at 14 to 15 with Wider view. The settings from 0.7.2 stayed after the update. Touch works well in the Classic theme only, see [known faults](#known-faults-of-080).
+**0.8.0: tried in the V60, with a cable, 35 minutes on a drive without a crash.** Large CarPlay, the map from Waze between the dials, the phone, the Landscape theme and the fuel range work. The car took the screen for the camera twice, and CarPlay came back within half a second each time. CarPlay reaches the centre screen in 18 to 19 ms, the same as with 0.7.2, so 0.8.0 is not faster in this car. The map between the dials ran at 30 pictures a second with Near view and at 14 to 15 with Wider view. The settings from 0.7.2 stayed after the update. Touch works well in the Classic theme only, see [known faults](#known-faults-of-080).
 
 **Messages from testers, an earlier version:** in an XC90 with IHU 3.2 the app worked, but the song's name between the dials did not change with the song, and **starting it with a wireless adapter restarted the whole display unit**.
 
@@ -125,7 +125,7 @@ Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display,
 | CarPlay after connecting the iPhone | Once it came up small. Unplugging and connecting the iPhone helped (0.5.0) |
 | Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.8.0 |
 
-**Not tried in a car, or no result noted:** phone calls; most of the repairs in 0.8.0; a longer drive; opening the app when the car starts; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
+**Not tried in a car, or no result noted:** other cars, other CarPlay programs and wireless adapters with 0.8.0; incoming calls; some of the repairs in 0.8.0; a drive of more than 35 minutes; opening the app when the car starts; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
 
 ## What we plan next
 
@@ -212,7 +212,7 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-> **Tohle je zkušební verze. Verze 0.8.0 zatím běží v jediném autě**, ve V60 s jednotkou IHU 3.2 a s kabelem. Při první jízdě běžela 35 minut bez pádu, zkouška ale ještě neskončila a má [známé vady](#známé-vady-080). **Couvací kameru vyzkoušej nejdřív ve stoje.** Instaluj ji, jen když s tím počítáš.
+> **Tohle je zkušební verze, vyzkoušená v jednom autě:** ve V60 s jednotkou IHU 3.2 a s kabelem. Za jízdy běžela 35 minut bez pádu. Víme, [co funguje](#co-se-zkoušelo-v-autě) a [co zlobí](#známé-vady-080). Jiná auta, jiné programy CarPlay ani bezdrátové adaptéry jsme s 0.8.0 nezkoušeli. **Couvací kameru vyzkoušej nejdřív ve stoje.** Instaluj ji, jen když s tím počítáš.
 > Soubor je v [Releases](../../releases). Přečti si [návod](docs/navod.md) a v zaparkovaném autě projdi [první body](docs/co-vyzkouset.md): úvodní stránka, CarPlay, couvací kamera, parkovací senzory, hovor. Jeď, až když jsou v pořádku.
 
 > [!CAUTION]
@@ -263,7 +263,7 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60: verze 0.7.0 a 0.7.2 ve stoje, 0.8.0 zatím jen zčásti, viz níž |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Vyzkoušeno v jednom V60: 0.8.0 za jízdy, se [známými vadami](#známé-vady-080), 0.7.0 a 0.7.2 ve stoje |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat, nejspíš i s ikonami navigace, hudby a telefonu | Odhad, nikdo to nezkoušel |
@@ -281,7 +281,7 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 
 Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm autorova verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
 
-* **0.8.0: zkouška začala a ještě neskončila.** Ve V60 s kabelem aplikace běží, mapa z Waze se mezi budíky ukazuje a je vidět motiv Krajina i dojezd na palivo. Podle záznamu z první jízdy běžela 35 minut bez pádu. Auto si dvakrát vzalo obrazovku na kameru a CarPlay se pokaždé vrátil do půl vteřiny. Zpoždění CarPlay na prostřední obrazovce je 18 až 19 ms, stejné jako s 0.7.2, v tomhle autě tedy 0.8.0 rychlejší není. Mapa mezi budíky měla 30 snímků za vteřinu s Blízkým okolím a 14 až 15 se Širším. Nastavení z 0.7.2 po aktualizaci zůstalo. Dotyk funguje dobře jen v motivu Původní, viz [známé vady](#známé-vady-080).
+* **0.8.0: vyzkoušená ve V60 s kabelem, 35 minut za jízdy bez pádu.** Funguje velký CarPlay, mapa z Waze mezi budíky, telefon, motiv Krajina i dojezd na palivo. Auto si dvakrát vzalo obrazovku na kameru a CarPlay se pokaždé vrátil do půl vteřiny. Zpoždění CarPlay na prostřední obrazovce je 18 až 19 ms, stejné jako s 0.7.2, v tomhle autě tedy 0.8.0 rychlejší není. Mapa mezi budíky měla 30 snímků za vteřinu s Blízkým okolím a 14 až 15 se Širším. Nastavení z 0.7.2 po aktualizaci zůstalo. Dotyk funguje dobře jen v motivu Původní, viz [známé vady](#známé-vady-080).
 * **Zprávy testerů, starší verze:** v XC90 s IHU 3.2 aplikace fungovala, jen se mezi budíky neměnil název skladby, a **po spuštění s bezdrátovým adaptérem se restartovala celá jednotka**.
 * **0.7.2 ve stoje fungovala:** styly hodin, úvodní stránka, dlaždice, mapa se skladbou v plné šířce, návrat mapy po odpojení iPhonu a návrat po kameře (pětkrát).
 * **Vady 0.7.2:** při aktualizaci z 0.7.0 se ztratilo nastavení, protože se změnilo jméno aplikace (dál už se nemění). Dvě ťuknutí na ikonu budíku zrušila řádek se skladbou a CarPlay jel při prvním spuštění pomalejší cestou, obojí má 0.8.0 opravené. Po dalším startu displeje chyběla v nabídce auta ikona aplikace, příčinu zatím neznáme.
@@ -290,7 +290,7 @@ Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem
 * **Vada 0.7.0:** mapa se skladbou měla po stranách ostré okraje a černou mezeru, v 0.7.2 jsou pryč.
 * **Nefunguje:** tlačítka na volantu, auto je aplikaci nepředává.
 * **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. S 0.8.0 mapa za jízdy běžela, a to 14 až 15 snímků za vteřinu.
-* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** hovory, většina oprav v 0.8.0, delší jízda, otevření po nastartování, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
+* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** s 0.8.0 jiná auta, jiné programy CarPlay a bezdrátové adaptéry, příchozí hovory, část oprav v 0.8.0, jízda delší než 35 minut, otevření po nastartování, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
 
 ### Co chystáme dál
 

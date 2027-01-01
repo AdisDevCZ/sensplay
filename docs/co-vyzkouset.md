@@ -1,7 +1,7 @@
 # Co vyzkoušet
 ## SensPlay 0.8.0
 
-> **Verze 0.8.0 zatím běží v jediném autě, ve V60, a zkouška ještě neskončila.** Couvací kameru vyzkoušej nejdřív ve stoje. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.8.0 je vyzkoušená jen v jednom autě, ve V60 s kabelem.** V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 

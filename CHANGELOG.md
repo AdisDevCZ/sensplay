@@ -4,7 +4,7 @@ The versions before 0.7.0 were private and are listed only to show what has been
 
 ## 0.8.0 (1 January 2027): test version
 
-The first public version. **Published after tests on a computer only.** It now runs in one car, a V60 with IHU 3.2 and a cable. On the first drive it ran for 35 minutes without a crash, and after the camera CarPlay came back both times. The test is not finished. There is one edition for everybody now.
+The first public version. **Published after tests on a computer only.** Since then tried in one car, a V60 with IHU 3.2 and a cable: 35 minutes on a drive without a crash, and after the camera CarPlay came back both times. What does not work well is under Known faults. Other cars, other CarPlay programs and wireless adapters are not tried with it. There is one edition for everybody now.
 
 New:
 - Four themes: Classic (the look so far, set after installing), Tiles, Calm and Landscape, each with four or five colours. They are on the page Theme and car in the settings.

@@ -1,9 +1,9 @@
 # SensPlay 0.8.0
 ## Návod pro testery
 
-> **Verze 0.8.0 zatím běží v jediném autě a zkouška ještě neskončila**
+> **Verze 0.8.0 je zkušební, vyzkoušená v jednom autě**
 >
-> - Je to V60 s jednotkou IHU 3.2 (počítač, který řídí prostřední displej), displejem řidiče 12,3" a kabelem. Při první jízdě běžela 35 minut bez pádu a CarPlay se po kameře pokaždé (dvakrát) vrátil. **Couvací kameru i tak vyzkoušej nejdřív ve stoje.**
+> - Je to V60 s jednotkou IHU 3.2 (počítač, který řídí prostřední displej), displejem řidiče 12,3" a kabelem. Za jízdy běžela 35 minut bez pádu a CarPlay se po kameře pokaždé (dvakrát) vrátil. Jiná auta, jiné programy CarPlay ani bezdrátové adaptéry jsme s 0.8.0 nezkoušeli. **Couvací kameru i tak vyzkoušej nejdřív ve stoje.**
 > - **Zatím zůstaň u motivu Původní.** V ostatních třech úvodní stránka někdy reaguje až na třetí ťuknutí. Víc je v kapitole 7.
 > - Do verze 0.7.0 se aplikace jmenovala CarPlay TEST.
 > - **Poprvé ji zkoušej jen v zaparkovaném autě.** Neinstaluj ji těsně před cestou, na které displej potřebuješ.
@@ -41,7 +41,7 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 a 0.7.2, jen ve stoje. Verze 0.8.0 zatím jen zčásti |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Vyzkoušeno v jednom V60: 0.8.0 za jízdy, se známými vadami, 0.7.0 a 0.7.2 ve stoje |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat | Odhad, nikdo to nezkoušel |
