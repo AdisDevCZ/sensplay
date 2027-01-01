@@ -93,10 +93,13 @@ static struct {
   HANDLE dll; int (*init)(void), (*deinit)(void), (*get)(omx **, const char *, void *, void *), (*release)(omx *), (*log_mode)(u32);
 } lib;
 #ifndef SECOND
-int omx_open;                                          /* decoders of both copies of this file: OMX_Deinit ends it for all of them */
+int omx_open;                                          /* decoders of both copies of this file: OMX_Deinit ends it for all of them. Counted from before OMX_Init, so that one which cannot be had is cleared away too */
+HANDLE omx_turn;                                       /* beginning and ending take turns: an OMX_Deinit between the other's OMX_Init and OMX_GetHandle would take the ground from under it */
 #else
 extern int omx_open;
+extern HANDLE omx_turn;
 #endif
+static int counted;                                    /* this copy's is in omx_open */
 static omx *dec;
 static volatile u32 at_state;
 static volatile int in_hand;                           /* taker() is at work on one of the decoder's buffers, without the lock */
@@ -143,10 +146,11 @@ volatile int dim_chip, map_lost;
 unsigned map_ms;                                       /* all the time it took so far */
 static struct { int on, given_up, opened, tried, wait, key; soft_picture p; u32 ts, kept, n, sum, most; u8 *in; u32 room; } soft;      /* wait: p is not taken over yet; key: only a whole picture helps */
 static void soft_keep(void);
+static int chip_failed, chip_anew;                     /* the video chip was wanted for the map and did not do: the processor for the rest of this start; how often it was begun anew in this stream */
 
 static int soft_begin(void)
 {
-  if (dim_chip || soft.given_up) return 0;
+  if ((dim_chip && !chip_failed) || soft.given_up) return 0;
   if (++soft.opened > 4) { LOGE("[video] the processor's decoder has stopped too often"); soft.given_up = 1; return 0; }
   keep_mark(L"soft-try", 1);                           /* should it end the program, the next start does without it */
   soft.on = soft.tried = soft_open();
@@ -193,12 +197,31 @@ static void show_port(const char *when, const u32 *p)
   LOG("[video] port %u, %s: %u buffers (at least %u) of %u bytes, %ux%u, row %d, rows %u, coding %x, colour %x", p[2], when, p[4], p[5], p[6], p[12], p[13], (int)p[14], p[15], p[19], p[20]);
 }
 
+static int omx_begin(void)
+{
+  WaitForSingleObject(omx_turn, 5000);
+  int e = lib.init();
+  if (!e) { omx_open++; counted = 1; }
+  ReleaseMutex(omx_turn);
+  return e;
+}
+static int omx_done(void)
+{
+  int e = 0;
+  if (!counted) return 0;
+  counted = 0;
+  WaitForSingleObject(omx_turn, 5000);
+  if (!--omx_open && lib.deinit) e = lib.deinit();
+  ReleaseMutex(omx_turn);
+  return e;
+}
+
 static int shut(void)
 {
 #ifdef SECOND
   if (soft.on) soft_end();
 #endif
-  if (!dec) return 0;
+  if (!dec) { omx_done(); return 0; }                  /* it could not be had: what OMX_Init has begun ends all the same */
 #ifndef SECOND
   lock_in(&lk);                                        /* its buffers go: first nobody may look at them any more */
   lend = lendable = 0; held = -1; back_out = back_in;
@@ -220,9 +243,11 @@ static int shut(void)
     in_all[i] = out_all[i] = 0;
   }
   reached(STATE_LOADED, "loaded");
-  int e = lib.release(dec), f = __sync_sub_and_fetch(&omx_open, 1) == 0 && lib.deinit ? lib.deinit() : 0;
-  LOGD("[video] released: %x %x", e, f);
+  int e = lib.release(dec);
+  if (e) LOGE("[video] the decoder is not let go: %x", e);
   dec = 0;
+  int f = omx_done();
+  LOGD("[video] released: %x %x", e, f);
   return 0;
 }
 
@@ -293,10 +318,10 @@ static int open_decoder(int w, int h)
   if (lib.log_mode) lib.log_mode(0);
   broken = 0; at_state = STATE_LOADED;
   in_put = in_got = out_put = out_got = 0; fed = fed_bytes = ready_told = 0;
-  TRY("OMX_Init", lib.init());
+  TRY("OMX_Init", omx_begin());
+  dec = 0;
   TRY("OMX_GetHandle", lib.get(&dec, "OMX.RENESAS.VIDEO.DECODER.H264", 0, (void *)callbacks));
   if (!dec) return 0;
-  __sync_add_and_fetch(&omx_open, 1);
   TRY("video ports", dec->get(dec, P_VIDEO_INIT, init));
   first_port = init[3];
   LOGD("[video] %u ports from %u", init[2], init[3]);
@@ -424,7 +449,7 @@ static DWORD decoder(void *unused)
       seen = asked;
       shut();
 #ifdef SECOND
-      soft.opened = 0;
+      soft.opened = 0; chip_anew = 0;
 #endif
       config_n = config_all = 0; open = 0; bad = 0;
       lock_in(&lk);
@@ -441,6 +466,10 @@ static DWORD decoder(void *unused)
         lock_in(&lk); now = want; lock_out(&lk);
 #ifdef SECOND
         open = soft_begin() || open_decoder(now.w, now.h) ? 1 : -1;
+        if (open < 0 && dim_chip && !chip_failed) {    /* the whole picture that it was opened for is still in its slot */
+          LOGE("[video] the video chip does not do for the map: the processor decodes it until the app's next start");
+          chip_failed = 1; shut(); open = soft_begin() ? 1 : -1;
+        }
 #else
         open = open_decoder(now.w, now.h) ? 1 : -1;
         if (open < 0 && (more || unsorted)) { LOGE("[video] not with more buffers and unsorted: once more, as ever"); shut(); video_more = 0; video_sorted = 1; open = open_decoder(now.w, now.h) ? 1 : -1; }
@@ -458,6 +487,9 @@ static DWORD decoder(void *unused)
         if (bad > 3 || broken > 20) {
           LOGE("[video] the decoder is started anew");
           shut(); open = 0; bad = 0; config_n = config_all;
+#ifdef SECOND
+          if (dim_chip && !chip_failed && ++chip_anew >= 2) { LOGE("[video] the video chip stops again and again: the processor decodes the map until the app's next start"); chip_failed = 1; map_lost = 1; }      /* and a whole picture is asked for */
+#endif
         }
       }
       lock_in(&lk); if (seen == asked) slot_out++; lock_out(&lk);
@@ -525,7 +557,7 @@ void video_share(u8 *const *to, int row, int rows) { if (!work) return; lock_in(
 int video_writes(void) { return filling; }
 #endif
 
-static int to_fill(u32 need, u32 w, u32 h, int *row, int *rows, int *mark)      /* one of the four that nobody looks at; -1: no memory. row, rows: how it lies there */
+static int to_fill(u32 need, u32 w, u32 h, int *row, int *rows, int *mark, u8 **at)      /* one of the four that nobody looks at; -1: no memory. row, rows: how it lies there. at: where, read with the same lock: video_share may change both (Sensus-CarPlay-Core 0443bf0) */
 {
   int to;
 #ifndef SECOND
@@ -542,7 +574,7 @@ static int to_fill(u32 need, u32 w, u32 h, int *row, int *rows, int *mark)      
   }
   lock_in(&lk);
   for (to = 0; to == newest || to == showing || to == looking || to == before; to++) ;
-  *row = share_row ? share_row : (int)w; *rows = share_row ? share_rows : (int)h; *mark = made; filling = 1;
+  *row = share_row ? share_row : (int)w; *rows = share_row ? share_rows : (int)h; *mark = made; *at = picture[to]; filling = 1;
   lock_out(&lk);
   return to;
 }
@@ -552,11 +584,12 @@ static void soft_keep(void)                            /* no more of them than a
 {
   u32 t = GetTickCount();
   if (t - soft.kept < (u32)map_gap()) return;
-  int w = (soft.p.w < now.cw ? soft.p.w : now.cw) & ~1, h = (soft.p.h < now.ch ? soft.p.h : now.ch) & ~1, row, rows, mark, to = to_fill((u32)(w * h * 3 / 2), (u32)w, (u32)h, &row, &rows, &mark);
+  int w = (soft.p.w < now.cw ? soft.p.w : now.cw) & ~1, h = (soft.p.h < now.ch ? soft.p.h : now.ch) & ~1, row, rows, mark;
+  u8 *o;
+  int to = to_fill((u32)(w * h * 3 / 2), (u32)w, (u32)h, &row, &rows, &mark, &o);
   soft.wait = 0; soft.kept = t;
   if (to < 0) return;
   (void)row; (void)rows; (void)mark;                   /* never shared */
-  u8 *o = picture[to];
   for (int i = 0; i < h; i++, o += w) copy_fast(o, soft.p.y + i * soft.p.row, (u32)w);
   for (int i = 0; i < h / 2; i++, o += w) row_mixed(o, soft.p.u + i * soft.p.uv_row, soft.p.v + i * soft.p.uv_row, w / 2);
   lock_in(&lk);
@@ -575,9 +608,10 @@ static void keep(const omx_buffer *b)
   if (!row) row = (u32)((now.w + 31) & ~31);
   if (b->room && row * rows + row * h / 2 > b->room) { LOGE("[video] a picture smaller than it should be: %u bytes, row %u, rows %u", b->room, row, rows); return; }
   need = w * h * 3 / 2;
-  if ((to = to_fill(need, w, h, &to_row, &to_rows, &mark)) < 0) return;
+  u8 *o;
+  if ((to = to_fill(need, w, h, &to_row, &to_rows, &mark, &o)) < 0) return;
   const u8 *y = b->data + b->offset + row * (u32)now.y + (u32)now.x, *uv = b->data + b->offset + row * rows + row * (u32)(now.y / 2) + (u32)now.x;
-  u8 *o = picture[to], *colours = o + to_row * to_rows;
+  u8 *colours = o + to_row * to_rows;
   int large = way() && !((w | row | (u32)to_row | (u32)y | (u32)uv | (u32)o) & 3);
   if (large) {
     for (u32 i = 0; i < h; i++, y += row, o += to_row) copy_large(o, y, w);
@@ -701,6 +735,7 @@ static void threads(void)
 {
   if (work) return;
   lock_init(&lk);
+  if (!omx_turn) omx_turn = CreateMutexW(0, 0, 0);      /* both copies are started from the one thread of carplay.c */
   room = CreateEventW(0, 0, 0, 0); state_event = CreateEventW(0, 0, 0, 0); filled_event = CreateEventW(0, 0, 0, 0); shut_event = CreateEventW(0, 0, 0, 0); work = CreateEventW(0, 0, 0, 0);
 #ifdef SECOND
   thread_start("map decoder", decoder, 0, 256 * 1024, 252);      /* after all that the middle screen needs, Qt's drawing (251) too */
@@ -732,7 +767,7 @@ void video_closed(void)                                /* after video_stop: come
 {
   if (!work) return;
   u32 t = GetTickCount();
-  while (shut_for != asked && GetTickCount() - t < 3000) WaitForSingleObject(shut_event, 50);
+  while (shut_for != asked && GetTickCount() - t < 5000) WaitForSingleObject(shut_event, 50);
   if (shut_for != asked) LOGE("[video] the decoder does not close");
   else LOG("[video] closed, waited for %u ms", GetTickCount() - t);
 }

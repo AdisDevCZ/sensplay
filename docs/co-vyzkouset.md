@@ -1,7 +1,7 @@
 # Co vyzkoušet
-## SensPlay 0.7.2
+## SensPlay 0.8.0
 
-> **Verze 0.7.2 zatím neběžela v žádném autě.** Verze 0.7.0 ano, v jednom V60 a jen ve stoje. Začni jen částí A v zaparkovaném autě a vyplň hlášení (jak na to, je na konci). **S jízdou (část C) počkej, až ti odpovíme.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.8.0 zatím neběžela v žádném autě.** Verze 0.7.2 ano, v jednom V60 a jen ve stoje. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -37,44 +37,42 @@ Vyber místo, kde kolem nikdo není. Zatáhni ruční brzdu. Při řazení drž 
 
 S menším displejem za volantem (8") zkus body 13 a 14 a do hlášení napiš, co se stalo.
 
-- [ ] **13. Zkratky.** Zapni okno mezi budíky poslední ikonou na úvodní stránce. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
+- [ ] **13. Zkratky.** Ťukni na poslední ikonu na úvodní stránce a zapni okno mezi budíky. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
 - [ ] **14. Hodiny.** V Nastavení, Mezi budíky zvol Hodiny a datum. Trasu nezadávej. *Jsou tam hodiny.*
 - [ ] **15. Mapa.** Spusť trasu v iPhonu. *Do 10 sekund je tam mapa.*
-- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se změní.* *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
+- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a co hraje, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Prázdný řádek je známá vada, starý název, který zůstane, ne. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
 - [ ] **17. Mapa a kamera.** S mapou mezi budíky zopakuj bod 5. *Mapa se vrátí.*
 - [ ] **18. Konec trasy.** Trasu ukonči. *Vrátí se hodiny.*
 
 ## C. Za jízdy
 
-Až když je část A v pořádku a my ti odepíšeme. **Všechno zapni předem. Za jízdy na nic neťukej a nesleduj, co aplikace dělá.** Dívat se může spolujezdec, ty si vzpomeň po zastavení.
+Až když je část A v pořádku. **Všechno zapni předem. Za jízdy na nic neťukej a nesleduj, co aplikace dělá.** Dívat se může spolujezdec, ty si vzpomeň po zastavení.
 
 - [ ] **19. Běžná cesta, aspoň 20 minut** s trasou a hudbou. *CarPlay se nezasekl.*
 - [ ] **20. Mapa mezi budíky.** *Celou cestu tam byla a neblikala.*
 - [ ] **21. Couvání při parkování.** *Kamera i senzory fungovaly jako vždycky.*
 - [ ] **22. Druhý den.** Po studeném startu aplikaci otevři. *Všechno funguje a nastavení zůstalo.*
 
-## D. Bezdrátový adaptér, jen když ho máš
+## D. Bezdrátový adaptér: nezkoušej ho
 
-Dobrovolné a ve stoje, až když část A projde s kabelem. Zatím jsme to nezkoušeli.
+> [!CAUTION]
+> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčina není známá. Aplikace adaptér předem spolehlivě nepozná, proto jen varuje.
 
-> **Nejdřív vypni okno mezi budíky:** Nastavení, Mezi budíky, Vypnuto. Teprve potom zapoj adaptér a okno až do bodu 28 nezapínej. Mohlo by pokazit i velký CarPlay. Ikony navigace, hudby a telefonu proto budou šedé.
-
-- [ ] **23. CarPlay.** Místo iPhonu zapoj adaptér a otevři CarPlay. *Je velký, nic není oříznuté.* Když se nenačte, zkontroluj, že je okno vypnuté, a adaptér znovu zapoj.
-- [ ] **24. Kamera.** Zopakuj bod 5. *Kamera se ukáže hned. Pak se CarPlay vrátí.*
-- [ ] **25. Znovu připojit.** Adaptér odpoj, počkej 10 sekund a zapoj. *CarPlay je zase velký.* Do hlášení napiš přesný typ adaptéru.
-- [ ] **28. Mapa.** Jen když body 23 až 25 prošly. V Nastavení, Zkoušky na třetí straně zapni Mapu i přes bezdrátový adaptér, zapni okno mezi budíky, adaptér znovu zapoj a spusť trasu. *Mapa je tam a velký CarPlay běží dál.* Když se CarPlay pokazí, obojí vypni a adaptér znovu zapoj.
+Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a), napiš do [Issues](../../../issues/new/choose), jaký a co se stalo.
 
 ## E. Vzhled auta, ve stoje a kdykoli
 
 - [ ] **26. Výběr modelu.** V Nastavení, Vzhled auta vyber svůj model. Zmenši aplikaci tlačítkem Domů a zase ji otevři. *Stejné auto je na úvodní stránce i v dlaždici.* Vyzkoušej i všechna čtyři pozadí.
 - [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. *Obrázek se načte a zůstane i bez flashky.*
 
-## F. Novinky v 0.7.2, ve stoje
+## F. Novinky v 0.7.2 a 0.8.0, ve stoje
 
 - [ ] **29. Styl hodin.** Ťukni na hodiny na úvodní stránce a vyzkoušej písma, tloušťky, velikosti a barvy. *Číslice jsou ostré, hodiny nesahají do auta a stejný vzhled je v dlaždici i mezi budíky.* Zavři aplikaci a znovu ji otevři. *Styl zůstal.*
-- [ ] **30. Nižší mapa.** Nepovinné. Na třetí stránce Zkoušek zapni Nižší mapa od iPhonu ke skladbě, připoj iPhone znovu a zopakuj bod 16. *Nad skladbou je celá mapa.* Když vypadá špatně, vypni to a iPhone připoj znovu.
-- [ ] **31. Ikona budíku.** Se zapnutým oknem ťukni na poslední ikonu na úvodní stránce. *Přepíná mapu a hodiny.*
-- [ ] **32. Aktualizace.** Jen když v autě byla starší verze a neodebral(a) jsi ji. *Nastavení zůstalo a auto ukazuje název SensPlay a novou ikonu.*
+- [ ] **31. Ikona budíku.** V Nastavení, Mezi budíky zvol Mapa a co hraje, spusť trasu a hudbu. Na úvodní stránce ťukni dvakrát na poslední ikonu. *Nejdřív hodiny, potom zase mapa i se skladbou.*
+- [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 a neodebral(a) jsi ho. *Nastavení zůstalo.*
+- [ ] **33. Motivy.** V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
+- [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Zkoušek Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš nám, ať to dopadne jakkoli, zajímá nás to nejvíc.
+- [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Dojezd na palivo vedle data. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
 
 ## Hotovo
 

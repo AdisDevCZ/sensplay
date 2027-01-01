@@ -7,8 +7,9 @@
 // What is on the screen is one word, scr: "home", "car", "set", "lab", or "cp". CarPlay is asked for while it is "cp", and only then.
 // On an IHU 3.0 (`under`) the picture lies under this page and only in full view, so the page is see-through there.
 import QtQuick 2.0
-import "Theme.js" as T
 import "Words.js" as W
+import "Skins.js" as Sk
+import "Models.js" as Mo
 
 Item {
     id: plane
@@ -47,6 +48,9 @@ Item {
     property int day: 0
     property int month: 0
     property int weekday: 0                       // 0: Sunday
+    property int range: -1                        // 0.8.0: the range on fuel as the car says it, -1: not known
+    property int rangeOn: 0                       // shown next to the date, if the driver wants it (command 58)
+    property string rangeText: rangeOn === 1 && range > 0 && carState === 1 ? w("palivo") + " " + range + " km" : ""
     property int logFull: 0                       // 0.7.0, a trial's switch: 1: the car's own notes of its restarts and its values byte by byte go along with the log
     property int lang: 0                          // 0.7.0: the language of the page and of what is drawn between the dials: 0 Czech, 1 English
     property int langSet: 1                       // what was chosen: 0 as the unit has it, 1 Czech, 2 English
@@ -79,7 +83,16 @@ Item {
     property int songSeconds: -1                  // -1: not known
     property string songTitle: ""
     property string songArtist: ""
+    property int iconFill: 0                      // 0.8.0: an icon that is missing in the car's menu is put there again at the app's next start (command 59)
+    property int iconSaid: 0                      // what the start found: tens the menu's icon, ones the store's; 1 there and ours, 2 there and another, 3 not there, 4 put there, 5 not known
     property int dumpSaid: 0                      // the copy of the car's CarPlay program for a USB stick. 1: reads, 2: writes, 3: done, 4: no stick, 5: the stick did not take it, 6: there is no such program yet
+    property int dev: 0                           // 0.8.0: 1: the part "Pro vývojáře" is open (kept). Opened by seven taps on the title of the settings and a code; what lies behind it is safe for anybody
+    property int devSaid: 0                       // what the program said to the last code: 0 nothing yet, 1 right, 2 wrong
+    property int appVer: 0                        // the app's version as major << 16 | minor << 8 | patch, for the page to show
+    property int theme: 0                         // 0.8.0: the look (Skins.js): 0 the one of old, which it is after the installation, 1 tiles, 2 Nordic calm, 3 landscape
+    property int tone: 0                          // and which of its colours
+    Skin { id: skin }
+    property bool devPad: false                   // the keys for the code are open over the settings
     property int keyOn: 0                         // a button on the steering wheel changes between home and CarPlay
     property int keyLearnt: 0                     // which one, 0: none yet
     property int keyLearning: 0                   // 1: the next one that is pressed is it
@@ -142,11 +155,16 @@ Item {
     // ---- by itself: full view when the app is opened with an iPhone, or an iPhone is connected ----
     // Never around the reversing camera or a call. The camera leaves an app in full view where it is (both times in the car on 30 December 2026), so an app that is in its tile then
     // has been put there by the home button. Asked for full view about a second after that, another app froze the unit and had it restart (Lysview, issue 14; what caused it is not proven)
+    property bool homeSeen: false                 // 0.8.0: the home page has been in view, so it is loaded; the tile likewise
+    property bool tileSeen: false
+    property bool later: false                    // three seconds after the start: the one that has not been seen is loaded too, bit by bit
+    Timer { objectName: "later"; interval: 3000; running: plane.safeWidth > 0 && !plane.later; onTriggered: plane.later = true }
     property bool fresh: true                     // not in full view since the app was opened
     property bool opening: false                  // just opened: goes to full view as soon as an iPhone is there
     function begin() { scr = autoCarPlay === 1 ? "cp" : "home" }
     onAutoCarPlayChanged: if (layoutState === 0) begin()      // told once before the page has its place. After that it is for the next opening
     onLayoutStateChanged: {
+        if (layoutState === 4) homeSeen = true; else if (layoutState > 0) tileSeen = true      // 2 and 3: the tile is what is seen
         if (layoutState !== 3) back.stop()
         if (layoutState === 2) { fresh = true; opening = false; backDue = false; begin() }
         else if (layoutState === 3) { if (fresh && !opening) { opening = true; patience.restart(); if (car === 2) goFull.restart() } }
@@ -231,7 +249,7 @@ Item {
     // ---- words ----
     property bool trouble: car < 0 || wants && live < 0
     property string says: {
-        if (car === -3) return w("Už běží jiná aplikace pro CarPlay, třeba CarPlay Full. Najednou může běžet jen jedna. Odinstaluj ji a restartuj obrazovku.")
+        if (car === -3) return w("Už běží jiná aplikace pro CarPlay, třeba CarPlay Full. Najednou může běžet jen jedna. Odinstaluj ji, zamkni auto a nech ho asi půl hodiny stát.")
         if (car === -2) return w("S verzí CarPlay v tomhle autě aplikace zatím neumí pracovat. Nic nezměnila. Číslo verze: ") + (sum >>> 0).toString(16).toUpperCase() + "."
         if (car === -1) return w("S CarPlay v autě se nejde spojit. Nic se nezměnilo.")
         if (car === 0) return w("Hledám CarPlay v autě.")
@@ -272,7 +290,7 @@ Item {
 
     // ---- the map on the driver display: 60 a second, decoded by the processor, as the video chip is CarPlay's. If the processor's decoder ends the app, the core
     // takes the video chip by itself ----
-    property bool dimOn: dim > 0 || dim < -3
+    property bool dimOn: dim > 0 || dim === -4 || dim === -5      // 0.8.0: -6 je vypnuté po pádu
     property bool dimClock: dialIdle !== 3         // 0.7.0: something of ours is between the dials while nobody guides
     function dimSet(clock) { if (dimClock !== clock) command(20, clock ? 1 : 0); if (!dimOn) dimBest() }
     // 0.7.2: styl hodin. Jedno číslo: písmo v bitech 0 až 2, tloušťka 3 až 5, velikost 6 a 7, barva 8 až 10 (shell.cpp styled()). 80 je dosavadní vzhled, který kreslí obrázky
@@ -282,19 +300,24 @@ Item {
     property bool clockSheet: false               // the sheet with the choices is open over the lower part of the home page
     property var clockInks: ["#ffffff", "#a6ccf7", "#f0d3a0", "#b2dcc3", "#8fdde0", "#cdbdf5", "#f5bfd0", "#efe58f"]      // bílá, ledová, písková, šalvějová, tyrkysová, levandulová, růžová, citronová
     property var clockPale: ["#c5ccd4", "#85a3c6", "#c0a980", "#8eb09c", "#72b1b3", "#a497c4", "#c499a6", "#bfb772"]      // datum: táž barva na 80 %, u bílé jako dosud
+    property string dimWhat: !dimOn ? w("Vypnuto") : dialGuided === 2 ? w("Hodiny") : w("Mapa")      // 0.8.0: co je mezi budíky, jedním slovem pro dlaždici a řádek motivů
+    function dimTap() { if (!dimOn) scr = "dials"; else dimSwap() }      // vypnuté se zapíná až na stránce, kde stojí varování před bezdrátovým adaptérem      // totéž co ikona Budíky na původní úvodní stránce
+    property string themeSays: Sk.label(Sk.themes[skin.theme], lang) + (ownCar === 1 ? "" : ", " + w(Mo.models[Mo.known(model)].name))
+    property color dateInk: ((clockMid >> 8) & 7) > 0 ? clockPale[(clockMid >> 8) & 7] : skin.pale      // 0.8.0: zvolená barva hodin má přednost před barvou motivu
     function clockWith(v, k, x) { var sh = [0, 3, 6, 8][k], m = [7, 7, 3, 7][k]; return (v & ~(m << sh)) | (x << sh) }
     function clockChoose(k, x) { if (clockPlace !== 2) command(53, clockWith(clockMid, k, x)); if (clockPlace !== 1) command(54, clockWith(clockDim, k, x)) }
     function clockWhere(p) { var q = clockPlace === 2 ? clockDim : clockMid; command(55, p); if (p === 0) { command(53, q); command(54, q) } }      // „Všude“: oboje hodiny dostanou to, co bylo právě vidět v nabídce
     function clockReset() { command(55, 0); command(53, 80); command(54, 80) }
-    onScrChanged: if (scr !== "home") clockSheet = false
-    onFullChanged: if (!full) clockSheet = false
+    onScrChanged: { if (scr !== "home") clockSheet = false; if (scr !== "set") devPad = false }
+    onFullChanged: if (!full) { clockSheet = false; devPad = false }
     property int dimLow: 0                        // 0.7.2
-    function dimSwap() { if (dialGuided === 2) command(41, 0); else { command(41, 2); if (dialIdle === 3) command(40, 0) } }      // 0.7.2, ikona Budíky: s trasou mapa <-> vždy hodiny (kdyby bez trasy bylo okno auta, i tam hodiny a datum)
+    function dimSwap() { if (dialGuided === 2) command(41, 3); else { command(41, 2); if (dialIdle === 3) command(40, 0) } }      // 0.7.2, ikona Budíky: s trasou mapa <-> vždy hodiny (kdyby bez trasy bylo okno auta, i tam hodiny a datum)
     function dimBest() { command(4, 60) }           // 0.7.0: what decodes the map is a trial's switch now (command 5), no longer set back with each turning on
     function dimOff() { command(4, 0) }
     // 0.7.0, druhé sestavení: věta platí i pro „okno auta“ a pro hodiny při trase; dřív tam stálo „Mapa je zapnutá.“, i když se mapa neukáže
     property string dimChoices: dialGuided === 2 && dialIdle === 1 ? w("Mezi budíky uvidíš vždy hodiny.") : w("S navigací v iPhonu uvidíš ") + [w("mapu"), w("mapu a co hraje"), w("hodiny")][dialGuided] + w(", bez ní ") + [w("hodiny a datum"), w("hodiny"), w("co hraje"), w("okno auta")][dialIdle] + "."
     property string dimSays: {
+        if (dim === -6) return w("Minule to krátce po připojení iPhonu spadlo, proto je okno vypnuté. S bezdrátovým adaptérem ho nezapínej.")
         if (dim === -5) return w("Mapa se vypnula, aby se CarPlay nesekal. Znovu se zapne při dalším připojení iPhonu.")
         if (dim === -4) return w("Auto teď mapu nedokáže přehrát.")
         if (dim === -3) return w("S verzí CarPlay v tomhle autě mapa zatím nejde.")
@@ -302,15 +325,16 @@ Item {
         if (dim === -1) return w("S mapou se iPhone nepřipojil, proto se mapa vypnula.")
         if (dim > 0 && dimClock && route !== 1 && (dim === 1 || dim === 5)) return route === 2 ? w("Teď tě vede navigace auta, proto je mezi budíky její mapa.") : dimChoices
         if (dim > 0 && route === 2) return w("Teď tě vede navigace auta. Mapa z iPhonu se ukáže, až trasu v autě zrušíš.")
-        if (dim === 0) return w("Zatím pokus. CarPlay se může zaseknout nebo se restartuje displej. Poprvé to zapni v zaparkovaném autě.")
+        if (dim === 0) return w("Pokus, zapínej jen ve stojícím autě. S bezdrátovým adaptérem nezapínej, jednotka se může restartovat.")
         if (dim === 1) return w("V nastavení auta zapni mapu na displeji řidiče a trasu v autě nezadávej. Pak připoj iPhone.")
         if (dim === 3) return w("Čekám na mapu z iPhonu.")
         if (dim === 4) return w("Tenhle iPhone mapu neposílá.")
         if (dim === 5) return dimChoices
         return w("Odpoj iPhone a znovu ho připoj.")
     }
-    property string mapHint: dim === 2 ? w("Pro mapu odpoj a připoj iPhone") : car === 2 && dim === 3 ? w("Čekám na mapu z iPhonu") : car === 2 && (dim === 0 || dim === 1) ? w("Zkratky jdou jen s mapou mezi budíky") : dim === 4 ? w("iPhone mapu neposílá") : dim === -5 ? w("Mapa se vypnula") : dim < 0 ? w("Mapa teď nejde") : ""
+    property string mapHint: dim === 2 ? w("Pro mapu odpoj a připoj iPhone") : car === 2 && dim === 3 ? w("Čekám na mapu z iPhonu") : car === 2 && (dim === 0 || dim === 1) ? w("Zkratky jdou jen s mapou mezi budíky") : dim === 4 ? w("iPhone mapu neposílá") : dim === -5 || dim === -6 ? w("Mapa se vypnula") : dim < 0 ? w("Mapa teď nejde") : ""
     property string pinchSays: {
+        if (pinch === -3) return w("Po připojení iPhonu to spadlo, proto je to vypnuté.")
         if (pinch === -2) return w("S tímhle iPhonem to nejde. Jeden prst funguje dál.")
         if (pinch === -1) return w("S verzí CarPlay v tomhle autě to nejde.")
         if (pinch === 0) return w("Kdyby pak CarPlay nereagoval na dotyk, vypni to.")
@@ -332,16 +356,20 @@ Item {
         x: plane.safeX; y: plane.safeY
         width: plane.safeWidth; height: plane.safeHeight
         clip: true
-        color: plane.showing && plane.under ? "transparent" : T.wall
+        color: plane.showing && plane.under ? "transparent" : skin.wall
         Rectangle {                                // under every page but the home screen, which has its picture
             anchors.fill: parent; visible: plane.full && !plane.showing && plane.scr !== "home"
-            gradient: Gradient { GradientStop { position: 0; color: "#24282d" } GradientStop { position: 1; color: "#0a0b0d" } }
+            gradient: Gradient { GradientStop { position: 0; color: skin.top } GradientStop { position: 1; color: skin.bottom } }
         }
 
-        Tile { objectName: "tile"; anchors.fill: parent; visible: !plane.full && !plane.showing }
-        Home { objectName: "home"; anchors.fill: parent; visible: plane.full && plane.scr === "home" }
+        // 0.8.0: dlaždice, úvodní stránka a nastavení podle motivu (Skins.js). Dnešní vzhled má soubory bez přípony, motiv Dlaždice 2, Skandinávský klid 3, Krajina 6
+        // Z dlaždice a úvodní stránky je vidět vždy jen jedna. Ta druhá se i se svými velkými obrázky načte až 3 vteřiny po startu a po částech, aby na ni první obraz nečekal
+        // (rychlejší start); když ji řidič otevře dřív, načte se hned. Načítají se jen soubory a obrázky zvoleného motivu
+        Loader { objectName: "tile"; anchors.fill: parent; visible: !plane.full && !plane.showing; active: plane.tileSeen || plane.later; asynchronous: !plane.tileSeen; source: skin.theme === 0 ? "Tile.qml" : "TileM.qml" }
+        Loader { objectName: "home"; anchors.fill: parent; visible: plane.full && plane.scr === "home"; active: plane.homeSeen || plane.later; asynchronous: !plane.homeSeen; source: "Home" + skin.file + ".qml" }
         Loader { objectName: "car"; anchors.fill: parent; active: plane.full && plane.scr === "car"; source: "Car.qml" }
-        Loader { objectName: "set"; anchors.fill: parent; active: plane.full && plane.scr === "set"; source: "Settings.qml" }
+        Loader { objectName: "set"; anchors.fill: parent; active: plane.full && plane.scr === "set"; source: skin.theme === 1 ? "Settings2.qml" : "Settings.qml" }
+        Loader { objectName: "theme"; anchors.fill: parent; active: plane.full && plane.scr === "theme"; source: "Themes.qml" }
         Loader { objectName: "lab"; anchors.fill: parent; active: plane.full && plane.scr === "lab"; source: "Lab.qml" }
         Loader { objectName: "dials"; anchors.fill: parent; active: plane.full && plane.scr === "dials"; source: "Dials.qml" }
         Loader { objectName: "look"; anchors.fill: parent; active: plane.full && plane.scr === "look"; source: "Look.qml" }
@@ -357,9 +385,9 @@ Item {
                 objectName: "again"
                 visible: !asked.running && !goLive.running && (plane.car === 2 ? plane.live < 1 : plane.car === 1 && !plane.large)
                 width: parent.width; height: 110
-                normal: T.go; pressed: T.goDown
+                kind: 2; normal: skin.go; pressed: skin.goDown
                 onTapped: { if (!plane.large) plane.command(1, 1); if (plane.car === 2) plane.show() }
-                Say { objectName: "againText"; anchors.centerIn: parent; text: plane.car === 1 ? w("Použít celou obrazovku") : plane.live < 0 ? w("Zkusit znovu") : "CarPlay"; weight: 6; font.pixelSize: 36 }
+                Say { objectName: "againText"; anchors.centerIn: parent; text: plane.car === 1 ? w("Použít celou obrazovku") : plane.live < 0 ? w("Zkusit znovu") : "CarPlay"; weight: 6; font.pixelSize: 36; color: skin.theme === 0 ? skin.text : skin.dark }      // 0.8.0: na barvě motivu je text tmavý
             }
         }
         Say {
@@ -367,8 +395,8 @@ Item {
             x: 140; width: parent.width - 180
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
             visible: plane.full && plane.showing && plane.pictureHeight > 0 && plane.pictureHeight < 600
-            color: T.sub; font.pixelSize: 24; wrapMode: Text.WordWrap
-            text: w("Aby byl CarPlay velký, odpoj iPhone a znovu ho připoj. Když to nepomůže, restartuj displej auta bez iPhonu.")
+            color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap
+            text: w("Aby byl CarPlay velký, odpoj iPhone a znovu ho připoj. Když to nepomůže, nech zamčené auto asi půl hodiny stát.")
         }
         MouseArea {
             objectName: "touch"

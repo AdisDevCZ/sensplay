@@ -99,7 +99,8 @@ extern volatile unsigned video_pictures, screen_drawn; /* how many have been dec
 /* ---- two fingers on the picture in full view: zoom, where the iPhone's app has that (Apple Maps from iOS 26 on). Off until you ask for it;
  * from the iPhone's next connection on. Works in a car with an IHU 3.2. If CarPlay takes no touches with it, turn it off and connect the iPhone again. ---- */
 enum {
-  PINCH_ONE = -2,                                      /* this iPhone could not be told of two fingers: it has one, as ever */
+  PINCH_WENT_DOWN = -3,                                /* V60 0.8.0: as DIM_WENT_DOWN */
+  PINCH_ONE,                                      /* this iPhone could not be told of two fingers: it has one, as ever */
   PINCH_OTHER,                                         /* this unit's DipoClient.dll is not known. Nothing was changed */
   PINCH_OFF, PINCH_WAITS,                              /* WAITS: for the iPhone to connect */
   PINCH_REPLUG,                                        /* it had connected before: it has to be unplugged and connected again */
@@ -112,7 +113,8 @@ void carplay_fingers(int fingers);                     /* 2 or 1. Remembered for
  * stutter, freeze or stop CarPlay, and the unit may restart. It is there from the iPhone's next connection on, in the place of the car's own map,
  * which the driver has to have on show there. The middle screen comes first: when it falls behind, the map is turned off by itself. ---- */
 enum {
-  DIM_TOO_SLOW = -5,                                   /* the middle screen fell behind: off until the iPhone's next connection */
+  DIM_WENT_DOWN = -6,                                  /* V60 0.8.0: this app, DiPO.exe or the whole unit ended soon after an iPhone had connected with it: off until it is chosen anew */
+  DIM_TOO_SLOW,                                   /* the middle screen fell behind: off until the iPhone's next connection */
   DIM_NO_DECODER,
   DIM_OTHER,                                           /* this unit has another DiPO.exe or DipoClient.dll than those it was made for. Nothing was changed */
   DIM_CLOSED,                                          /* DiPO.exe cannot be written */

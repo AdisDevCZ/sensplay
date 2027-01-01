@@ -1,6 +1,5 @@
 // Pneumatiky
 import QtQuick 2.0
-import "Theme.js" as T
 import "Places.js" as P
 
 Item {
@@ -30,7 +29,7 @@ Item {
         x: 20; width: 708; height: 104
         anchors.bottom: parent.bottom; anchors.bottomMargin: 20
         visible: page.hint
-        pressed: page.leads ? T.down : T.card
+        pressed: page.leads ? skin.down : skin.card
         onTapped: if (page.leads) plane.command(14, 0)
         Say {
             objectName: "carSays"

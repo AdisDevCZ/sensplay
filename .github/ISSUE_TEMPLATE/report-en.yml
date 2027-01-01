@@ -7,13 +7,13 @@ body:
     attributes:
       value: |
         **Everyone on the internet can see this report.** Do not write or show number plates, the VIN, addresses, locations or names.
-        Do not attach the log from the USB stick. Upload it to the private upload form instead, with your GitHub name as the nickname. Google asks you to sign in there.
+        Do not attach the log from the USB stick.
         If the reversing camera did not appear, stop using the app at once.
   - type: input
     id: verze
     attributes:
       label: "App version"
-      description: "For example 0.7.2"
+      description: "For example 0.8.0"
     validations:
       required: true
   - type: input

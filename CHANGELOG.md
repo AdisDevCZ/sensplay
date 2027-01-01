@@ -2,9 +2,43 @@
 
 The versions before 0.7.0 were private and are listed only to show what has been tried.
 
+## 0.8.0 (1 January 2027): test version
+
+The first public version. **Tested on a computer only. It has not run in a car yet.** There is one edition for everybody now.
+
+New:
+- Four themes: Classic (the look so far, set after installing), Tiles, Calm and Landscape, each with four or five colours. They are on the page Theme and car in the settings.
+- The range on fuel next to the date, off after installing.
+- In the trials, off after installing: the app can put back its icon in the car's menu if the file is missing. At each start the log notes whether it is there.
+- A hidden part for developers. It only reads.
+
+Changed:
+- Large CarPlay is drawn as soon as a picture is whole. Only the changed parts of the map between the dials are written. Both are measured in an emulator only.
+- Only the page that is seen is loaded at the start, the other one a little later.
+- The advice in the app's texts: a display with Sensus cannot be restarted by hand, so lock the car and leave it for about half an hour.
+- If the app, the car's CarPlay program or the display unit stops within 20 seconds after the iPhone connects, the app turns the window between the dials and Pinch to zoom off, and the page says why. This does not prevent a crash, only its repetition, and it has only run on a computer. If the car cuts the power in that time, the window can be off without a crash.
+- While the window between the dials is off, the dial icon opens its page with a warning instead of turning it on.
+- The trial of a lower map is over. It left an empty strip under the map and hid the arrival time.
+
+Fixed:
+- The dial icon brings the map back with the song, if you chose it so.
+- CarPlay took a slower way for a whole run when the car gave the app a piece of graphics memory in an unusual place.
+- The name of the song before no longer stays between the dials when the song changes, as one tester saw. Checked on a computer only.
+- If the video chip (a trial) cannot decode the map, the processor takes over.
+- Two possible crashes in the core, found in CarPlay Full 0.8.9. No test brings them about, so only the normal way is checked.
+
+Known faults:
+- After the display's next start, 0.7.2 had no icon in the car's menu. We do not know the cause, and whether 0.8.0 does the same.
+- **With a wireless CarPlay adapter keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with one. The cause is not known.
+- The song's name between the dials can be missing until the next song, because the car's program does not always give it.
+- After the app has been used, the car's own CarPlay can stay black until you close the app and connect the iPhone again. We know this from the code.
+- With the CarPlay program `0F5D5C05` the map between the dials does not work, and CarPlay may be small after the iPhone is connected a second time. Nobody has tried the app in such a car.
+- In the Classic theme the largest Tall clock touches the roof of the XC90 and XC40.
+- Buttons on the steering wheel do not work. The car does not pass them on.
+
 ## 0.7.2 (1 January 2027): test version
 
-Tested on a computer only. It has not run in a car yet. There is no separate 0.7.1, its changes are here.
+Worked in one car, a V60 with IHU 3.2, only while parked. There is no separate 0.7.1, its changes are here.
 
 New:
 - The app is now called **SensPlay** (before: CarPlay TEST), with a new icon and a new sign for CarPlay on the start page.
@@ -23,6 +57,8 @@ Fixed:
 
 Known faults:
 - Two taps on the dial icon change Map and now playing to Map. Choose it again on the page Driver display.
+- Updating from 0.7.0 loses the settings, because the app has a new name.
+- The icon in the car's menu was the old one at first and missing after the display's next start.
 - Buttons on the steering wheel do not work. The car does not pass them on.
 
 ## 0.7.0 (31 December 2026): test version

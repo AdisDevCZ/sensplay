@@ -5,7 +5,7 @@
  *
  * Everything runs on carplay.c's thread and is in memory only: when the unit restarts, it is as it was. The code stays in DiPO.exe when
  * the app ends, as the iPhone is connected with it; the next start finds it there. If the iPhone cannot connect with it three times, or the unit went
- * down twice right after it had connected, it is turned off by itself. Nothing of this runs before dim_map() is called. */
+ * down once soon after it had connected, it is turned off by itself (fuse_beat). Nothing of this runs before dim_map() is called. */
 #include "internal.h"
 #include "h264.h"
 #include "inside.h"
@@ -414,6 +414,29 @@ static void after_camera(u32 now, int phone)
   over_at = 0;
 }
 
+/* V60 0.8.0: a fuse for all that goes into DiPO.exe, the map and two fingers. From the moment that an iPhone begins to connect, and each time that it asks what the car has, the mark map-try is there, until all has gone well
+ * for FUSE_MS. A start that finds it knows that the last run was cut short just then: map_remembered(). If DiPO.exe alone ends within that time, it is known at once.
+ * It does not know an adapter for CarPlay without a cable from an iPhone: what such a one does differently comes only after the iPhone has been told of the second screen */
+enum { FUSE_MS = 20000 };
+static u32 risky;                                      /* since when; 0: not */
+static void fuse_set(u32 now) { if (!risky) map_trying(1); risky = now | 1; }
+void fuse_beat(u32 now, int session)
+{
+  static int before;
+  int comes = session > 1;
+  if (comes != before) { before = comes; if (comes && into_at && (on || pinch_wakes)) fuse_set(now); }
+  if (risky && (int)(now - risky) > FUSE_MS) { risky = 0; map_trying(0); }
+}
+void fuse_blown(void)                                  /* DiPO.exe has ended */
+{
+  if (!risky) return;
+  risky = 0;
+  int map = on, pinch = pinch_fell();
+  LOGE("[map] DiPO.exe has ended soon after an iPhone had connected: what goes into it is left off");
+  on = 0; if (map) dim_state = DIM_WENT_DOWN;
+  went_down(map, pinch);
+}
+
 void map_beat(u32 now, int session)                    /* session: 3, 4: an iPhone is connected with CarPlay */
 {
   static u32 looked, taken, drawn_at, tries_at, held, since;
@@ -471,10 +494,10 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
       LOG("[map] told %u times, connected %u, asked for streams %u, for the map %u; the stream has come %u, ended %u; port %u, kind of key %u, bad %u, error %x", is.infos, is.sessions, is.setups, is.asked, is.came, is.ended, is.port, is.sealed, is.bad, is.error);
     if (is.infos != was.infos) {
       told = TOLD_NEXT; gave_way = 0; since = now;
-      map_trying(1);
+      fuse_set(now);
       if (!phone && (!tries_at || now - tries_at > 5000)) { tries_at = now | 1; tries++; }
     }
-    if (!phone) held = 0; else if (!held) held = now | 1; else if (now - held > 20000 && now - held < 21000) { tries = 0; map_trying(0); }
+    if (!phone) held = 0; else if (!held) held = now | 1; else if (now - held > 20000 && now - held < 21000) tries = 0;
     if (tries > 3) { was = is; tell(0); active = 0; give_up(DIM_GIVEN_UP); return; }
     if (is.came != was.came) { stop(); begin(now); lost = 0; slow = strikes = steps_back = 0; }
     stream = is.came != is.ended && !lost;
@@ -496,11 +519,12 @@ void map_beat(u32 now, int session)                    /* session: 3, 4: an iPho
 void map_gone(void) { stop(); stream = active = 0; there = 0; if (on) dim_state = DIM_WAITS; }      /* DiPO.exe has ended, and with it all that was in it */
 /* From alew3's core (add3977). An orderly end: the unit did not go down, so no mark may tell the next start that it did. The map's decoder takes its own away as it closes, and
  * map_closed() waits for that only if it has been stopped. */
-void map_end(void) { stop(); map_trying(0); map_asking(0); }
+void map_end(void) { stop(); risky = 0; map_trying(0); map_asking(0); }
 void dim_map(int rate)
 {
   if (rate) dim_rate = rate > 30 ? 60 : 30;
   on = rate != 0; map_mark(rate ? dim_rate : 0); changed = 1;
+  keep_mark(L"map-down", 0);
   no_asking = 0; keep_mark(L"key-bad", 0);             /* chosen anew: it may be tried again */
 }
 void dim_show(int what)

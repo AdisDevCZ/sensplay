@@ -8,6 +8,7 @@ import "Paint.js" as P
 Item {
     id: picture
     property bool tile: false
+    property bool plain: false                     // 0.8.0: bez skici modelu; motivy ji kreslí samy ve své barvě (CarM.qml)
     property string end: tile ? "-d.png" : ".png"
     property int model: M.known(plane.model)
     property variant box: M.place(model, tile)
@@ -19,5 +20,6 @@ Item {
     OwnCar { id: mine; tile: picture.tile }
     Image { objectName: "paint"; visible: !mine.ready; x: (picture.tile ? picture.paint.tile : picture.paint.at)[0]; y: (picture.tile ? picture.paint.tile : picture.paint.at)[1]; source: picture.model === 0 && picture.paint.file ? "img/auto/" + picture.paint.file + picture.end : "" }
     Image { objectName: "wheel"; visible: !mine.ready; x: (picture.tile ? picture.wheel.tile : picture.wheel.at)[0]; y: (picture.tile ? picture.wheel.tile : picture.wheel.at)[1]; source: picture.model === 0 && picture.wheel.file ? "img/auto/" + picture.wheel.file + picture.end : "" }
-    Image { objectName: "sketch"; visible: !mine.ready; x: picture.box[0]; y: picture.box[1]; width: picture.box[2]; height: picture.box[3]; smooth: true; source: picture.model ? "img/modely/" + M.models[picture.model].file + ".png" : "" }
+    Image { objectName: "sketch"; visible: !mine.ready; x: picture.box[0]; y: picture.box[1]; width: picture.box[2]; height: picture.box[3]; smooth: true; source: picture.model && !picture.plain ? skin.now.n === 0 && skin.now.t > 0 ? skin.now.cars + M.models[picture.model].file + ".png" : "img/modely/" + M.models[picture.model].file + ".png" : "" }
+    //      // 0.8.0: původní vzhled v jiné barvě má i kresbu auta v jejím tónu (tytéž kresby, 600 široké)
 }

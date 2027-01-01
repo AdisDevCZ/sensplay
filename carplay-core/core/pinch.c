@@ -43,7 +43,7 @@ void pinch_beat(u32 now, int session)                  /* on carplay.c's thread.
     if (!on) { static const u32 no = 0; before[4] = 0; dipo_poke(AT(placed), &no, 4); }      /* an iPhone that knows of two fingers hears of one only from now on: nobody notes the place any more */
     LOG("[pinch] %s", on ? "on: from the iPhone's next connection on" : "off, from the iPhone's next connection on");
   }
-  if (!on) { pinch_state = PINCH_OFF; return; }
+  if (!on) { if (pinch_state != PINCH_WENT_DOWN) pinch_state = PINCH_OFF; return; }
   if (now - looked < 200) return;
   looked = now;
   tell_place();
@@ -61,8 +61,9 @@ void pinch_gone(void) { where = 0; if (on) pinch_state = PINCH_WAITS; }
 
 void carplay_fingers(int fingers)
 {
-  on = fingers > 1; keep_mark(L"two-fingers", on);
+  on = fingers > 1; keep_mark(L"two-fingers", on); keep_mark(L"pinch-down", 0);
   pinch_state = on ? PINCH_WAITS : PINCH_OFF;
   changed = 1; pinch_wakes = 1;
 }
-void pinch_remembered(void) { if (has_mark(L"two-fingers")) { on = 1; pinch_state = PINCH_WAITS; changed = 1; pinch_wakes = 1; } }
+int pinch_fell(void) { int was = on; on = 0; if (was) pinch_state = PINCH_WENT_DOWN; return was; }      /* V60 0.8.0 */
+void pinch_remembered(void) { if (has_mark(L"pinch-down")) pinch_state = PINCH_WENT_DOWN; if (has_mark(L"two-fingers")) { on = 1; pinch_state = PINCH_WAITS; changed = 1; pinch_wakes = 1; } }

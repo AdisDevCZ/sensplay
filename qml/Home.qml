@@ -1,7 +1,6 @@
 // Úvodní stránka: velké auto, hodiny, datum, CarPlay a mapa na budících. Podoba Klidná z makety
 import QtQuick 2.0
 import "Models.js" as M
-import "Theme.js" as T
 
 Item {
     id: home
@@ -10,7 +9,8 @@ Item {
     Image { objectName: "scene"; source: M.scene(plane.scene, false); width: 748; height: 856 }
     CarPicture { }                                 // 0.7.0: zvolený lak a kola nebo skica modelu jako vrstvy přes obrázek
 
-    Say { objectName: "date"; x: 28; y: 32; text: plane.dateText; weight: 5; color: plane.clockPale[(plane.clockMid >> 8) & 7]; font.pixelSize: 30 }
+    Say { id: dateLine; objectName: "date"; x: 28; y: 32; text: plane.dateText; weight: 5; color: plane.dateInk; font.pixelSize: 30 }
+    Say { objectName: "range"; visible: text !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
     // Číslice jsou obrázky 103 široké a posun k další je 99, dvojtečka 43 a 39 (obrazky/vyrob.py)
     Row {
         objectName: "clock"
@@ -32,20 +32,20 @@ Item {
         objectName: "low"
         visible: plane.lowTyre && !plane.clockSheet
         x: 28; y: 632; width: lowWords.width + 90; height: 60; radius: 30
-        normal: T.amber; pressed: "#d9962f"
+        kind: 2; normal: skin.amber; pressed: skin.amberDown
         onTapped: plane.scr = "car"
         Image { x: 24; anchors.verticalCenter: parent.verticalCenter; source: "img/pozor.png" }
-        Say { id: lowWords; objectName: "lowText"; x: 66; anchors.verticalCenter: parent.verticalCenter; text: plane.lowText; weight: 5; color: T.dark }
+        Say { id: lowWords; objectName: "lowText"; x: 66; anchors.verticalCenter: parent.verticalCenter; text: plane.lowText; weight: 5; color: skin.dark }
     }
     // Jen když mapa sama nepřijde a řidič s tím má něco udělat
     Say {
         id: mapWords; objectName: "mapText"
         visible: plane.mapHint !== "" && !plane.clockSheet
         anchors.right: parent.right; anchors.rightMargin: 24; y: plane.lowTyre ? 584 : 658
-        text: plane.mapHint; color: T.sub; font.pixelSize: 26
+        text: plane.mapHint; color: skin.sub; font.pixelSize: 26
     }
     // Stav CarPlay, jen když nejde hned otevřít
-    Say { objectName: "cpText"; x: 28; y: plane.lowTyre ? 584 : 658; visible: text !== "" && !plane.clockSheet; text: plane.shortly; color: T.sub; font.pixelSize: 26
+    Say { objectName: "cpText"; x: 28; y: plane.lowTyre ? 584 : 658; visible: text !== "" && !plane.clockSheet; text: plane.shortly; color: skin.sub; font.pixelSize: 26
           width: Math.min(implicitWidth, 692 - (mapWords.visible ? mapWords.width + 24 : 0)); elide: Text.ElideRight }      // nikdy přes hlášku o mapě vpravo
 
     // 0.6.1: jedna řada pěti stejných ikon 128 x 128: stejná plocha, velikost znaku i tah. CarPlay má jen zelený znak. Bez iPhonu zešedne on i zkratky
@@ -56,16 +56,15 @@ Item {
             objectName: ["carplay", "app1", "app2", "app3", "map"][index]
             property bool ready: index === 0 ? plane.car === 2 : index === 4 || plane.canAsk
             x: 20 + 145 * index; y: 708; width: 128; height: 128; radius: 32
-            normal: ready ? T.card : T.faint
-            pressed: ready || index === 0 ? T.down : T.faint                 // CarPlay i bez iPhonu otevře stránku, která řekne, co udělat
+            normal: ready ? skin.card : skin.faint
+            pressed: ready || index === 0 ? skin.down : skin.faint                 // CarPlay i bez iPhonu otevře stránku, která řekne, co udělat
             onTapped: {
                 if (index === 0) plane.openCarPlay()
                 else if (index < 4) plane.openApp(index)
-                else if (!plane.dimOn) plane.dimBest()
-                else plane.dimSwap()                 // 0.7.2: zapnuté přepíná mapu a hodiny; vypnout úplně jde na stránce „Mezi budíky“. Vypnutím zmizely i zkratky a mezi budíky zůstala mapa auta
+                else plane.dimTap()                 // 0.7.2: zapnuté přepíná mapu a hodiny; vypnout úplně jde na stránce „Mezi budíky“. Vypnutím zmizely i zkratky a mezi budíky zůstala mapa auta
             }
-            Image { objectName: "icon" + index; anchors.centerIn: parent; source: "img/rada-" + modelData + (parent.ready ? ".png" : "-ne.png") }
-            Rectangle { objectName: index === 4 ? "mapOn" : ""; visible: index === 4 && plane.dimOn; anchors.horizontalCenter: parent.horizontalCenter; y: 106; width: plane.dialGuided === 2 ? 6 : 40; height: 6; radius: 3; color: T.white }      // čárka: s trasou mapa; tečka: vždy hodiny
+            Image { objectName: "icon" + index; anchors.centerIn: parent; source: index === 0 && parent.ready && skin.now.n === 0 && skin.now.t > 0 ? skin.now.icons + "carplay-pripojeno.png" : "img/rada-" + modelData + (parent.ready ? ".png" : "-ne.png") }      // 0.8.0: jiná barva původního vzhledu má kruh CarPlay ve své barvě
+            Rectangle { objectName: index === 4 ? "mapOn" : ""; visible: index === 4 && plane.dimOn; anchors.horizontalCenter: parent.horizontalCenter; y: 106; width: plane.dialGuided === 2 ? 6 : 40; height: 6; radius: 3; color: skin.white }      // čárka: s trasou mapa; tečka: vždy hodiny
         }
     }
     // 0.7.2: nabídka stylu hodin přes spodní část stránky; hodiny nad ní zůstávají vidět. Dotyk nad ní ji zavře

@@ -1,7 +1,7 @@
 # What to try
-## SensPlay 0.7.2
+## SensPlay 0.8.0
 
-> **Version 0.7.2 has not run in any car yet.** Version 0.7.0 has, in one V60 and only parked. Begin with part A only, in a parked car, and send a report (the end says how). **Wait for our answer before you drive with it (part C).** Do not turn on Video chip decodes the driver map or Wider view.
+> **Version 0.8.0 has not run in any car yet.** Version 0.7.2 has, in one V60 and only parked. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
 
 Go in order and tick the boxes. If something is not right, note the number and the time. **Do numbers 1 to 22 with a cable.**
 
@@ -37,44 +37,42 @@ Choose a place with nobody around. Parking brake on, foot on the brake when you 
 
 With the smaller display behind the wheel (8"), try numbers 13 and 14 and say in the report what happened.
 
-- [ ] **13. Shortcuts.** Turn on the window between the dials with the last icon on the start page. Unplug the iPhone and connect it again. Try navigation, music and phone. *Each opens the right thing.*
+- [ ] **13. Shortcuts.** Tap the last icon on the start page and turn on the window between the dials. Unplug the iPhone and connect it again. Try navigation, music and phone. *Each opens the right thing.*
 - [ ] **14. Clock.** In Settings, Driver display choose Clock and date. Set no route. *The clock is there.*
 - [ ] **15. Map.** Start a route on the iPhone. *The map is there within 10 seconds.*
-- [ ] **16. Song.** In Settings, Driver display choose Map and now playing, keep the route running and play music. *The name is shown, covers nothing important and changes with the song.* *The map reaches the dials on both sides, and the turn and arrival cards are not cut off.*
+- [ ] **16. Song.** In Settings, Driver display choose Map and now playing, keep the route running and play music. *The name is shown, covers nothing important and changes with the song within a few seconds.* Skip a few songs quickly too. An empty line is a known fault, an old name that stays is not. *The map reaches the dials on both sides, and the turn and arrival cards are not cut off.*
 - [ ] **17. Map and camera.** With the map between the dials, repeat number 5. *The map comes back.*
 - [ ] **18. End of the route.** End the route. *The clock comes back.*
 
 ## C. Driving
 
-Only when part A is all right and we have answered you. **Turn everything on beforehand. While driving, tap nothing and do not watch what the app does.** A passenger may look. You can think back once you have stopped.
+Only when part A is all right. **Turn everything on beforehand. While driving, tap nothing and do not watch what the app does.** A passenger may look. You can think back once you have stopped.
 
 - [ ] **19. An ordinary drive, at least 20 minutes**, with a route and music. *CarPlay did not freeze.*
 - [ ] **20. Map between the dials.** *It was there all the way and did not flicker.*
 - [ ] **21. Reversing when you park.** *Camera and sensors worked as always.*
 - [ ] **22. The next day.** Open the app after a cold start. *Everything works and your settings are still there.*
 
-## D. Wireless adapter, only if you have one
+## D. Wireless adapter: do not try it
 
-Optional and parked, once part A is all right with the cable. We have not tried this yet.
+> [!CAUTION]
+> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known. The app cannot reliably recognise an adapter beforehand, so it can only warn you.
 
-> **First turn off the window between the dials:** Settings, Driver display, Off. Only then plug in the adapter, and keep the window off until number 28. It could break even the large CarPlay. That is why the navigation, music and phone icons will be grey.
-
-- [ ] **23. CarPlay.** Plug in the adapter instead of the iPhone and open CarPlay. *It is large and nothing is cut off.* If it does not load, check that the window is off and plug the adapter in again.
-- [ ] **24. Camera.** Repeat number 5. *The camera appears at once. Then CarPlay comes back.*
-- [ ] **25. Connecting again.** Unplug the adapter, wait 10 seconds and plug it in. *CarPlay is large again.* Put the exact type of the adapter in the report.
-- [ ] **28. Map.** Only if numbers 23 to 25 worked. On the third page of the trials turn on Map with a wireless adapter too, turn on the window between the dials, plug the adapter in again and start a route. *The map is there and large CarPlay keeps running.* If CarPlay breaks, turn both off and plug the adapter in again.
+Numbers 23 to 25 and 28 are left out for that reason. If you have already used an adapter with this app, write in [Issues](../../../issues/new/choose) which one and what happened.
 
 ## E. Car look, parked, at any time
 
 - [ ] **26. Choosing the model.** In Settings, Car look choose your model. Make the app small with the Home button and open it again. *The same car is on the start page and in the tile.* Try all four backgrounds too.
 - [ ] **27. Own picture.** Optional, chapter 6 of the guide says how. *The picture loads and stays without the stick.*
 
-## F. New in 0.7.2, parked
+## F. New in 0.7.2 and 0.8.0, parked
 
 - [ ] **29. Clock style.** Tap the clock on the start page and try the typefaces, weights, sizes and colours. *The digits are sharp, the clock does not touch the car, and the same look is in the tile and between the dials.* Close the app and open it again. *The style is still there.*
-- [ ] **30. Lower map.** Optional. On the third page of the trials turn on A lower map from the iPhone for the song, connect the iPhone again and repeat number 16. *The whole map is above the song.* If it looks wrong, turn it off and connect again.
-- [ ] **31. Dial icon.** With the window on, tap the last icon on the start page. *It changes between the map and the clock.*
-- [ ] **32. Updating.** Only if an older version was installed and you did not remove it. *Your settings are still there, and the car shows the name SensPlay and the new icon.*
+- [ ] **31. Dial icon.** In Settings, Driver display choose Map and now playing, start a route and play music. On the start page tap the last icon twice. *First the clock, then the map again, with the song under it.*
+- [ ] **32. Updating.** Only if SensPlay 0.7.2 was installed and you did not remove it. *Your settings are still there.*
+- [ ] **33. Themes.** In Settings, Theme and car try all four themes and a few colours. Look at the start page, the settings and the tile in each. *No white areas, no text is cut off, and the change comes at once.* Close the app and open it again. *The theme is still there.*
+- [ ] **34. Icon in the car's menu.** Look at SensPlay in the car's app menu after installing, and again the next day. *The icon with the headlights is there both times.* If it is missing the next day, turn on Put back a missing icon in the car's menu on the third page of the trials, close and open the app, and look again a day later. Tell us either way, it is the thing we most want to know.
+- [ ] **35. Fuel range.** On the page Theme and car turn on Fuel range next to the date. *The number is the same as on the driver display.* Some cars do not send it. Nothing is shown then.
 
 ## Done
 

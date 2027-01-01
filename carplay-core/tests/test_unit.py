@@ -8,6 +8,7 @@ Windows CE, Qt, OpenGL ES and the decoder are stand-ins, from SensusAuto's tests
 its player and the iPhone are stand-ins too, made after what the programs of an IHU 3.2 do; in the stories with _30, those of a 3.0, where a stand-in
 takes the place of core/graph30.c as well (test_graph30.py is for that). So this shows that the program does what it
 should with them, not that the unit behaves like them. Time is made up."""
+import hashlib
 import json
 import os
 import re
@@ -18,11 +19,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 STORIES = ["show", "small", "menu", "jam", "silent", "nothing", "gone", "stale", "other", "closed", "refused", "back", "busy", "leave", "own", "faster", "clock", "swipes", "broken", "early", "again", "tile", "smalltile", "rival", "connecting", "wrongplaces", "show_new", "menu_new", "leave_new", "tile_new", "other_new", "connecting_new", "wrongplaces_new",
-           "map", "mapchip", "mapchipfar", "mapadapter", "mapkeys", "mapslow", "mapother", "map_new", "mapdown", "maptries", "mapback", "mapwrong", "mapdeaf", "songstripfar", "maphold", "mapstep", "mapbusy", "dialhold", "diallook", "diallookkept", "dialold", "dialsong", "dialfirst", "language", "languageunit", "languagenone", "mapfarslow", "mapfarslowkept", "mapfarfew", "maptaken", "share", "shareknown", "shareother", "sharedown", "sharetwice", "early4", "direct", "directother", "directfew", "directstart", "sorting", "reverse", "reverse_call", "reverse_dark", "reverse_short", "reverse_end", "reverse_new", "lateword", "replug", "nextphone", "sametime", "lateend", "lastcall", "swapped", "secondchance", "fullline", "oldtouches", "camerareplug", "camerareplugsoon", "camerareplugafter", "camerareplugmoment", "stopcopy", "mapthreads", "twice", "twice_word", "queuelock"]
+           "map", "mapchip", "mapchipfar", "mapadapter", "mapkeys", "mapslow", "mapother", "map_new", "mapdown", "mapdownkept", "mapfuse", "mapfuseshort", "mapfusedipo", "maptries", "mapback", "mapwrong", "mapdeaf", "songstripfar", "maphold", "mapstep", "mapbusy", "dialhold", "diallook", "diallookkept", "dialold", "dialsong", "dialfirst", "language", "languageunit", "languagenone", "mapfarslow", "mapfarslowkept", "mapfarfew", "maptaken", "share", "shareknown", "shareother", "sharedown", "sharetwice", "early4", "direct", "directother", "directfew", "directstart", "sorting", "reverse", "reverse_call", "reverse_dark", "reverse_short", "reverse_end", "reverse_new", "lateword", "replug", "nextphone", "sametime", "lateend", "lastcall", "swapped", "secondchance", "fullline", "oldtouches", "camerareplug", "camerareplugsoon", "camerareplugafter", "camerareplugmoment", "stopcopy", "mapthreads", "twice", "twice_word", "queuelock"]
 STORIES += [s + unit for s in ("freedgone", "pinch", "pinchpulled", "pinchuntied", "pinchlate", "pinchother", "together", "otherleft") for unit in ("", "_new", "_30")]
-STORIES += ["freed", "freed_30"]
+STORIES += ["freed", "freed_30", "manytimes", "badhandle", "badstate", "badidle", "badbuffers"]
+STORIES += ["ringearly", "ringhalf", "ringhalflater", "mapsame"]
+STORIES += ["shareoff", "shareoffsame", "shareoffnone", "mapoff", "mapchipbad", "mapchipbuffers", "mapchipstops"]
 STORIES += ["ghost", "ghost_new", "ghost_30"]
-STORIES += ["song", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "libdump", "libdumpnone", "artdump", "artdumpnone", "maplow", "dialface", "dialfacekept", "dialfacebad", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
+STORIES += ["song", "songnext", "songmoved", "songnone", "songfalse", "songtwo", "songnocode", "songwrong", "songthe", "songstrip", "songdial", "songdump", "songdumpless", "libdump", "libdumpnone", "devpart", "devpartkept", "theme", "themekept", "themebad", "dialswap", "dialswapold", "rangeline", "rangelinekept", "menuicon", "menuiconfill", "menuiconkept", "artdump", "artdumpnone", "maplow", "dialface", "dialfacekept", "dialfacebad", "mapfar", "mapfarkept", "mapfarthrough", "mapfar30_30", "mapshows", "mapshowslater", "mapshown", "sizekept", "sizekeptnext", "sizekept30_30", "wheel", "wheelless", "songwordless", "bootswitch", "bootnot", "bootbad", "songother_new"]
 STORIES += ["starterprobe", "starterprobeless", "starteroff", "starterfirst", "starterdead", "starterbad", "starterbadwell", "starterbadfour", "starterstick", "startersticklate", "startercamera", "startercall", "starternodipo", "starterother_new", "starterhand", "starteropen", "starterupdate"]      # V60 0.6
 STORIES += ["owncar", "owncarkept", "owncarcrash", "owncarlost", "carvalues", "carkept", "carother", "carboth", "carodd", "carmissing", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "logstick", "logstickfull", "logstickcrash", "logstickphone", "hole", "dock", "dockstill", "dockless", "dockmixless", "firststart", "firstbad", "maphome", "homequick", "homequick_new", "camerahold", "camerastays", "camerablips", "otherservice", "parkwindows", "dial", "dialguide", "dialoff", "dialalone", "openapp", "secondword", "crash", "crash_30", "ringlater", "mapend", "mapcamera", "mapcamerakey", "mapsilent", "mapreturn", "cameramap", "camerapages", "unitends", "unitendscovered", "unitendstile", "unitendscamera"]
 STORIES += [s + "_30" for s in ("older", "map", "mapthreads", "mapother", "mapdown", "maptries", "mapback", "mapwrong", "mapdeaf", "mapslow", "maptaken", "mapover", "mapforced", "mapnospare", "mapneeds", "mapdriver", "plane", "small", "menu", "jam", "playerless", "lateend", "silent", "nothing", "gone", "stale", "other", "wrongplaces", "closed", "refused", "back", "busy", "leave", "own", "faster", "clock", "swipes", "broken", "early", "again",
@@ -233,23 +236,30 @@ running, free_mb = ["nk.exe", "QtArbiter.exe", "DiPO.exe", EXE], 2000
 owned = []                                                                   # names that other programs have
 SHARED_LOGS = "\\HDD3\\homebrew\\logs\\" + EXE[:-4]                         # ihu/applog.h
 MENU = int(os.environ.get("MENU_WORD", "0x1E0000"), 0)   # the first word of the menu's calls: iPlayView (de3eba9) has it that the upper half is the number of the service, and only the lower one that of the function; 0 is what was taken for it before
-MAY_WRITE = re.compile(re.escape(HOME) + r"data|" + re.escape(HOME) + r"app\\ManifestFile\.ini$|^\\UH\d\\CarPlayV60-zaznam\\(dipo-[0-9a-f]{8}\.(bin|txt)|(dipoclient|obal|sdilena)-[0-9a-f]{8}\.bin)$|^\\UH\d\\CarPlayV60-zaznam(\\(view-\d+\.log|restart-\d{14}_R-(HL\.TXT|Exception\.log|Error\.log|SER_MSG\.LOG)))?$|^\\HDD3\\homebrew(\\logs(\\%s(\\view(\.\d)?\.log)?)?)?$" % EXE[:-4], re.I)
+MAY_WRITE = re.compile(r"^\\SD\\Qt\\(APPICON|OTAICON)(\\%s001\.png)?$|" % APP_ID + re.escape(HOME) + r"data|" + re.escape(HOME) + r"app\\ManifestFile\.ini$|^\\UH\d\\CarPlayV60-zaznam\\(dipo-[0-9a-f]{8}\.(bin|txt)|(dipoclient|obal|sdilena)-[0-9a-f]{8}\.bin)$|^\\UH\d\\CarPlayV60-zaznam(\\(view-\d+\.log|restart-\d{14}_R-(HL\.TXT|Exception\.log|Error\.log|SER_MSG\.LOG)))?$|^\\HDD3\\homebrew(\\logs(\\%s(\\view(\.\d)?\.log)?)?)?$" % EXE[:-4], re.I)
 
 
 class Share:
     """memory that the graphics read too, and what they make of it: each dot of a texture is four bytes of it"""
     AT, STEP, SIZE = 0x94000000, 0x200000, 0x800000
     high, uniform, two_bytes = {}, {}, False
-    pieces, images, textures, order, frame, last, seen, rows, failed = {}, {}, {}, "", 0, 0, [], [], []
+    pieces, images, textures, order, frame, last, seen, rows, failed, asked, beside = {}, {}, {}, "", 0, 0, [], [], [], [], []
 
+    def off(i, rows): return 0xA00 if i >= 2 and STORY in ("shareoff", "shareoffsame", "shareoffnone") else 0      # as in a car: the third and all after it do not begin with a page
+    def begins(i): return Share.AT + i * Share.STEP + Share.off(i, 0)
     def make():
-        w, h, about = arg(0), arg(1), arg(2); assert (w, h) == (192, 1344), (w, h)
-        i = next(i for i in range(4) if i not in Share.pieces); Share.pieces[i] = 1
-        at = Share.AT + i * Share.STEP; w32(about, w, h, 0, at, at, 0x41BF7384); return 0x7B000010 + i
+        w, h, about = arg(0), arg(1), arg(2); i = next(i for i in range(4) if i not in Share.pieces); assert (w, h) == (192, 1344) or Share.off(i, h) and (w, h) == (192, 1350), (w, h)
+        Share.asked.append(h)
+        if h > 1344 and STORY == "shareoffnone": return 0
+        if h > 1344 and STORY == "shareoffsame": Share.off = lambda i, rows: 0      # the larger one has room elsewhere, and begins with a page
+        Share.pieces[i] = h; at = Share.begins(i); uc.mem_write(Share.AT + i * Share.STEP, b"\x5A" * Share.STEP); w32(about, w, h, 0, at, at, 0x41BF7384); return 0x7B000010 + i
+    def end(i):
+        h, at, whole = Share.pieces.pop(i), Share.begins(i), bytes(uc.mem_read(Share.AT + i * Share.STEP, Share.STEP)); at -= Share.AT + i * Share.STEP
+        if whole[:at].strip(b"\x5A") or whole[at + h * 768:].strip(b"\x5A"): Share.beside.append(i)      # written outside of what was given
     def image():
         assert (arg(1), arg(2)) == (0, 0x30B0); w, h, kind, at = struct.unpack("<4I", uc.mem_read(arg(3), 16)); assert w == 192 and not at & 15; Share.high[at] = h; Share.two_bytes = kind != 2; Share.images[at + 1] = at; return at + 1
     def written(at):                                     # not one that is on the screen or was until just now
-        if (at - Share.AT) % Share.STEP == 0 and at in Share.seen[-2:]: Share.failed.append(at)
+        if at in Share.images.values() and at in Share.seen[-2:]: Share.failed.append(at)
     def read(w, h):
         """what the program for shared pictures makes of the texture, dot by dot"""
         a = Share.textures[Share.last]; all_ = bytes(uc.mem_read(a, 768 * Share.high[a])); top, end = Share.high[a] * 2 // 3, round(Share.uniform[2][1]); up = end - round(end * Share.uniform[1][1]); assert Share.uniform[3] == (top, Share.high[a]); m = lambda x, y: all_[y * 768 + x]
@@ -277,6 +287,7 @@ class Held:
 
 
 class Decoder:
+    opened, inits, deinits, bad = 0, 0, 0, ""
     comp, cb, state, ports, buffers, inputs, free_out, given, made, freed, delay, deaf, ready = 0, 0, 1, {}, {0: [], 1: []}, [], [], [], 0, 0, 0, False, 0
     use, open_ = "", 0
     dock = None                                                               # V60: rows 758 to 855 of each picture, see dock_picture()
@@ -300,6 +311,8 @@ class Vehicle:
         elif "AvgFuel" in n: return Vehicle.average
         elif "CurrentFuel" in n: return Vehicle.recent
         return 0
+
+
 
 
 def arg(i): return uc.reg_read(R[i]) if i < 4 else u32(uc.reg_read(UC_ARM_REG_SP) + 4 * (i - 4))
@@ -340,7 +353,8 @@ def on_call(_uc, at, _size, _):
     elif n == "ReadProcessMemory": work["looks"] += 1
     elif n == "WriteFile": work["log"] += arg(2)
     if n.startswith("omx."): dec = Decoder; assert dec.use and dec.comp == arg(0)
-    elif n == "OMX_Deinit": assert not Decoder.use
+    elif n == "OMX_Deinit": assert not Decoder.use; Decoder.deinits += 1
+    elif n == "OMX_Init": Decoder.inits += 1
     if n == "EnterCriticalSection":
         o = locks.get(arg(0))
         assert o is None or o[0] is current, "%s waits for a lock that %s holds while it sleeps" % (current.name, o[0].name)
@@ -394,8 +408,10 @@ def on_call(_uc, at, _size, _):
         if name == "DTD1:": assert OLD and STORY[:3] == "map"; uc.reg_write(R[0], handle(name)); return
         p = changes(name) if w else real(name)
         try:
+            if w and how == 1 and os.path.exists(p): raise FileExistsError      # CREATE_NEW never opens a file that is there
             r = handle(open(p, "rb" if not w else "r+b" if how == 3 or how == 4 and os.path.exists(p) else "w+b"))
-        except OSError: r, last_error = 0xFFFFFFFF, 2
+        except FileExistsError: r, last_error = 0xFFFFFFFF, 80
+        except OSError: r, last_error = 0xFFFFFFFF, 3 if not os.path.isdir(os.path.dirname(p)) else 2
     elif n == "ReadFile": d = files[arg(0)].read(arg(2)); uc.mem_write(arg(1), d); w32(arg(3), len(d)); r = 1
     elif n == "WriteFile":
         text = bytes(uc.mem_read(arg(1), arg(2))); files[arg(0)].write(text); w32(arg(3), arg(2)); r = 1
@@ -462,7 +478,7 @@ def on_call(_uc, at, _size, _):
     elif n == "ReadProcessMemory":
         a, size = arg(1), arg(3); Car.copied.append(size)
         if arg(0) == 0x42 and n == "ReadProcessMemory":              # the program itself: is that memory there?
-            try: uc.mem_write(arg(2), bytes(uc.mem_read(arg(1), arg(3)))); r = 1
+            try: uc.mem_write(arg(2), bytes(uc.mem_read(arg(1), arg(3)))); arg(4) and w32(arg(4), arg(3)); r = 1
             except UcError: r = 0
             uc.reg_write(R[0], r); return
         assert files[arg(0)] == "DiPO.exe"
@@ -497,14 +513,18 @@ def on_call(_uc, at, _size, _):
         r = Dim.CALLS[n]()
         if r is None: return
     # the decoder
-    elif n == "OMX_FreeHandle": dec = Decoder; assert dec.comp == arg(0); assert not any(dec.buffers.values()); dec.freed += 1; dec.use = ""
+    elif n == "OMX_FreeHandle": dec = Decoder; assert dec.comp == arg(0); assert not any(dec.buffers.values()); dec.freed += 1; dec.use = ""; spare.setdefault(sizes.pop(dec.comp), []).append(dec.comp)
+    elif n == "OMX_GetHandle" and Decoder.bad == "handle": r = 0x80001000
     elif n == "OMX_GetHandle":
+        Decoder.opened += 1
         assert cstr(arg(1)) == "OMX.RENESAS.VIDEO.DECODER.H264"
         dec = Decoder; assert not dec.use; dec.use = "used"
-        c = dec.comp = alloc(0x80); dec.cb = arg(3); dec.state = 1; dec.sorts = 1; dec.kept = None; dec.inputs = []; dec.free_out = []; dec.buffers = {0: [], 1: []}
+        c = dec.comp = alloc(0x80); dec.cb = arg(3); dec.state = 1; dec.broken_ = False; dec.sorts = 1; dec.kept = None; dec.inputs = []; dec.free_out = []; dec.buffers = {0: [], 1: []}
         dec.ports = {0: [0x60, 0, 0, 0, 4, 2, 0x80000] + [0] * 17, 1: [0x60, 0, 1, 1, 6, 4, 1 << 20] + [0] * 17}
         for off, f in ((0x14, "omx.command"), (0x18, "omx.get"), (0x1C, "omx.set"), (0x38, "omx.allocate"), (0x3C, "omx.free"), (0x40, "omx.empty"), (0x44, "omx.fill")): w32(c + off, stub(f))
         w32(arg(0), c)
+    elif n == "omx.command" and dec.broken_: r = 0x8000100A
+    elif n == "omx.command" and arg(2) == 2 and dec.state == 3 and dec.bad == "idle": pass      # it takes the command and never gets there
     elif n == "omx.command": omx_state(dec, arg(2)) if arg(2) != 2 or dec.state == 3 else setattr(dec, "want_idle", True)
     elif n in ("omx.get", "omx.set"):
         what, a = arg(1), arg(2)
@@ -521,13 +541,17 @@ def on_call(_uc, at, _size, _):
             if STORY == "sorting": r = 0x80001019
             elif n == "omx.get": w32(a + 12, 1)
             else: dec.sorts = u32(a + 12)
+    elif n == "omx.allocate" and dec.bad == "buffers" and len(dec.buffers[1]) == 3: r = 0x80001000
     elif n == "omx.allocate":
         b = alloc(0x4C); w32(b, 0x4C, 0, alloc(arg(4)), arg(4)); w32(arg(1), b); dec.buffers[arg(2)].append(b)
         if sum(len(x) for x in dec.buffers.values()) == dec.ports[0][4] + dec.ports[1][4]: omx_state(dec, 2)
-    elif n == "omx.free": assert dec.state == 1; b = arg(2); assert u32(b + 8) not in Share.images.values(), "a buffer goes while the graphics have it"; dec.buffers[arg(1)].remove(b); Held.gone |= u32(b + 8) <= Held.at < u32(b + 8) + sizes[u32(b + 8)]; [spare.setdefault(sizes.pop(x), []).append(x) for x in (u32(b + 8), b)]
+    elif n == "omx.free": assert dec.state == 1 or dec.broken_ or dec.bad == "idle"; b = arg(2); assert u32(b + 8) not in Share.images.values(), "a buffer goes while the graphics have it"; dec.buffers[arg(1)].remove(b); Held.gone |= u32(b + 8) <= Held.at < u32(b + 8) + sizes[u32(b + 8)]; [spare.setdefault(sizes.pop(x), []).append(x) for x in (u32(b + 8), b)]
     elif n == "omx.fill":
         assert arg(1) not in dec.free_out; dec.free_out.append(arg(1))
         if u32(arg(1) + 8) in Share.seen[-2:]: Share.failed.append(u32(arg(1) + 8))
+    elif n == "omx.empty" and (dec.broken_ or dec.bad == "state" and len(dec.given) % 200 == 199):
+        r = 0x8000100A
+        if not dec.broken_: dec.broken_ = True; pending.append((u32(dec.cb), (dec.comp, 0, 1, 0x8000100A, 0, 0)))
     elif n == "omx.empty": b = arg(1); assert dec.state == 3; dec.inputs.append((bytes(uc.mem_read(u32(b + 8), u32(b + 0x10))), b)); assert u32(b + 0x40) == 0x10
     # Qt
     elif n == "?fromWCharArray@QString@@SA?AV1@PBGH@Z": t = wstr(arg(1), arg(2)); a = alloc(2 * len(t) + 2); wput(a, t); w32(arg(0), a); r = arg(0)
@@ -889,6 +913,7 @@ class Car:
         if two[1][4] == 0x27 and two[1][4:4 + len(settings(748, 480)[0])] != settings(748, 480)[0]: c.player = "failed"; return
         c.play()
 
+    late = 0
     def write(*records):
         """as DipoClient.dll writes the ring"""
         c, h = Car, Car.DATA
@@ -901,7 +926,9 @@ class Car:
             w32(h + 24 + at, len(r)); at += 4; w32(h + 4, at)
             pad, part = -len(r) % 4, c.RING - at
             w32(h + 12, u32(h + 12) + 4 + len(r) + pad)
-            uc.mem_write(h + 24 + at, r[:part]); uc.mem_write(h + 24, r[part:])
+            def data(at=at, r=r, part=part): uc.mem_write(h + 24 + at, r[:part]); uc.mem_write(h + 24, r[part:])
+            if c.late: soon_done.append((now + c.late, data))               # a writer that is not the one we know
+            else: data()
             w32(h + 4, at + len(r) + pad if len(r) <= part else len(r) + pad - part)
         c.signal()
         return 0
@@ -953,7 +980,7 @@ class Dim:
     REG, reg, version = lambda layer, part: 0x197 + (layer - 1) * 22 + part, {}, True      # a 3.0's display is reached through its driver, which has a number for each register
     QUEUE, REQUESTS = LIB + 0xAE000, LIB + 0xAE100
     queued, in_queue, refs = [], False, 0                                         # a 3.0's: what waits in the library's queue; that one is at work
-    led, pieces, order = [], 0, 0
+    led, pieces, order, PIECE_OFF, off = [], 0, 0, 0xA00 if STORY == "mapoff" else 0, None
 
     def may_write(a, size): return a >= Dim.ROOM or (a, size) in ((Dim.SERVER + 0x1C, 4), (Dim.SERVER + 0x24, 4))
     def begin():
@@ -1197,13 +1224,13 @@ class Dim:
         return 1
     def piece():
         if arg(0) == 192: return Share.make()
-        Dim.pieces += 1; assert arg(0) == 640 and arg(1) * 2560 >= 2 * 1228800 + 16; return 0x7B000000
+        Dim.pieces += 1; assert arg(0) == 640 and arg(1) * 2560 >= 2 * 1228800 + 16; Dim.off = (Dim.PIECE_OFF, arg(1) * 2560); return 0x7B000000
     def piece_end():
         if arg(0) == 0x7B000000: Dim.pieces -= 1
-        else: del Share.pieces[arg(0) - 0x7B000010]; assert not Share.images or STORY != "leave"
+        else: Share.end(arg(0) - 0x7B000010); assert not Share.images or STORY != "leave"
         return 0
     CALLS = {"DeviceIoControl": driver, "accept": accept, "select": select, "recv": recv, "closesocket": closesocket, "ioctlsocket": lambda: 0, "VirtualAllocEx": allocate, "FlushInstructionCache": lambda: 1, "LoadKernelLibrary": lambda: handle("memory"),
-             "KernelLibIoControl": kernel, "NGFX_CreatePixmapSurface": piece, "NGFX_DeletePixmapSurface": piece_end, "?GetCurrent3DRenderAddress@NSurface@@QAAKXZ": lambda: Dim.PIECE if arg(0) == 0x7B000000 else Share.AT + (arg(0) - 0x7B000010) * Share.STEP}
+             "KernelLibIoControl": kernel, "NGFX_CreatePixmapSurface": piece, "NGFX_DeletePixmapSurface": piece_end, "?GetCurrent3DRenderAddress@NSurface@@QAAKXZ": lambda: Dim.PIECE + Dim.PIECE_OFF if arg(0) == 0x7B000000 else Share.begins(arg(0) - 0x7B000010)}
 
 
 Dim.CALLS = {k: getattr(v, "__func__", v) for k, v in Dim.CALLS.items()}
@@ -2419,6 +2446,49 @@ def map():
     check("CarPlay goes on", props["live"] == 2)
 
 
+
+def resources():
+    """everything that one connection could leave behind"""
+    heap = sum(sizes.values())
+    kinds = {}
+    for f in files.values(): k = f if isinstance(f, str) else "file"; kinds[k] = kinds.get(k, 0) + 1
+    return dict(heap=heap, blocks=len(sizes), handles=len(files), threads=len(threads), images=len(Share.images), textures=len(Share.textures), pieces=Dim.pieces, room=Dim.room_at, omx=int(bool(Decoder.use)), timers=len(timers), kinds=kinds)
+
+
+def manytimes():
+    """the iPhone is unplugged and plugged in ten times in one drive, each time at another moment: nothing adds up. After the first few the graphics read the decoder's own buffers, which takes a few things once"""
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000); advance(1500); first = None; seen = []; TIMES = 10
+    for i in range(TIMES):
+        Dim.alive = i % 3 == 1; Car.unplug()
+        if not Dim.alive: Dim.sent = []
+        advance((40, 300, 1500, 5000)[i % 4]); Dim.alive = False; Dim.closed = False
+        Dim.server(); advance(200); Dim.connect(); Car.connect()
+        if i % 5 == 4: advance(700); Dim.alive = False; Car.unplug(); advance(900); Dim.closed = False; Dim.server(); advance(200); Dim.connect(); Car.connect()      # pulled again before its picture came
+        press(2, 1)
+        ok = until(lambda: props["live"] == 2 and props["dim"] == 5, 12000)
+        if not ok: check("connection %d has both pictures" % (i + 2), False, (props["live"], props["dim"], the_log()[-1500:])); break
+        advance(1500 + 130 * i); r = resources(); seen.append(r)
+        if i == 5: first = r
+    check("both pictures after each of them", len(seen) == TIMES); check("nothing adds up", all(seen[-1][k] <= first[k] for k in ("blocks", "handles", "threads", "images", "textures", "pieces", "room")), (first, seen[-1]))
+    check("as many decoders were closed as opened, but the one that runs", Decoder.opened == Decoder.freed + 1 and Decoder.inits == Decoder.deinits + 1, (Decoder.opened, Decoder.freed, Decoder.inits, Decoder.deinits))
+
+
+def after_bad(how):
+    """the decoder fails while one connection lasts: the next has a picture again, and the library is cleared away as often as it was begun"""
+    connected(); live(); advance(1500)
+    Decoder.bad = how; Car.unplug(); advance(1000); Car.connect(); press(2, 1); advance(9000)
+    Decoder.bad = ""
+    for i in range(4):
+        Car.unplug(); advance(1500); Car.connect(); press(2, 1)
+        if until(lambda: props["live"] == 2, 9000): break
+    check("%s: a later connection has a picture again (number %d)" % (how, i + 1), props["live"] == 2, (props, the_log()[-2500:]))
+    check("and nothing of the bad one is left", Decoder.opened == Decoder.freed + 1 and Decoder.inits == Decoder.deinits + 1, (Decoder.opened, Decoder.freed, Decoder.inits, Decoder.deinits))
+def badhandle(): after_bad("handle")
+def badstate(): after_bad("state")
+def badidle(): after_bad("idle")
+def badbuffers(): after_bad("buffers")
+
+
 def mapthreads():
     """the map is turned off and on: its threads leave nothing behind"""
     def turn(on): press(4, on); check("the map is " + ("on" if on else "off"), until(lambda: props["dim"] == (5 if on else 0), 4000), props); advance(600)
@@ -2467,6 +2537,27 @@ def mapchip():
     Dim.server(); advance(200); Dim.connect(); Car.connect(); check("the next connection has the map again", until(lambda: props["dim"] == 5, 6000), props)
 
 
+def mapchipbad(how="handle"):
+    """the video chip is wanted for the map and cannot be had: the processor decodes it, in the same connection, and the choice is kept"""
+    Decoder.bad = how; map_on(30, way=1, pictures=100); advance(1200)
+    check("the map is there all the same, from the processor", until(lambda: props["dim"] == 5, 6000) and "decoding on the processor" in the_log() and not Decoder.use and Decoder.inits == Decoder.deinits, (props, Decoder.use, Decoder.inits, Decoder.deinits, the_log()[-1500:]))
+    until(lambda: Dim.given == 100, 9000); advance(400); check("and whole", look_at(99) < 4, look_at(99))
+    check("the choice stays for the next start", os.path.exists(real(HOME + "data\\map-chip")) and now_is("dimChip") == (1,), props)
+    Decoder.bad = ""; Dim.alive = False; Car.unplug(); advance(1000); Dim.server(); advance(200); Dim.connect(); Car.connect()
+    check("the next connection has the map too, and the chip is left alone", until(lambda: props["dim"] == 5, 6000) and not Decoder.use, (props, Decoder.use))
+
+
+def mapchipbuffers(): mapchipbad("buffers")
+
+
+def mapchipstops():
+    """the video chip stops in the middle, again and again"""
+    map_on(30, way=1); advance(1200); check("decoded by the video chip", until(lambda: props["dim"] == 5, 4000) and Decoder.use == "used", props)
+    Decoder.bad = "state"; check("after the second time the processor takes over", until(lambda: "decoding on the processor" in the_log(), 60000), the_log()[-1500:])
+    check("the map comes back", until(lambda: props["dim"] == 5, 9000), (props, the_log()[-1500:])); n = len(Dim.led); advance(3000)
+    check("and goes on, with the chip let go", props["dim"] == 5 and len(Dim.led) - n >= 80 and not Decoder.use and Decoder.opened == Decoder.freed and Decoder.inits == Decoder.deinits, (props, len(Dim.led) - n, Decoder.opened, Decoder.freed))
+
+
 def mapkeys():
     map_on(30, paired=0, pictures=20); advance(2500)
     check("an iPhone with the older kind of key", props["dim"] == 5 and look_at(19) < 4, (props, look_at(19)))
@@ -2492,9 +2583,39 @@ def mapother():
     check("another DipoClient.dll is not touched", now_is("dim") == (-3,) and Dim.room_at == Dim.ROOM and u32(Dim.SERVER + 0x1C) == Dim.LIB + Dim.at["copy"], props)
 
 
+def marks_left(*names): return sorted(f for f in os.listdir(real(HOME + "data")) if f in (names or ("map-try", "map-try-2", "map-down", "pinch-down", "dim-60", "dim-30", "two-fingers")))
+
+
 def mapdown():
-    [put(HOME + "data\\" + f) for f in ("dim-60", "map-try", "map-try-2")]; Dim.begin(); start(); place(4); Dim.server(); advance(1500)
-    check("the unit went down twice as the iPhone connected: the map is left off", now_is("dim") == (-1,) and Dim.room_at == Dim.ROOM and not os.path.exists(real(HOME + "data\\dim-60")), props)
+    [put(HOME + "data\\" + f) for f in ("dim-60", "two-fingers", "map-try")]; Dim.begin(); start(); place(4); Dim.server(); advance(1500)
+    check("the last run was cut short once as the iPhone connected: nothing goes into DiPO.exe", now_is("dim", "pinch") == (-6, -3) and Dim.room_at == Dim.ROOM and u32(Dim.SERVER + 0x1C) == Dim.LIB + Dim.at["copy"], props)
+    check("that is remembered", marks_left() == ["map-down", "pinch-down"], marks_left())
+    press(4, 60); advance(1500); check("chosen anew it is tried again", props["dim"] > 0 and Dim.room_at > Dim.ROOM and marks_left("map-down", "dim-60") == ["dim-60"], (props, marks_left()))
+
+
+def mapdownkept():
+    """a start later: still off, and it still says why"""
+    [put(HOME + "data\\" + f) for f in ("map-down", "pinch-down")]; Dim.begin(); start(); place(4); Dim.server(); advance(1500)
+    check("still off, and why", now_is("dim", "pinch") == (-6, -3) and Dim.room_at == Dim.ROOM and marks_left() == ["map-down", "pinch-down"], (props, marks_left()))
+
+
+def mapfuse():
+    """the mark that the next start goes by: there while the iPhone connects, and for 20 s after"""
+    map_on(60); advance(1200); check("there as the iPhone connects", "map-try" in marks_left(), marks_left())
+    live(); until(lambda: props["dim"] == 5, 3000); advance(10000); check("and still ten seconds later", "map-try" in marks_left(), marks_left())
+    advance(13000); check("gone once all has been well for a while", "map-try" not in marks_left() and props["dim"] == 5, (marks_left(), props))
+
+
+def mapfuseshort():
+    """an iPhone that is unplugged again at once, and then the car is left: no fault, so nothing is to be off the next time"""
+    map_on(60); advance(1500); Dim.alive = False; Car.unplug(); advance(1000); check("unplugged soon: the mark is there for now", "map-try" in marks_left(), marks_left())
+    advance(22000); check("and goes, without an iPhone too", "map-try" not in marks_left() and props["dim"] > 0, (marks_left(), props))
+
+
+def mapfusedipo():
+    """DiPO.exe alone ends just then"""
+    map_on(60); advance(1500); Car.lives = False; running.remove("DiPO.exe"); advance(1000)
+    check("off at once, and it says why", props["dim"] == -6 and marks_left() == ["map-down"], (props, marks_left()))
 
 
 def lose():
@@ -2623,6 +2744,37 @@ def shareknown():
     put(HOME + "data\\share-good"); connected(first_size=False); live((10, 56 + 188, 748, 480)); advance(1000)
     check("known to be good: used from the first moment, with red and blue as these graphics have them, for the small picture too", drawn["shared"] and len(drawn.get("into", [])) < 9 and "order 1" in the_log() and good_rows(), re.findall(r".*\[shared\].*", the_log()))
     advance(2000); check("no trying out in turn", "finished" not in drawn and marks() == ["share-good"] and not Share.failed, (drawn, marks()))
+
+
+def shareoff():
+    """seen in a car (0.7.2): the unit's library gives memory that does not begin with a page, and the same again at each try"""
+    put(HOME + "data\\share-good"); connected(); live(); advance(6000); lines = re.findall(r".*\[(?:shared|screen)\].*", the_log())
+    check("a larger piece is asked for, and used from its first whole page on", drawn["shared"] and "cannot be used" not in the_log() and Share.asked == [1344, 1344, 1344, 1350, 1344, 1350] and all(not a & 4095 for a in Share.images.values() if a >= Share.AT), (Share.asked, lines))
+    check("every picture is whole, the decoder's own buffers come after that, and nothing is written that may still be read", good_rows() and not Share.failed and "read as they should be, used from now on" in the_log() and Share.seen[-1] < Share.AT, (Share.failed[:5], lines))
+    place(3); advance(1500); place(2); advance(1500); place(4); check("back again", until(lambda: props["live"] == 2, 6000) and (advance(2500), good_rows())[1], props)
+    end_it(); check("the app ends: all of it goes back to the unit, and nothing was written beside it", not Share.pieces and not Share.images and not Share.beside and "exit 0" in the_log(), (Share.pieces, Share.images, Share.beside))
+
+
+def shareoffsame():
+    """the larger piece begins with a page"""
+    put(HOME + "data\\share-good"); connected(); live(); advance(6000)
+    check("it is used from its beginning", drawn["shared"] and Share.asked == [1344, 1344, 1344, 1350, 1344] and good_rows() and not Share.failed, (Share.asked, re.findall(r".*\[(?:shared|screen)\].*", the_log())))
+    end_it(); check("all goes back", not Share.pieces and not Share.images and not Share.beside, (Share.pieces, Share.images, Share.beside))
+
+
+def shareoffnone():
+    """there is no larger piece"""
+    connected(); live(); advance(16000)
+    check("the other way, as ever, and nothing is kept", not drawn["shared"] and not Share.seen and not Share.pieces and not Share.beside and "no memory for picture 2" in the_log() and drawn["n"] > 800, (Share.pieces, Share.asked, re.findall(r".*\[shared\].*", the_log())))
+
+
+def mapoff():
+    """the map's memory does not begin with a page either (0.3.1, in a car: the map went to another layer's then)"""
+    first = Dim.PIECE + 0x1000; Dim.begin(); uc.mem_write(Dim.PIECE, b"\x5A" * 0x300000); start(); place(4); advance(300); Dim.server(); advance(500); press(4, 60); advance(600); Dim.connect(pictures=100); Car.connect()
+    check("the map is there, from the first whole page on", until(lambda: props["dim"] == 5 and Dim.shown() in (first, first + 0x12C000), 5000) and Dim.pieces == 1, (props, hex(Dim.shown()), re.findall(r".*\[screen\].*", the_log())))
+    until(lambda: Dim.given == 100, 9000); advance(400); check("the last picture is on show, whole", look_at(99) < 4, look_at(99))
+    press(4, 0); advance(500); around = bytes(uc.mem_read(Dim.PIECE, 0x300000)); end = 0xA00 + Dim.off[1]
+    check("off: all is given back, and nothing was written beside it", Dim.untouched() and Dim.pieces == 0 and not around[:0xA00].strip(b"\x5A") and not around[end:].strip(b"\x5A"), (hex(Dim.shown()), Dim.pieces))
 
 
 def shareother():
@@ -3146,7 +3298,7 @@ def camerahomeunplug():
 
 
 def early4():
-    put(HOME + "data\\dim-60"); put(HOME + "data\\dim-chip"); put(HOME + "data\\map-try"); Dim.begin(); start(); place(3); press(2, 1); advance(500); Dim.server(); advance(500)
+    put(HOME + "data\\dim-60"); put(HOME + "data\\dim-chip"); Dim.begin(); start(); place(3); press(2, 1); advance(500); Dim.server(); advance(500)
     Car.connect(); soon_done.clear(); Car.hum(); Car.put(Car.SESSION, 3); Dim.connect(); advance(400); Car.put(Car.SESSION, 4); Car.first_word(); then = now
     until(lambda: 3 in Car.says, 4000); check("an iPhone that has just connected is asked a second later: at once, the unit's own CarPlay page came", 950 <= now - then <= 1200, now - then)
     check("the choice of the video chip from 0.3.0 does not count any more", until(lambda: props["dim"] == 5, 5000) and "decoding on the processor" in the_log(), props)
@@ -3161,10 +3313,10 @@ def fuel():
 
 def ranged(): return ([int(x) for x in re.findall(r"state -?\d+, range (-?\d+),", the_log())] or [None])[-1]
 def carvalues():
-    Vehicle.begin(); start(); check("nothing is asked before the page wants it", not Vehicle.calls and now_is("carState") == (0,) and "range" not in props, props)
+    Vehicle.begin(); start(); check("nothing is asked before the page wants it", not Vehicle.calls and now_is("carState") == (0,) and props.get("range", -1) == -1, props)
     place(3); press(13, 1); advance(1500); check("nor while the car drives in on the page", not Vehicle.calls)
     advance(4000); check("each source stood under its mark at its first call, and none is left", Vehicle.marked == [True] * 2 and not [f for f in os.listdir(real(HOME + "data")) if f.startswith("asking")], (Vehicle.marked, os.listdir(real(HOME + "data"))))
-    check("the values are there", now_is("carState", "tyre0", "tyre1", "tyre2", "tyre3") == (1, 2400, 2400, 2350, 2400), props); check("the range and the fuel use are in the log alone", fuel() == (202, 185) and "range" not in props and "average" not in props and "recent" not in props, (fuel(), props))
+    check("the values are there", now_is("carState", "tyre0", "tyre1", "tyre2", "tyre3") == (1, 2400, 2400, 2350, 2400), props); check("the fuel use is in the log alone; the range goes to the page too (0.8.0: it shows it only if the driver has turned that on)", fuel() == (202, 185) and props.get("range") == 90 and "average" not in props and "recent" not in props, (fuel(), props))
     check("the log has them in plain words", "state 1, range 90, average 202, last km 185 (tenths of a litre), tyres 2400 2400 2350 2400" in the_log(), the_log()[-600:])
     Vehicle.live[9] = 0; advance(3500); check("a range of 0 is one", ranged() == 0); Vehicle.live[9] = -5; advance(3500); check("nonsense is not", ranged() == -1); Vehicle.live[3:6] = [4, 2, 2]; Vehicle.live[9] = 70; advance(3500); check("nor what the car has not filled in", ranged() == -1)
     Vehicle.live[3:6] = [0, 0, 0]; Vehicle.average = Vehicle.recent = 0; Vehicle.tyres[:] = [0, 255, 161, 72]; advance(3500); check("tyres and fuel that are none", ranged() == 70 and now_is("tyre0", "tyre1", "tyre2", "tyre3") == (-1, -1, -1, 1800) and fuel() == (-1, -1), (fuel(), props))
@@ -3309,7 +3461,7 @@ def logstickcrash():
     before = {f: open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(real("\\HDD6")) for f in fs}
     start(); place(3); press(15, 0); advance(4000); to = real("\\UH1\\CarPlayV60-zaznam"); got = sorted(f for f in os.listdir(to) if f.startswith("restart"))
     check("0.7.0: as installed they do not go along: the app's own log alone", not got and sorted(os.listdir(to)) == ["view-0001.log"] and props["logFull"] == 0 and "own notes of its restarts" not in the_log(), sorted(os.listdir(to)))
-    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] SensPlay 0.7.2: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
+    check("and a line at the log's start and with the saving says what is chosen", the_log().count("[view] SensPlay 0.8.0: DiPO.exe ") == 2 and "more in the log 0" in the_log(), [x for x in the_log().splitlines() if "[view] CarPlay" in x])
     press(47, 1); advance(200); check("asked for: kept", props["logFull"] == 1 and open(real(HOME + "data\\set-more"), "rb").read() == b"\1", props); press(15, 0); advance(300); until(lambda: props["logSaid"] != 1, 12000); advance(500); got = sorted(f for f in os.listdir(to) if f.startswith("restart")); days = ("20261229080000", "20261230180000", "20261230190000", "20261230193300")
     check("said to be saved", props["logSaid"] == 2, props["logSaid"])
     check("the four newest, though the numbers have gone round, and only what says what failed", got == sorted(["restart-%s_R-%s" % (d, f) for d in days for f in ("HL.TXT", "Exception.log")] + ["restart-20261230193300_R-Error.log"]), got)
@@ -3693,6 +3845,142 @@ def dialfacekept():
     check("as it was chosen", now_is("clockMid", "clockDim", "clockPlace") == (styled(2, 4, 0, 1), styled(4, 0, 2, 4), 1) and until(lambda: Dim.on_ours() and dial_shown(*WHEN, face=styled(4, 0, 2, 4)) < 10, 3000), (props, dial_shown(*WHEN, face=styled(4, 0, 2, 4))))
 
 
+def devpart():
+    """0.8.0: the part for developers. Hidden as the app comes; only the right code opens it, it is kept over a start, and it can be hidden again. Nothing else changes"""
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("hidden as the app comes, and the page knows the version", props.get("dev") == 0 and props.get("appVer") == 8 << 8 and not os.path.exists(real(HOME + "data\\set-dev")), (props.get("dev"), props.get("appVer")))
+    def fnv(code):
+        h = 0x811c9dc5
+        for c in ("SensPlay/dev/%04d" % code).encode(): h = ((h ^ c) * 0x01000193) & 0xFFFFFFFF
+        return h
+    wanted = int(re.search(r"DEV_HASH = (0x[0-9a-f]+)", open(next(p for p in (os.path.join(PKG, *[".."] * n, "shell.cpp") for n in (2, 3)) if os.path.exists(p)), encoding="utf-8").read()).group(1), 16)
+    right = [c for c in range(10000) if fnv(c) == wanted]      # the source has only what the code hashes to; four digits are found in no time, which is why nothing behind it may harm
+    check("one code fits what the source says", len(right) == 1, len(right)); code = right[0]
+    for kind, wrong in (("one more", 10000 + (code + 1) % 10000), ("one less", 10000 + (code + 9999) % 10000), ("without the 10000", code), ("with 20000", 20000 + code), ("-1", -1), ("with 30000", 30000 + code)):      # the code itself is not printed
+        press(56, wrong); check("a wrong code, %s: said, and nothing opens" % kind, props["dev"] == 0 and props["devSaid"] == 2, (props["dev"], props["devSaid"]))
+    press(56, 10000 + code); check("the right code opens it", props["dev"] == 1 and props["devSaid"] == 1 and open(real(HOME + "data\\set-dev"), "rb").read() == b"\1")
+    press(56, 10001); check("a wrong code after that: said, and it stays open", props["dev"] == 1 and props["devSaid"] == 2)
+    advance(300)
+    check("the log says each", the_log().count("[view] the part for developers: a wrong code") == 7 and the_log().count("[view] the part for developers: opened") == 1)
+    press(56, 0); advance(300); check("hidden again when asked", props["dev"] == 0 and props["devSaid"] == 0 and "the part for developers: hidden" in the_log())
+
+
+def devpartkept():
+    """0.8.0: an open part for developers is open after the next start"""
+    put(HOME + "data\\set-dev", b"\1"); map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("open as it was left", props.get("dev") == 1)
+
+
+def menuicon():
+    """0.8.0: the app's two icons in the car's menu. The log says whether they are there and the package's; nothing is written. One that is not there is left so unless putting it back was turned on, which it is not as the app comes"""
+    own = open(os.path.join(PKG, "app_pane.png"), "rb").read(); ICONS = [("APPICON", "\\SD\\Qt\\APPICON\\%s001.png" % APP_ID), ("OTAICON", "\\SD\\Qt\\OTAICON\\%s001.png" % APP_ID)]
+    put(ICONS[0][1], own); before = os.stat(real(ICONS[0][1])).st_mtime_ns
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("the one that is there: said, with its length, and that it is the package's", "[icon] APPICON for the car's menu: there, %d bytes, the same as the package's" % len(own) in the_log(), the_log()[:3000])
+    check("the one that is not there: said, and left so", "[icon] OTAICON for the car's menu: NOT THERE. Left so: putting it there again is not turned on" in the_log() and not os.path.exists(real(ICONS[1][1])))
+    check("the page is told: off, the first as it should be, the second not there", props.get("iconFill") in (0, False) and props.get("iconSaid") == 13, (props.get("iconFill"), props.get("iconSaid")))
+    check("nothing was written", open(real(ICONS[0][1]), "rb").read() == own and os.stat(real(ICONS[0][1])).st_mtime_ns == before)
+    press(59, 1); advance(100); check("turned on: kept and told, and nothing is done in this run", props["iconFill"] == 1 and open(real(HOME + "data\\set-icon-fill"), "rb").read() == b"\1" and not os.path.exists(real(ICONS[1][1])), props["iconFill"])
+    press(59, 0); advance(100); check("and off", props["iconFill"] == 0 and open(real(HOME + "data\\set-icon-fill"), "rb").read() == b"\0")
+    check("the map goes on", props["dim"] == 5, props)
+
+
+def menuiconfill():
+    """0.8.0: turned on, an icon that is not there is put there from the package, and one that is there is never written to, whatever is in it"""
+    own = open(os.path.join(PKG, "app_pane.png"), "rb").read(); other = b"\x89PNG somebody else's"
+    a, o = "\\SD\\Qt\\APPICON\\%s001.png" % APP_ID, "\\SD\\Qt\\OTAICON\\%s001.png" % APP_ID
+    put(HOME + "data\\set-icon-fill", b"\1"); put(o, other); before = os.stat(real(o)).st_mtime_ns
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("the one that was not there is the package's now", os.path.exists(real(a)) and open(real(a), "rb").read() == own and "[icon] APPICON for the car's menu: NOT THERE. Put there again from the package, %d bytes" % len(own) in the_log(), the_log()[:3000])
+    check("the one that is there and is another is said, and not touched", "[icon] OTAICON for the car's menu: there, %d bytes, not the package's" % len(other) in the_log() and open(real(o), "rb").read() == other and os.stat(real(o)).st_mtime_ns == before)
+    check("the page is told", props.get("iconFill") in (1, True) and props.get("iconSaid") == 42, (props.get("iconFill"), props.get("iconSaid")))
+    check("nothing else is in those folders", sorted(os.listdir(real("\\SD\\Qt\\APPICON")) + os.listdir(real("\\SD\\Qt\\OTAICON"))) == ["%s001.png" % APP_ID] * 2, os.listdir(real("\\SD\\Qt\\APPICON")))
+    check("the map goes on", props["dim"] == 5, props)
+
+
+def menuiconkept():
+    """0.8.0: turned on and both there: nothing is written. And a kept byte that is neither 0 nor 1 is off"""
+    own = open(os.path.join(PKG, "app_pane.png"), "rb").read(); a, o = "\\SD\\Qt\\APPICON\\%s001.png" % APP_ID, "\\SD\\Qt\\OTAICON\\%s001.png" % APP_ID
+    put(HOME + "data\\set-icon-fill", b"\7"); put(a, own)
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("a byte that is no choice: off, and the one that is not there is left so", props.get("iconFill") in (0, False) and props.get("iconSaid") == 13 and not os.path.exists(real(o)), (props.get("iconFill"), props.get("iconSaid")))
+
+
+
+
+def theme():
+    """0.8.0: the look of the pages. The look of old as the app comes; a theme and its colour are one kept byte, and each theme keeps the colour it had last; what is no look is the look of old. Nothing else changes"""
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    kept = lambda name: open(real(HOME + "data\\" + name), "rb").read()
+    check("the look of old as the app comes, and nothing is kept", props.get("theme") == 0 and props.get("tone") == 0 and not os.path.exists(real(HOME + "data\\set-theme")), (props.get("theme"), props.get("tone")))
+    for v in (1, 2, 3, 1 + 8 * 3, 3 + 8 * 4, 2 + 8, 8 * 3):
+        press(57, v); check("look %d: told to the page and kept" % v, (props["theme"], props["tone"]) == (v & 7, v >> 3) and kept("set-theme") == bytes([v]) and kept("set-tone%d" % (v & 7)) == bytes([v >> 3]), (props["theme"], props["tone"]))
+    for v, tone in ((1 + 8 * 7, 3), (3 + 8 * 7, 4), (2 + 8 * 7, 1), (8 * 7, 3)):
+        press(57, v); check("theme %d with the colour it had last: %d" % (v & 7, tone), (props["theme"], props["tone"]) == (v & 7, tone) and kept("set-theme") == bytes([(v & 7) + 8 * tone]), (props["theme"], props["tone"]))
+    for v in (4, 7, 8 * 5, 255, 4100, -1):
+        press(57, v); check("%d is no theme: the look of old" % v, props["theme"] == 0 and props["tone"] in (0, 3) and kept("set-theme")[0] & 7 == 0, (props["theme"], props["tone"]))
+    for v, theme in ((1 + 8 * 5, 1), (2 + 8 * 6, 2), (3 + 8 * 40, 3)):
+        press(57, v); check("%d: no colour of theme %d, so its first" % (v, theme), (props["theme"], props["tone"]) == (theme, 0) and kept("set-theme") == bytes([theme]), (props["theme"], props["tone"]))
+    put(HOME + "data\\set-tone2", b"\x09"); press(57, 2 + 8 * 7); check("a kept colour that is none: the first", (props["theme"], props["tone"]) == (2, 0), (props["theme"], props["tone"]))
+    press(57, 1 + 8 * 2); advance(300); check("the log says it, and the map goes on", "[view] the look: theme 1, colour 2" in the_log() and props["dim"] == 5)
+
+
+def themekept():
+    """0.8.0: a chosen look is there after the next start, and a kept byte that is no look is the look of old"""
+    put(HOME + "data\\set-theme", bytes([3 + 8])); map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("as it was left", (props.get("theme"), props.get("tone")) == (3, 1), (props.get("theme"), props.get("tone")))
+
+
+def themebad():
+    """0.8.0: a kept byte that is no look"""
+    put(HOME + "data\\set-theme", bytes([6 + 8 * 7])); map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("the look of old", (props.get("theme"), props.get("tone")) == (0, 0), (props.get("theme"), props.get("tone")))
+
+
+def dialswap():
+    """0.8.0, after the car on 1 January 2027: the icon of the driver display on the home page goes from the map to the clock and back. 0.7.2 always went back to the map alone,
+    so "the map and what plays" was gone after two taps and the song was not shown any more. 41, 3 is "the map as it was chosen", and the program keeps which that was."""
+    map_on(60, pictures=20000); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    guided = lambda: (props.get("dialGuided"), open(real(HOME + "data\\set-guided"), "rb").read())
+    press(41, 1); advance(200); check("the map and what plays is chosen", guided() == (1, b"\1"), guided())
+    for i in range(3):
+        press(41, 2); advance(200); check("the icon, %d: the clock" % i, guided() == (2, b"\2"), guided())
+        press(41, 3); advance(200); check("the icon again, %d: the map and what plays, not the map alone" % i, guided() == (1, b"\1"), guided())
+    press(41, 2); press(41, 2); press(41, 3); advance(200); check("the clock asked for twice: still the map and what plays afterwards", guided() == (1, b"\1"), guided())
+    press(41, 0); advance(200); press(41, 2); press(41, 3); advance(200); check("the map alone was chosen: that comes back", guided() == (0, b"\0"), guided())
+    for v in (4, 9, -1, 255):
+        press(41, v); advance(100); check("%d is no choice: the map alone" % v, guided() == (0, b"\0"), guided())
+    put(HOME + "data\\set-map-as", b"\x07"); press(41, 2); press(41, 3); advance(200); check("the clock, then back: the map alone as it was", guided() == (0, b"\0"), guided())
+    put(HOME + "data\\set-map-as", b"\x07"); press(41, 3); advance(200); check("a kept byte that is no map: the map alone", guided() == (0, b"\0"), guided())
+    check("the map goes on", props["dim"] == 5, props)
+
+
+def dialswapold():
+    """0.8.0 over 0.7.2: what was chosen there is kept, and nothing says yet which map it was: the first tap on the icon notes it. And one who has the clock from 0.7.2 gets the map alone"""
+    put(HOME + "data\\set-guided", b"\1"); map_on(60, pictures=20000); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    guided = lambda: (props.get("dialGuided"), open(real(HOME + "data\\set-guided"), "rb").read())
+    check("as it was left: the map and what plays", props.get("dialGuided") == 1, props.get("dialGuided"))
+    press(41, 2); advance(200); press(41, 3); advance(200); check("the clock and back: the map and what plays", guided() == (1, b"\1"), guided())
+    os.remove(real(HOME + "data\\set-map-as")); put(HOME + "data\\set-guided", b"\2"); press(41, 3); advance(200); check("the clock from 0.7.2, nothing known of the map: the map alone", guided() == (0, b"\0"), guided())
+
+
+def rangeline():
+    """0.8.0: the range on fuel next to the date. Off as the app comes; the choice is kept; the page is told what the car says"""
+    map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("off as the app comes", props.get("rangeOn") in (0, False) and not os.path.exists(real(HOME + "data\\set-range")), props.get("rangeOn"))
+    check("the page has what the car says, or that it is not known", isinstance(props.get("range"), int) and props["range"] >= -1, props.get("range"))
+    press(58, 1); advance(100); check("on: kept and told", props["rangeOn"] == 1 and open(real(HOME + "data\\set-range"), "rb").read() == b"\1", props["rangeOn"])
+    press(58, 7); advance(100); check("any other number is on too", props["rangeOn"] == 1)
+    press(58, 0); advance(100); check("off: kept and told", props["rangeOn"] == 0 and open(real(HOME + "data\\set-range"), "rb").read() == b"\0", props["rangeOn"])
+    check("the map goes on", props["dim"] == 5, props)
+
+
+def rangelinekept():
+    """0.8.0: the choice is there after the next start, and a kept byte that is neither is off"""
+    put(HOME + "data\\set-range", b"\1"); map_on(60); advance(1200); live(); until(lambda: props["dim"] == 5, 3000)
+    check("as it was left", props.get("rangeOn") in (1, True), props.get("rangeOn"))
+
+
 def dialfacebad():
     """0.7.2: a file of digits that is not there, is cut short, or says of itself what cannot be: the digits of old are drawn, the log says so once, and nothing is read outside the file.
     And kept numbers that are no look are the look of old"""
@@ -3904,6 +4192,53 @@ def ringlater():
     check("the ring was made only after the iPhone had come: the unit's player gets none of the large pictures either", len(Car.sent) > 50 and Car.played == 0 and Car.player == "waits", (len(Car.sent), Car.played, Car.player))
 
 
+def ring_waits(ms):
+    """how long a picture lies in the ring before the decoder has it"""
+    wrote, got, write, given = [], [], Car.write, Decoder.given
+    def writes(*a): r = write(*a); wrote.append(now); return r
+    class Given(list):
+        def append(self, x): got.append(now); list.append(self, x)
+    Car.write, Decoder.given = writes, Given(given); advance(ms); Car.write = write
+    each = [min(g - t for g in got if g >= t) for t in wrote[:-3]]; return sum(each) / len(each), max(each)
+
+
+def ringearly():
+    """a picture is taken as soon as it is whole, once 120 have shown that they are"""
+    connected(); live(); first = ring_waits(1500); advance(2000); then = ring_waits(3000)
+    check("the first ones a round later, as before", first[0] > 6 and "taken without waiting a round" in the_log(), first)
+    check("then at once: what is left is the decoder's own time here", then[0] < first[0] - 4 and then[1] <= 4.1, (first, then))
+    n = len(Decoder.given); check("every one, whole and in order", n > 380 and Decoder.given == Car.sent[:n] and len(Car.sent) - n < 4 and props["live"] == 2, (n, len(Car.sent)))
+    place(3); advance(3000); Car.unplug(); advance(3000); Car.connect(); place(4); advance(3000); n = len(Decoder.given)
+    check("after a new connection too", until(lambda: props["live"] == 2, 9000) and ring_waits(2000)[0] < first[0] - 4 and Decoder.given[-1] in Car.sent[-3:], props)
+
+
+def ringhalf():
+    """a writer that sets the event before all of the picture is there: nobody has seen one"""
+    Car.late = 2; connected(); live(); advance(8000); n = len(Decoder.given)
+    check("a round is waited for with each", "taken without waiting" not in the_log(), the_log()[-400:])
+    check("every one is whole and in order", n > 400 and Decoder.given == Car.sent[:n] and len(Car.sent) - n < 4 and props["live"] == 2, (n, len(Car.sent)))
+
+
+def ringhalflater():
+    """and one that begins to do so when pictures are taken at once: one is spoiled, and the picture begins anew with a whole one"""
+    connected(); live(); advance(5000); Car.late = 2; advance(400)
+    check("it is noticed", the_log().count("was not whole at once") == 1, the_log()[-600:])
+    check("the picture is back", until(lambda: props["live"] == 2, 8000), props); n = len(Decoder.given); advance(4000)
+    check("and stays, whole", props["live"] == 2 and len(Decoder.given) > n + 200 and all(g in Car.sent[-300:] for g in Decoder.given[n + 5:]) and the_log().count("was not whole at once") == 1, (props, len(Decoder.given) - n))
+
+
+def mapsame():
+    """only what has changed goes over to the driver display: what is on show is the whole picture all the same, each time. tests/data/map_shown.txt: the sums of the pictures, drawn as a whole"""
+    whole, bad, wrote, shown = set(open(os.path.join(ROOT, "tests", "data", "map_shown.txt")).read().split()), [], [0], [0]
+    def written(_u, _k, _a, size, _v, _): wrote[0] += size
+    def led(_u, _k, a, _s, v, _):
+        if a == Dim.DU + 0x220 and v & ~15 >= Dim.PIECE: shown[0] += 1; hashlib.md5(Dim.screen(v & ~15)).hexdigest() in whole or bad.append(shown[0])
+    map_on(60, pictures=100); uc.hook_add(UC_HOOK_MEM_WRITE, written, begin=Dim.PIECE, end=Dim.PIECE + 0xFFFFFF); uc.hook_add(UC_HOOK_MEM_WRITE, led, begin=Dim.DU, end=Dim.DU + 0x6FFFF)
+    advance(1200); live(); until(lambda: Dim.given == 100, 9000); advance(400)
+    check("each is one of the pictures, to the last dot", shown[0] > 80 and not bad, (shown[0], bad[:9])); check("the last one is the last", look_at(99) < 4, look_at(99))
+    check("and less than whole ones went over", wrote[0] < shown[0] * 640 * 384 * 4 * .9, wrote[0] / shown[0])
+
+
 def exits():
     """as end_it(), but the program's other threads are gone with it, as on the unit. Gives how long it took"""
     global came, updates
@@ -4037,6 +4372,7 @@ class Song:
         Car.put(e, 7, 1, 0x30000, Song.text(title), 0x30000, Song.text(artist)); Car.put(Song.MANAGER + 0xC, which); Car.put(Song.MANAGER + 0x20, state); Car.mem[Song.MANAGER + 0x2F] = 1
     def state(v): Car.put(Song.MANAGER + 0x20, v)
     def empty(which=0): Car.put(Song.STORE + 44 + 48 * which, 0, 0, 0, 0, 0, 0)
+    def goes_on(which): Song.empty(which); Car.put(Song.MANAGER + 0xC, which)       # DiPO.exe is at its next entry and has emptied it: what it does when a song's cover or state fails to come
     def looked(): return [(a, n) for a, n in Car.read_at if (a, n) == (0xD0300, 0x500) or a in (Song.GUESS, Song.at) or Song.MANAGER <= a < Song.TEXTS + 0x4000]
     def now(): return now_is("songState", "songIs", "songPlays", "songTitle", "songArtist")
 
@@ -4077,6 +4413,28 @@ def song():
     log = the_log(); check("what a song is called is in no log", not any(w in log for w in ("elva", "Olympic", "Dej mi", "Jasn")), [x for x in log.splitlines() if "Olympic" in x][:3])
     check("the place is remembered for the next start", open(real(HOME + "data\\song-at"), "rb").read() == struct.pack("<II", 0x4971FD1F, 0xD0574))
     press(30, 0); advance(500); n = len(Song.looked()); Car.connect(); Song.play("Okno mé lásky", "Olympic"); advance(5000); check("turned off: nothing is read any more, and nothing shown", len(Song.looked()) == n and now_is("songOn", "songState", "songIs") == (0, 0, 0), props)
+    check("only ever read", not Car.written or all(a < 0xD0300 or a >= 0xD0800 for a in Car.written if isinstance(a, int)), Car.written[:5])
+
+
+def songnext():
+    """0.8.0, a tester's car (XC90, IHU 3.2): the strip kept the song before while the iPhone played the next one. DiPO.exe had gone on to its next entry and left it empty; the last name stayed as long as the iPhone played"""
+    song_begins(); Song.play("Morning Drive", "The Demo Band"); check("a song", until(lambda: Song.now()[3:] == ("Morning Drive", "The Demo Band"), 9000), props)
+    Song.goes_on(1); advance(2000); check("DiPO.exe goes on to its next entry and leaves it empty, the iPhone plays: the one before stays for a moment", Song.now()[1:4] == (1, 1, "Morning Drive"), props)
+    advance(2000); check("and is gone then, though the iPhone plays", Song.now()[1:3] == (0, 1), props)
+    log = the_log(); why = [x for x in log.splitlines() if "is no song now" in x]
+    check("the log says why, in numbers", len(why) == 1 and "entry 1 is no song now, and DiPO.exe has gone on to it from the one shown: kind 0, title -1 and artist -1 signs long (-1: none), play state 1, from the iPhone 1" in why[0], why)
+    advance(20000); check("nothing comes back of itself, and it is said once", Song.now()[1] == 0 and the_log().count("is no song now") == 1, props)
+    Song.play("Take Me Home", "Dido", which=2); check("the next song that can be read is shown", until(lambda: Song.now()[3:] == ("Take Me Home", "Dido"), 3000), props)
+    Song.empty(2); advance(12000); check("emptied where it was read from, the iPhone plays: it stays, as before", Song.now()[1:4] == (1, 1, "Take Me Home"), props)
+    check("and why is said of that too", the_log().count("entry 2 is no song now: kind 0") == 1, [x for x in the_log().splitlines() if "no song" in x])
+    Song.goes_on(3); advance(3600); check("gone on from a held one: gone after the moment as well", Song.now()[1] == 0, props)
+    once = 0
+    for i in range(12):                                                 # a name that is there for less than two looks: read once, then emptied
+        Song.play("Hey Now %d" % i, "Dido", which=i % 5); advance(130 + 10 * i); Song.empty(i % 5); advance(1500)
+        if Song.now()[3] == "Hey Now %d" % i and "read once before its place was emptied" in the_log(): once = 1; break
+    check("a name read once before DiPO.exe emptied it is shown", once, (props, [x for x in the_log().splitlines() if "[song]" in x][-8:]))
+    advance(12000); check("and stays while the iPhone plays", Song.now()[1] == 1 and Song.now()[3].startswith("Hey Now"), props)
+    log = the_log(); check("what a song is called is in no log", not any(w in log for w in ("Morning", "Demo", "Take Me", "Dido", "Hey Now")), [x for x in log.splitlines() if "Dido" in x][:3])
     check("only ever read", not Car.written or all(a < 0xD0300 or a >= 0xD0800 for a in Car.written if isinstance(a, int)), Car.written[:5])
 
 
@@ -4591,7 +4949,8 @@ def sizekept30():
     put(HOME + "data\\set-size", b"\1"); connected(); end_it(); advance(13000); check("the end is as ever", "exit 0" in the_log() and "is still told" not in the_log() and told() == Car.UNIT[:4], (told(), the_log()[-300:]))
 
 
-MEANT = {"mapshowslater": ["told once more to show the map"], "wheelless": ["what needs it stays off"], "songwordless": ["what needs it stays off"], "songnocode": ["the code does not use that place"], "songwrong": ["does not lead to a song's manager any more", "DiPO.exe has ended", "DiPO.exe cannot be read"],      # V60 0.6: the errors that a story is about, and no others
+MEANT = {"shareoffnone": ["no memory for picture 2"], **{s: ["[video]"] for s in ("mapchipbad", "mapchipbuffers", "mapchipstops")}, **{s: ["[video]", "overtaken by the writer", "once more: "] for s in ("badhandle", "badstate", "badidle", "badbuffers")},
+         "mapfusedipo": ["DiPO.exe has ended"], "mapshowslater": ["told once more to show the map"], "wheelless": ["what needs it stays off"], "songwordless": ["what needs it stays off"], "songnocode": ["the code does not use that place"], "songwrong": ["does not lead to a song's manager any more", "DiPO.exe has ended", "DiPO.exe cannot be read"],      # V60 0.6: the errors that a story is about, and no others
          "starterdead": ["the app does not open"], "starterbad": ["did not go well: it goes off"], "starterbadfour": ["did not go well: it goes off"], "starterprobeless": ["the unit's libraries lack a function"],
          "dialfacebad": ["[dial] no ", "cannot be used"], "bootnot": ["the small program does not load in this unit"], "bootbad": ["and it did not go well: that goes off"]}
 print("----", CASE)
@@ -4600,5 +4959,5 @@ broken = [hex(a) for a, n in sizes.items() if bytes(uc.mem_read(a + n, 16)) != b
 check("no write behind a block of memory", not broken, broken)
 errors = [x for x in the_log().splitlines() if "ERROR" in x or " there is no " in x]
 if VERBOSE: print(the_log())
-check("no errors in the log but those expected", STORY in ("dialoff", "dialhold", "mapfarslow", "mapfarslowkept", "maphold", "mapstep", "mapbusy", "ringlater", "crash", "owncarcrash", "mapcamera", "mapsilent", "mapcamerakey", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "adapteralways", "drawncut", "drawnturn", "drawnpile", "drawnfails", "mapslow", "mapwrong", "mapdeaf", "mapother", "mapdown", "maptries", "mapdriver", "sharedown", "sharetwice", "directstart", "broken", "silent", "busy", "lastcall", "secondchance", "nothing", "gone", "stale", "other", "wrongplaces", "pinchother", "closed", "refused", "race", "race2", "toolate", "slow", "strange", "nolist", "notjoined", "nokey", "camerafirst", "covered", "notmade", "reverse_late", "rejoinpending", "rejoinsilent", "rejoinmutekept", "rejoinendjam", "rejoinlost", "rejointired", "rejoinmend", "rejoinmend2", "reverse_jam", "rejoinjam", "beginjam", "beginlost", "crossed") or CASE == "map_new" or not [e for e in errors if not any(w in e for w in MEANT.get(STORY, ()))], errors)
+check("no errors in the log but those expected", STORY in ("ringhalf", "ringhalflater", "dialoff", "dialhold", "mapfarslow", "mapfarslowkept", "maphold", "mapstep", "mapbusy", "ringlater", "crash", "owncarcrash", "mapcamera", "mapsilent", "mapcamerakey", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "adapteralways", "drawncut", "drawnturn", "drawnpile", "drawnfails", "mapslow", "mapwrong", "mapdeaf", "mapother", "mapdown", "maptries", "mapdriver", "sharedown", "sharetwice", "directstart", "broken", "silent", "busy", "lastcall", "secondchance", "nothing", "gone", "stale", "other", "wrongplaces", "pinchother", "closed", "refused", "race", "race2", "toolate", "slow", "strange", "nolist", "notjoined", "nokey", "camerafirst", "covered", "notmade", "reverse_late", "rejoinpending", "rejoinsilent", "rejoinmutekept", "rejoinendjam", "rejoinlost", "rejointired", "rejoinmend", "rejoinmend2", "reverse_jam", "rejoinjam", "beginjam", "beginlost", "crossed") or CASE == "map_new" or not [e for e in errors if not any(w in e for w in MEANT.get(STORY, ()))], errors)
 sys.exit(1 if fails else 0)

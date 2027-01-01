@@ -1,7 +1,6 @@
 // Dlaždice na ploše auta. Horních freeY - safeY řádků kryje lišta auta a dotyky v nich bere jednotka
 import QtQuick 2.0
 import "Models.js" as M
-import "Theme.js" as T
 
 Item {
     id: tile
@@ -22,9 +21,9 @@ Item {
     Loader { objectName: "tileFace"; x: 25; y: tile.textY + 56; active: plane.clockMid !== 80; visible: !plane.trouble && plane.clock >= 0; source: "ClockFace.qml"; onLoaded: item.tile = true }
     // 0.7.2: dlouhé datum („Wednesday 30 September“) sahalo do střechy auta; měří se v plné velikosti a podle šířky se zmenší
     Say { id: dateFull; visible: false; text: plane.dateText; weight: 5; font.pixelSize: 34 }
-    Say { objectName: "tileDate"; visible: !plane.trouble && text !== ""; x: 28; y: tile.textY; text: plane.dateText; weight: 5; color: plane.clockPale[(plane.clockMid >> 8) & 7]; font.pixelSize: dateFull.contentWidth > 360 ? 26 : dateFull.contentWidth > 320 ? 30 : 34 }
+    Say { objectName: "tileDate"; visible: !plane.trouble && text !== ""; x: 28; y: tile.textY; text: plane.dateText; weight: 5; color: plane.dateInk; font.pixelSize: dateFull.contentWidth > 360 ? 26 : dateFull.contentWidth > 320 ? 30 : 34 }
     Rectangle {
-        visible: plane.trouble; x: 20; y: tile.covered + 12; width: 708; height: words.height + 32; radius: 24; color: "#262b32"
+        visible: plane.trouble; x: 20; y: tile.covered + 12; width: 708; height: words.height + 32; radius: 24 * skin.round; color: skin.says
         Say { id: words; objectName: "tileSays"; x: 24; y: 16; width: 660; text: plane.says; wrapMode: Text.WordWrap }
     }
     CarPlayButton {

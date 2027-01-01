@@ -258,8 +258,20 @@ static void *piece_of(u32 stride, u32 all, u32 *at, u32 *about)      /* about: s
     tried = 1;
   }
   keep_mark(L"memory-try", 1);
-  void *piece = gfx.make((int)(stride / 4), (int)((all + stride - 1) / stride), about);
+  u32 rows = (all + stride - 1) / stride;
+  void *piece = gfx.make((int)(stride / 4), (int)rows, about);
   *at = piece ? gfx.where(piece) : 0;
+  /* The library cuts its pieces as it has room, not at pages: it mostly gives one that begins with a page, but in a car (V60 0.7.2) the third of four began at ...a00, and so did each try after
+   * it, as it gave the same room again. CarPlay then went the slow way for the whole drive. So a piece with a page more is asked for, and used from its first whole page on */
+  if (piece && *at & 4095) {
+    u32 was = *at;
+    gfx.end(piece);
+    piece = gfx.make((int)(stride / 4), (int)(rows + (4095 + stride) / stride), about);
+    *at = piece ? gfx.where(piece) : 0;
+    u32 on = (0u - *at) & 4095;
+    LOG("[screen] the unit's memory at %x does not begin with a page: a larger piece at %x, used from %x on", was, *at, *at + on);
+    if (piece) { *at += on; about[1] = rows; about[3] += on; about[4] += on; }
+  }
   if (piece && (!in_ram(*at, all) || *at & 4095)) { LOG("[screen] the unit's memory at %x cannot be used", *at); gfx.end(piece); piece = 0; }
   keep_mark(L"memory-try", 0);
   return piece;
@@ -371,6 +383,30 @@ static void aside_end(void)
   if (aside.piece) { gfx.end(aside.piece); aside.piece = 0; }
 }
 
+/* What of the picture is another than in the one before. The display's memory is not cached, and writing a whole picture to it took 5 to 8 ms in a car, more than decoding it. Most of a map is the same
+ * as a moment ago, or all of it while the car stands. `now` is what the display shows or is about to: everything is drawn from there, so that a picture that the decoder overwrites meanwhile cannot leave
+ * anything behind. The two pictures take turns: each lacks what changed in the last two. A few rows go over in any case, one after the other: whatever else may have written there is gone after seconds */
+enum { ANEW_ROWS = 4 };                                /* pairs of rows */
+static struct { u8 *now; int w, h, turn; u32 changed[512], before[512]; } same;
+static int compare(const u8 *y, const u8 *uv, int w, int h)      /* 0: this picture is drawn as a whole */
+{
+  enum { ROOM = FAR_W * FAR_H * 2 / 3 };               /* 640 x 384 */
+  if (w < 16 || (w & 15) || (h & 1) || h / 2 > 512 || w * h * 3 / 2 > ROOM || (!same.now && !(same.now = ihu_alloc(ROOM)))) { same.w = 0; return 0; }
+  int other = same.w != w || same.h != h;
+  if (other) { same.w = w; same.h = h; same.turn = 0; aside.bordered = 0; memset(same.changed, 0, sizeof same.changed); }
+  for (int k = 0; k < h / 2; k++) {
+    same.before[k] = same.changed[k];
+    same.changed[k] = rows_changed(same.now + 2 * k * w, same.now + (h + k) * w, y + 2 * k * w, uv + k * w, w);
+  }
+  if ((same.turn += ANEW_ROWS) >= h / 2 + ANEW_ROWS * 2) same.turn = 0;
+  return 1;
+}
+static u32 to_draw(int k)                              /* of a pair of rows: which blocks. The rows of a turn are drawn in two pictures one after the other, as these take turns */
+{
+  int at = same.turn & ~(2 * ANEW_ROWS - 1);
+  return k >= at && k < at + 2 * ANEW_ROWS ? ~0u : same.changed[k] | same.before[k];
+}
+
 /* The map goes where nothing is on show, then the layer is led there: no half picture is seen. Row by row, each from the processor's own fast memory,
  * and the black above and below only once: the whole picture made ready first, and then copied, took 20 ms beside the middle screen. */
 static void aside_show(const plane *p, const u8 *y, const u8 *uv, int w, int h)
@@ -379,13 +415,26 @@ static void aside_show(const plane *p, const u8 *y, const u8 *uv, int w, int h)
   static int was_h;
   aside.slot ^= 1;
   u8 *to = aside.va + (aside.slot ? aside.room : 0);
-  int top = top_of(p), all = !(aside.bordered >> aside.slot & 1);
+  int compared = compare(y, uv, w, h), top = top_of(p), left = (p->w - w) / 2, all = !(aside.bordered >> aside.slot & 1);
   if (h != was_h) { was_h = h; aside.bordered = 0; all = 1; }
   aside.bordered |= 1 << aside.slot;
+  if (compared) { y = same.now; uv = y + w * h; }
   for (int j = all ? 0 : top; j < (all || top + h > p->h ? p->h : top + h); j++) {
-    row_of(row, p, j - top, y, uv, w, h);
-    over_row(row, p, j);
-    copy_large(to + p->start + (u32)j * p->stride, (const u8 *)row, (u32)p->w * 4);
+    u8 *o = to + p->start + (u32)j * p->stride;
+    u32 which = compared && !all ? to_draw((j - top) / 2) : ~0u;
+    if (!which) continue;
+    if (which == ~0u || left < 0 || (over && j >= over->y && j < over->y + over->h)) {
+      row_of(row, p, j - top, y, uv, w, h);
+      over_row(row, p, j);
+      copy_large(o, (const u8 *)row, (u32)p->w * 4);
+    } else for (int from = 0, end; from < w; from = end) {      /* blocks beside each other in one go */
+      int is = which >> from / 64 & 1;
+      for (end = from; end < w && (int)(which >> end / 64 & 1) == is; end += 64) {}
+      if (end > w) end = w;
+      if (!is) continue;
+      row_colours(row, y + (j - top) * w + from, uv + (j - top) / 2 * w + from, end - from);
+      copy_large(o + (left + from) * 4, (const u8 *)row, (u32)(end - from) * 4);
+    }
   }
   (void)*(volatile u32 *)(to + p->bytes - 4);          /* read back: all has arrived there */
   lead(aside.reg, aside.at + (aside.slot ? aside.room : 0), aside.at + (aside.slot ? aside.room : 0));

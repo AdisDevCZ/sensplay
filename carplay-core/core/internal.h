@@ -69,6 +69,10 @@ void map_mark(int rate);                               /* remembers it for the n
 void map_asking(int on);                               /* the same while an iPhone is asked for a whole picture of the map */
 void carplay_rate(void);                               /* way->fps() gives another number now: for the iPhone's next connection */
 u32 carplay_keys(void);                                /* whole pictures of the middle screen so far */
+void went_down(int map, int pinch);                    /* V60 0.8.0, see fuse_beat() in map.c */
+void fuse_beat(u32 now, int session);
+void fuse_blown(void);
+int pinch_fell(void);
 void map_trying(int on);                               /* a mark while an iPhone connects: does the unit go down with it? */
 
 /* ---- into.c: what runs inside DiPO.exe (inside.c). On carplay.c's thread ---- */
@@ -129,6 +133,7 @@ void display30_crashed(void);
 enum { FAR_W = 960, FAR_H = 576 };                     /* what the iPhone draws when the larger picture is chosen (dim_view(1)), and thirds_off() makes 640 x 384. From the wishes thread's prototype */
 void scale_nv12(u8 *to, const u8 *from, int w, int h, int tw, int th);      /* V60 0.6.1: NV12 -> tw x th, any smaller size (convert.c) */
 void thirds_off(u8 *to, const u8 *from, int w, int h); /* NV12 -> two thirds as wide and as high. w: a multiple of 48, h: of 6 */
+u32 rows_changed(u8 *was_y, u8 *was_uv, const u8 *y, const u8 *uv, int w);
 void row_colours(u32 *to, const u8 *y, const u8 *uv, int n);
 void row_mixed(u8 *to, const u8 *u, const u8 *v, int n);
 

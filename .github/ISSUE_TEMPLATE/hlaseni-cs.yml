@@ -7,13 +7,13 @@ body:
     attributes:
       value: |
         **Tohle hlášení uvidí každý na internetu.** Nepiš sem a nefoť SPZ, VIN, adresu, polohu ani jména.
-        Záznam z flashky nepřikládej. Nahraj ho do soukromého formuláře a jako přezdívku napiš své jméno na GitHubu. Google tam chce přihlášení.
+        Záznam z flashky nepřikládej.
         Pokud se neukázala couvací kamera, aplikaci hned přestaň používat.
   - type: input
     id: verze
     attributes:
       label: "Verze aplikace"
-      description: "Třeba 0.7.2"
+      description: "Třeba 0.8.0"
     validations:
       required: true
   - type: input

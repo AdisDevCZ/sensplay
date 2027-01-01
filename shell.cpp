@@ -12,6 +12,7 @@
 #include "dial.h"
 #include "song.h"
 #include "boot.h"
+#include "menuicon.h"
 
 /* ---- meta-object of ViewShell ------------------------------------------------ */
 
@@ -244,6 +245,12 @@ public:
     else if (what == 4) dim_map(v);
     else if (what == 5) dim_way(v);
     else if (what == 48) dim_type(v);
+    else if (what == 56) {                               /* 0.8.0: the part for developers. 10000 + the code opens it, 0 hides it. The code is no secret, the source is open: nothing behind it may harm a car whose driver opens it */
+      int right = dev_code(v);
+      if (right) car_keep(L"set-dev", 1); else if (v == 0) car_keep(L"set-dev", 0);
+      set("dev", car_kept(L"set-dev", 0)); set("devSaid", right ? 1 : v ? 2 : 0);
+      LOG("[view] the part for developers: %s", right ? "opened" : v ? "a wrong code" : "hidden");
+    }
     else if (what == 52) dim_lower(v);                   /* 0.7.2: a lower map of the whole width where the song's line is under it */
     else if (what == 49) {                               /* 0.7.0: the owner's own picture of the car. 1: taken from a stick, 2: the kept one again, 0: the car that the app came with */
       int said = 0;
@@ -265,8 +272,22 @@ public:
     else if (what == 19) { pressed = v != 0; screen_icon_on(last.layoutState == 4 && button, pressed); view->quickWindow()->update(); }
     else if (what == 20) { car_keep(L"set-idle", v ? IDLE_DATE : IDLE_OWN); dials(1); }      /* as 0.5.0 had it: the clock or not */
     else if (what == 40) { car_keep(L"set-idle", v < 0 || v > IDLE_OWN ? IDLE_OWN : v); dials(1); }
-    else if (what == 41) { car_keep(L"set-guided", v < 0 || v > GUIDED_CLOCK ? GUIDED_MAP : v); dials(1); }
+    else if (what == 41) {                             /* 0.8.0: 3 is "the map as it was chosen": the icon on the home page goes from the clock back to the map with or without the song's line, whichever it was (0.7.2 always went back to the map alone) */
+      int was = car_kept(L"set-guided", car_kept(L"set-song", 0) ? GUIDED_SONG : GUIDED_MAP);
+      if (v == 3) { v = car_kept(L"set-map-as", GUIDED_MAP); if (v != GUIDED_SONG) v = GUIDED_MAP; }
+      else if (v == GUIDED_CLOCK) { if (was == GUIDED_MAP || was == GUIDED_SONG) car_keep(L"set-map-as", was); }
+      else { if (v != GUIDED_SONG) v = GUIDED_MAP; car_keep(L"set-map-as", v); }
+      car_keep(L"set-guided", v); dials(1);
+    }
     else if (what == 42) { car_keep(L"set-plain", v != 0); dials(1); }
+    else if (what == 57) {                               /* 0.8.0: the look of the pages: the theme in bits 0 to 2, its colour in bits 3 to 5 (qml/Skins.js); colour 7: the one that theme had last. Only the page draws by it; a number it does not know is the look of old there */
+      int theme = v & 7, tone = v >> 3;
+      if (v < 0 || theme >= THEMES) theme = tone = 0;
+      else if (tone == 7) tone = car_kept(theme_tone(theme), 0);
+      if (tone < 0 || tone >= TONES) tone = 0;
+      car_keep(L"set-theme", theme | tone << 3); car_keep(theme_tone(theme), tone); set("theme", theme); set("tone", tone);
+      LOG("[view] the look: theme %d, colour %d", theme, tone);
+    }
     else if (what == 53) { v = styled(v); car_keep(L"set-face-mid", v & 255); car_keep(L"set-ink-mid", v >> 8); dials(1); }      /* 0.7.2: the clock's typeface, weight, size and colour, on the page and between the dials: styled() */
     else if (what == 54) { v = styled(v); car_keep(L"set-face-dim", v & 255); car_keep(L"set-ink-dim", v >> 8); dials(1); }      /* a kept number is one byte: the colour has its own */
     else if (what == 55) { car_keep(L"set-face-both", v < 0 || v > 2 ? 0 : v); dials(0); }      /* what the page's choice changes: 0 both, 1 the page's clock, 2 the one between the dials */
@@ -275,6 +296,8 @@ public:
     else if (what == 13) { facts_wanted = v != 0; facts_from = beats; }
     else if (what == 14) { car_again(); facts(); }
     else if (what == 15) { summary(); log_save(); saved = log_saved; set("logSaid", saved); }      /* 0.7.0: `saved` too. Without it a second saving in one run ended where the first had, the page was not told, and it said "saving" for good */
+    else if (what == 59) { car_keep(L"set-icon-fill", v != 0); set("iconFill", car_kept(L"set-icon-fill", 0) == 1); }      /* 0.8.0: from the next start of the app; off as the app comes */
+    else if (what == 58) { car_keep(L"set-range", v != 0); set("rangeOn", car_kept(L"set-range", 0)); }      /* 0.8.0: the range on fuel next to the date; off as the app comes */
     else if (what == 47) { car_keep(L"set-more", v != 0); log_more = car_kept(L"set-more", 0); set("logFull", log_more); }      /* 0.7.0: the car's own notes go along with the log, only if asked for */
     /* 0.6: each of these is off until it is turned on */
     else if (what == 46) { car_keep(L"set-lang", v < 0 || v > 2 ? 1 : v); language(); dials(0); }
@@ -300,6 +323,7 @@ public:
     loaded = true;
     if (root() && root()->setProperty("under", QVariant(0))) carplay_under();      /* only a page that declares it is made for a picture that lies under it */
     car_start(g_data);                                 /* V60: before the page is given its place, as it looks at these then */
+    { int fill = car_kept(L"set-icon-fill", 0) == 1; set("iconFill", fill); set("iconSaid", menu_icons(g_base, fill)); }      /* 0.8.0: the icons in the car's menu: looked at, and one that is not there is put there again only if that was turned on */
     load_icon();
     button = car_kept(L"set-tab", 1); strip = car_kept(L"set-strip", 0); set("strip", strip);
     if (car_kept(L"own-try", 0)) {                       /* the last run ended within five seconds of giving the page that picture: Qt may not survive reading it. Not again */
@@ -312,7 +336,9 @@ public:
     /* 0.6 */
     song_start(g_data); strip_start(g_base); dial_letters(g_base);
     language(); dials(1);
-    log_more = car_kept(L"set-more", 0); set("logFull", log_more); summary();
+    log_more = car_kept(L"set-more", 0); set("logFull", log_more); set("rangeOn", car_kept(L"set-range", 0) == 1); summary();
+    { int look = car_kept(L"set-theme", 0); if ((look & 7) >= THEMES || (look >> 3) >= TONES) look = 0; set("theme", look & 7); set("tone", look >> 3); }      /* 0.8.0: the look of old unless another was chosen */
+    set("dev", car_kept(L"set-dev", 0)); set("appVer", version_number());      /* 0.8.0 */
     key_on = car_kept(L"set-key", 0); key_learnt = key_kept(); set("keyOn", key_on); set("keyLearnt", key_learnt);
     {                                                  /* 0.6: what the song's words and the wheel's keys need of Qt, asked for by name. An unit that lacks one of them goes without that, and the app starts all the same */
       int keys = late.filter && late.type && late.key && late.repeat;
@@ -400,7 +426,8 @@ public:
   void facts()
   {
     static const char *const tyre[TYRES] = { "tyre0", "tyre1", "tyre2", "tyre3" };
-    set("carState", car_is.state);      /* the range and the fuel use are only logged: the driver display has them */
+    set("carState", car_is.state);      /* the fuel use is only logged: the driver display has it */
+    set("range", car_is.range);         /* 0.8.0: the range on fuel (a plug-in hybrid's electric range is not in the unit), next to the date if that is wanted. -1: not known */
     for (int i = 0; i < TYRES; i++) set(tyre[i], car_is.tyre[i]);
   }
 
@@ -437,7 +464,24 @@ public:
     dim_own(picture);
   }
   /* 0.7.2: a clock's look in one number: the typeface in bits 0 to 2 (0 to 5), the weight in 3 to 5 (0 to 4), the size in 6 and 7 (0 to 2), the colour in 8 to 10. Anything else is the look of old */
-  enum { STYLE_OLD = 0 | 2 << 3 | 1 << 6 };
+  /* The code itself is not written here, only what it hashes to (FNV-1a of "SensPlay/dev/" and its four digits). That keeps it out of sight, not secret: four digits are tried in no time */
+  enum { DEV_HASH = 0xcbbfc040 };
+  static int dev_code(int v)
+  {
+    if (v < 10000 || v > 19999) return 0;
+    char text[] = "SensPlay/dev/0000"; unsigned h = 0x811c9dc5u;
+    for (int i = 0, c = v - 10000; i < 4; i++, c /= 10) text[16 - i] = (char)('0' + c % 10);
+    for (int i = 0; i < 17; i++) h = (h ^ (unsigned char)text[i]) * 0x01000193u;
+    return h == (unsigned)DEV_HASH;
+  }
+  enum { THEMES = 4, TONES = 5 };                          /* 0.8.0: how many looks the page has and how many colours one of them may have (qml/Skins.js) */
+  static const wchar_t *theme_tone(int theme) { static const wchar_t *const name[THEMES] = { L"set-tone0", L"set-tone1", L"set-tone2", L"set-tone3" }; return name[theme]; }      /* each theme keeps its colour */
+static int version_number(void) {                       /* "0.8.0" -> 0 << 16 | 8 << 8 | 0 */
+  int n[3] = { 0, 0, 0 }, k = 0;
+  for (const char *p = APP_VERSION; *p && k < 3; p++) { if (*p == '.') k++; else if (*p >= '0' && *p <= '9') n[k] = (n[k] * 10 + *p - '0') & 255; else break; }
+  return n[0] << 16 | n[1] << 8 | n[2];
+}
+enum { STYLE_OLD = 0 | 2 << 3 | 1 << 6 };
   static int styled(int v) { return v < 0 || v >> 11 || (v & 7) >= DIAL_FACES || (v >> 3 & 7) >= DIAL_WEIGHTS || (v >> 6 & 3) >= DIAL_SIZES ? (int)STYLE_OLD : v; }
   /* 0.7.0: one line with all that somebody who reads the log would otherwise have to ask for: at the start and with each saving */
   void summary()

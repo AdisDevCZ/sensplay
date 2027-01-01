@@ -30,6 +30,26 @@ void row_colours(u32 *to, const u8 *y, const u8 *uv, int n)      /* one u and v 
   }
 }
 
+/* Which of a picture's blocks, 64 dots wide and two rows high, are not what `was` has: a bit for each. Those are copied into it. One word from the vector unit for each block: that way is slow */
+u32 rows_changed(u8 *was_y, u8 *was_uv, const u8 *y, const u8 *uv, int w)      /* w: a multiple of 16, also the length of a row */
+{
+  u32 found = 0;
+  for (int at = 0, bit = 0; at < w; at += 64, bit++) {
+    const int end = at + 64 < w ? at + 64 : w;
+    uint8x16_t other = vdupq_n_u8(0);
+    for (int i = at; i < end; i += 16) {
+      other = vorrq_u8(other, veorq_u8(vld1q_u8(y + i), vld1q_u8(was_y + i)));
+      other = vorrq_u8(other, veorq_u8(vld1q_u8(y + w + i), vld1q_u8(was_y + w + i)));
+      other = vorrq_u8(other, veorq_u8(vld1q_u8(uv + i), vld1q_u8(was_uv + i)));
+    }
+    const uint32x2_t half = vreinterpret_u32_u8(vorr_u8(vget_low_u8(other), vget_high_u8(other)));
+    if (!vget_lane_u32(vpmax_u32(half, half), 0)) continue;
+    found |= 1u << bit;
+    for (int i = at; i < end; i += 16) { vst1q_u8(was_y + i, vld1q_u8(y + i)); vst1q_u8(was_y + w + i, vld1q_u8(y + w + i)); vst1q_u8(was_uv + i, vld1q_u8(uv + i)); }
+  }
+  return found;
+}
+
 /* Three dots become two, across and down: each is the mean of the area that it covers, (2a + b) / 3 and (b + 2c) / 3, so that no thin line of the map is lost.
  * One division, by nine, for both directions: 3641 / 32768. */
 static inline uint8x8_t ninth(uint16x8_t v) { return vqmovun_s16(vqrdmulhq_n_s16(vreinterpretq_s16_u16(v), 3641)); }

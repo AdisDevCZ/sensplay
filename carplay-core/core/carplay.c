@@ -649,7 +649,7 @@ typedef struct { u32 magic, put, got, used, readers, stop; u8 data[RING]; } ring
 static volatile ring_map *ring;
 static HANDLE ring_lock, ring_event;
 static u8 *picture;
-static u32 at, seen, was_behind;                       /* where we are; `put` a round ago: what is before it has surely arrived in memory */
+static u32 at, seen, settled, seen_at, was_behind;     /* where we are; `put` at this round and a round ago: what is before that one has surely arrived in memory */
 static u32 first_seen, got_before, got_moved;
 static int begun, need_key, lost;
 static struct { u32 pictures, bytes, keys, most, freed; } count;
@@ -665,6 +665,38 @@ static u32 time_left(const void *eight)                /* most likely nanosecond
 }
 static u32 came;                                       /* when the last picture did */
 static h264_sps stream_is;
+
+/* When a picture is whole. read_ring() goes by where the writer was a round ago, 4 to 9 ms later than need be, as that alone needs no trust in how it writes. It writes under the ring's lock and sets the event after
+ * that, so guard(), which has the lock then, knows it at once: it notes where the writer is and wakes run(). Whether that holds in this unit is looked at first: what was there at once has to be the same a round
+ * later, EARLY_AFTER times in a row, before a picture is taken early; and every sixteenth is looked at after that too. Once wrong: as before, for good */
+enum { EARLY_AFTER = 120 };
+static HANDLE arrived;
+static volatile u32 wrote, wrote_new;
+static struct { u32 from, to, sum, good, taken; int waits, off; } early;
+static u32 sum_of(u32 from, u32 to)                    /* of the ring from here to there: its last 32 words and every eighth before them. Records lie at multiples of 4 */
+{
+  u32 sum = 0x811C9DC5, all = (to - from + RING) % RING / 4;
+  for (u32 i = 0; i < all; i += i + 32 < all ? 8 : 1) sum = (sum ^ *(const volatile u32 *)(ring->data + (from + i * 4) % RING)) * 0x01000193;
+  return sum;
+}
+static u32 early_end(u32 end, u32 newest)              /* where to read on to, `end` or further */
+{
+  if (early.waits) {
+    early.waits = 0;
+    if (early.off) {}
+    else if (sum_of(early.from, early.to) == early.sum) { if (++early.good == EARLY_AFTER) LOG("[ring] what comes is whole at once, %u times of %u: taken without waiting a round", early.good, early.good); }
+    else { early.off = 1; LOGE("[ring] what came was not whole at once, after %u that were: a round is waited for, as before", early.good); if (early.taken) { lost = 1; return end; } }
+  }
+  if (early.off || !wrote_new) return end;
+  wrote_new = 0;
+  __sync_synchronize();
+  u32 to = wrote, there = (to - at + RING) % RING;
+  if (to & 3 || at & 3 || !there || there > (newest - at + RING) % RING || there <= (end - at + RING) % RING) return end;      /* the last: known already */
+  if (early.good < EARLY_AFTER || early.taken % 16 == 0) { early.from = at; early.to = to; early.sum = sum_of(at, to); early.waits = 1; }
+  if (early.good < EARLY_AFTER) return end;
+  early.taken++;
+  return to;
+}
 
 /* The unit's player is set up for 748 x 480 and its decoder fails with anything larger. So larger pictures are taken out before it sees them,
  * and it goes on waiting for its first one, as it does while nothing moves on the phone. Of the threads that wait for the ring's event only the
@@ -699,8 +731,11 @@ static DWORD guard(void *unused)
     }
     left = ring->got;
     int others = ring->used || ring->stop;
+    int more = !r && arrived && wrote != ring->put;
+    if (more) { wrote = ring->put; __sync_synchronize(); wrote_new = 1; }
     if (others) SetEvent(ring_event);
     ReleaseMutex(ring_lock);
+    if (more) SetEvent(arrived);
     if (others) Sleep(10);                             /* so that it is the other one that waits now */
   }
   return 0;
@@ -715,9 +750,10 @@ static int open_ring(void)
     ring_lock = CreateMutexW(0, 0, L"DIPOQUEUELOCK"); ring_event = CreateEventW(0, 0, 0, L"DIPOQUEUEEVENT");
     if (!(picture = ihu_alloc(RING)) || !ring_lock || !ring_event) return 0;
     ring = r;
+    if (!carplay_plane) arrived = CreateEventW(0, 0, 0, 0);
     if (thread_start("guard", guard, 0, 0, 100)) guarded = &r->used;
   }
-  at = seen = ring->put; was_behind = 0;
+  at = seen = settled = ring->put; was_behind = 0; seen_at = GetTickCount();
   got_before = ring->got; got_moved = GetTickCount();
   begun = 0; first_seen = 0; need_key = 1; lost = 0;
   LOG("[ring] open: put %u, got %u, used %u, %u open it", ring->put, ring->got, ring->used, ring->readers);
@@ -759,11 +795,13 @@ IN_RUN void show_picture(const picture_way *way, u32 n, u32 now)
 enum { IDLE_MS = 1000 };
 IN_RUN void read_ring(const picture_way *way, u32 now)
 {
-  u32 end = seen, behind = (ring->put - at + RING) % RING;
-  seen = ring->put;
+  u32 end, behind = (ring->put - at + RING) % RING, newest = ring->put;
   __sync_synchronize();
-  if (behind < was_behind) { LOGE("[ring] overtaken by the writer"); at = seen; was_behind = 0; lost = 1; return; }
+  if (now - seen_at >= 4) { settled = seen; seen = newest; seen_at = now; }      /* run() may come round sooner than that when something arrives */
+  if (behind < was_behind) { LOGE("[ring] overtaken by the writer"); at = seen = settled = newest; was_behind = 0; lost = 1; return; }
+  end = (settled - at + RING) % RING <= (newest - at + RING) % RING ? settled : at;      /* taken early: read on further than that already */
   if (ring->got != got_before || !ring->used) { got_before = ring->got; got_moved = now; if (first_seen) begun = 1; }
+  if (!way->under && begun) end = early_end(end, newest);
   if (!begun) {                                        /* the unit's player goes first: it gets its decoder before we ask for one */
     was_behind = behind;
     if (behind && !first_seen) { first_seen = now; got_moved = now; LOG("[ring] something comes"); }
@@ -776,12 +814,12 @@ IN_RUN void read_ring(const picture_way *way, u32 now)
     if (at == RING && end != RING) at = 0;
     if (at == end || at + 4 == end) break;             /* nothing, or only its length */
     u32 n = *(volatile u32 *)(ring->data + at), from = at + 4, part = RING - from;
-    if (!n || n > RING - 8) { LOGE("[ring] a length of %x at %u", n, at); at = seen; lost = 1; break; }
+    if (!n || n > RING - 8) { LOGE("[ring] a length of %x at %u", n, at); at = seen = settled = newest; lost = 1; break; }
     if (n < part) part = n;
     copy_fast(picture, (const void *)(ring->data + from), part);
     copy_fast(picture + part, (const void *)ring->data, n - part);
     u32 next = part < n ? ((n + 3) & ~3u) - part : from + ((n + 3) & ~3u);
-    if ((ring->put - at + RING) % RING < behind) { LOGE("[ring] overtaken by the writer while reading"); at = ring->put; lost = 1; break; }
+    if ((ring->put - at + RING) % RING < behind) { LOGE("[ring] overtaken by the writer while reading"); at = seen = settled = ring->put; lost = 1; break; }
     behind = (ring->put - next + RING) % RING;
     at = next;
     if (n != 8) { show_picture(way, n, now); if (way->under) picture_left = 0; } else if (way->under) { trace_stamp(picture); picture_left = time_left(picture); }
@@ -825,8 +863,14 @@ void keep_mark(const wchar_t *name, int on) { if (on) leave_mark(name); else no_
 
 /* the map for the driver display: whether it was on, and whether the unit went down with it (map.c) */
 void map_mark(int rate) { keep_mark(L"dim-30", rate == 30); keep_mark(L"dim-60", rate == 60); }
-void map_trying(int on) { if (on) leave_mark(L"map-try"); else { no_mark(L"map-try"); no_mark(L"map-try-2"); } }
+void map_trying(int on) { if (on) leave_mark(L"map-try"); else { no_mark(L"map-try"); no_mark(L"map-try-2"); } }      /* map-try-2: up to 0.7.2 it took two of them */
 void map_asking(int on) { static int is; if (is != on) keep_mark(L"key-try", is = on); }
+void went_down(int map, int pinch)                     /* V60 0.8.0: both are off until they are chosen anew, and the page says why */
+{
+  if (map) { leave_mark(L"map-down"); map_mark(0); }
+  if (pinch) { leave_mark(L"pinch-down"); no_mark(L"two-fingers"); }
+  map_trying(0);                                       /* last: if it goes down right now, the next start does this once more */
+}
 static void map_remembered(void)
 {
   if (there(L"key-try")) { LOGE("[map] the last start ended while the iPhone was asked for a whole picture of the map: not asked any more"); no_mark(L"key-try"); leave_mark(L"key-bad"); }
@@ -838,9 +882,10 @@ static void map_remembered(void)
   dim_typed = there(L"map-type");                      /* 0.7.0 */
   dim_chip = there(L"map-chip");                       /* up to 0.3.0 the page had a choice, in dim-chip: not read any more */
   if (there(L"soft-try")) { LOGE("[map] the last start ended while the processor's decoder began: the unit's own is used"); no_mark(L"soft-try"); dim_chip = 1; leave_mark(L"map-chip"); }
+  /* V60 0.8.0: once is enough, and two fingers go too, as it may have been either's code in DiPO.exe. A tester's whole unit restarted as an adapter for CarPlay without a cable was used (1 January 2027; why is not known) */
+  if (there(L"map-try")) { LOGE("[map] the last run ended without a word soon after an iPhone had connected: what goes into DiPO.exe is left off"); went_down(rate != 0, there(L"two-fingers")); rate = 0; }
+  if (there(L"map-down")) dim_state = DIM_WENT_DOWN;
   if (!rate) return;
-  if (there(L"map-try-2") && there(L"map-try")) { LOGE("[map] twice the unit went down while the iPhone connected: it is left off"); map_trying(0); map_mark(0); dim_state = DIM_GIVEN_UP; return; }
-  if (there(L"map-try")) { LOG("[map] the unit went down while the iPhone connected"); leave_mark(L"map-try-2"); no_mark(L"map-try"); }
   LOG("[map] it was on, %d a second", rate);
   map_was_on(rate);
 }
@@ -968,7 +1013,7 @@ IN_RUN int run(const picture_way *way, u32 looked)
   static int back, returned;                           /* the last answer was ANSWER_BACK; so often in a row */
   static u32 asked_at;                                 /* static: rarely needed, and the loop is short of registers */
   const rejoin_way *again = way->under ? build->kind->again : 0;
-  for (;; Sleep(4)) {
+  for (;; way->under || !arrived ? Sleep(4) : (void)WaitForSingleObject(arrived, 4)) {
     u32 now = GetTickCount();
     if (trying) settle(now);
     if (ending) return 1;
@@ -984,7 +1029,7 @@ IN_RUN int run(const picture_way *way, u32 looked)
       if (!look()) {
         LOGE("[car] DiPO.exe has ended");
         { void (*beat)(unsigned, int) = carplay_beat; if (beat) beat(now, -1); }      /* V60: -1: there is nothing to read any more */
-        map_gone(); pinch_gone(); into_gone();
+        fuse_blown(); map_gone(); pinch_gone(); into_gone();
         calls = 0; area_was[2] = 0; player_gets = ALL; carplay_link = LINK_NONE; carplay_size = 0;      /* its handle stays open: the other thread may be using it */
         if (phase >= WAITING) { turn_to(WAITING); end_live(LIVE_NO); }      /* there is nobody to give it back to */
         return 0;
@@ -993,6 +1038,7 @@ IN_RUN int run(const picture_way *way, u32 looked)
     }
     map_beat(now, (int)is.session);
     if (pinch_wakes) pinch_beat(now, (int)is.session);
+    fuse_beat(now, (int)is.session);
     /* from alew3's core (c4ec6ad): it may be made only after the iPhone has come, and without it the unit's own player gets the large pictures. A few times only: shared() makes a small one for a moment if there is none */
     static u32 opened, opened_at;
     if (!ring && carplay_link == LINK_PHONE && opened < 5 && now - opened_at >= 1000) { opened++; opened_at = now; open_ring(); }

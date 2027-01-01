@@ -74,7 +74,7 @@ def look(name):
     inside = box.mapRectToScene(box.boundingRect())
 
     def walk(item):
-        if not item.isVisible():
+        if not item.isVisible() or item.objectName() == "themeLive":      # the small home page on the theme's page is a picture of it: its texts are looked at on the home page itself
             return
         text = item.property("text")
         if text and item.property("contentWidth") is not None:
@@ -147,7 +147,7 @@ for m in (0, 599, 600, 659, 1200, 1439): tell(clock=m); check("the time at %d" %
 for w, name in enumerate(("neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota")): tell(weekday=w); check(name, text("date").startswith(name + " "), text("date"))
 for m, name in enumerate(("ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince")): tell(month=m + 1, day=28, weekday=1); look("home, month %d" % (m + 1)); check(name, text("date") == "pondělí 28. " + name, text("date"))
 place(3); look("tile, long date"); place(4); commands.clear(); asked("nothing of it asks for anything", 0)
-check("nothing that the driver display has too: no range, no fuel use, no state of the tyres", not any(part(n) for n in ("range", "average", "status", "tileRange")) and not shown("low"))
+check("nothing that the driver display has too: no fuel use, no state of the tyres, and the range only if the driver turns it on (0.8.0)", not any(part(n) for n in ("average", "status", "tileRange")) and not shown("range") and not shown("low"))
 tell(carState=-1); look("home, silent car"); check("a car that says nothing: no word of it here", not shown("low")); tell(carState=1); tap("toCar"); check("the car sends no tyres: there is no page of them", scr() == "home")
 tell(tyre0=2400, tyre1=2400, tyre2=2350, tyre3=2400); look("home, all well"); check("tyres are well: not a word", not shown("low"))
 
@@ -180,7 +180,7 @@ tap("language"); did("as the unit has it", (46, 0)); tell(langSet=0, lang=1); ch
 check("the map is off: said beside its row", text("dialsSays") == "vypnuto", text("dialsSays")); tap("toDials"); check("its page", scr() == "dials" and part("dials0").property("on") and not part("dials1").property("on")); did("nothing by going there"); look("dials, off")
 tap("dials0"); did("off is off"); tap("dials1"); did("on: 60 a second, and what decodes it is left as it was chosen", (4, 60)); tell(dimRate=60, dim=1); check("shown", part("dials1").property("on") and not part("dials0").property("on")); tap("dials1"); did("not twice")
 for route in (0, 1, 2):
-    for dim in (-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): tell(dim=dim, route=route); look("dials, map %d %d" % (dim, route)); check("map %d" % dim, part("dials1").property("on") == (dim > 0 or dim < -3) and part("dials0").property("on") != part("dials1").property("on"))
+    for dim in (-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): tell(dim=dim, route=route); look("dials, map %d %d" % (dim, route)); check("map %d" % dim, part("dials1").property("on") == (dim > 0 or dim in (-4, -5)) and part("dials0").property("on") != part("dials1").property("on"))
 tell(route=2, dim=5); check("a route in the car's own navigation: said", "navigace auta" in text("dimSays"), text("dimSays")); tell(route=0)
 check("as installed: nothing of ours without a route, the map with one", part("idle3").property("on") and part("guided0").property("on") and part("far0").property("on") and part("plain0").property("on") and shown("previewOwn") and not shown("previewClock") and not shown("hills"))
 tap("idle3"); did("what is chosen is not chosen again")
@@ -205,7 +205,7 @@ for i in (1, 2, 3, 0):
 tap("tint0"); did("what is chosen is not chosen again"); tell(dialTint=7); check("a number that is none: white", part("previewClock").property("color").name() == "#ffffff"); tell(dialTint=0)
 tap("dials0"); did("off", (4, 0)); tell(dim=0, dimRate=0, dialIdle=3, dialClock=0); tap("back"); check("back leads to the settings", scr() == "set"); tell(dim=5); check("on: said there", text("dialsSays") == "zapnuto"); tell(dim=0)
 # 0.7.0: the car's paint and wheels
-tap("toLook")
+tap("toLook"); tap("toCarLook")
 src = lambda item: str(item.property("source").toString()).split("/")[-1]; layers = lambda among_: (src(part("paint", part(among_))), src(part("wheel", part(among_))))
 
 
@@ -225,13 +225,13 @@ own_picture(660, 278); tell(ownCar=1, ownSaid=1); wait(300)
 check("taken: it is read and shown instead of the car, its paint and its wheels", status(own("look")) == 1 and own("look").isVisible() and came("look") == "" and not part("paint", part("look")).isVisible() and not part("wheel", part("look")).isVisible(), status(own("look")))
 check("said, with the way back", text("ownSays") == "Obrázek je načtený." and shown("ownDrop"), text("ownSays")); look("look, own")
 r = place_of(own("look")); painted = (own("look").property("paintedWidth"), own("look").property("paintedHeight")); check("as wide as its frame", (r.width(), r.height()) == (660, 290) and abs(painted[0] - 660) < 1 and abs(painted[1] - 278) < 1, (r, painted))
-tap("back"); check("said in the settings", text("lookSays") == "vlastní obrázek", text("lookSays")); tap("back"); wait(200)
+tap("back"); check("0.8.0: said on the page of the theme and the car", text("carSays") == "vlastní obrázek", text("carSays")); tap("back"); check("and the settings name the theme alone", text("lookSays") == "Původní", text("lookSays")); tap("back"); wait(200)
 check("the home page has it, on the ground without a car", status(own("home")) == 1 and own("home").isVisible() and came("home") == "" and src(part("scene")) == "prazdno.png" and (place_of(own("home")).x(), place_of(own("home")).width()) == (place_of(part("scene")).x() + 44, 660), place_of(own("home"))); look("home, own")
 place(3); wait(200); check("and the tile, smaller", status(own("tile")) == 1 and own("tile").isVisible() and came("tile") == "" and src(part("tileScene")) == "prazdno-dlazdice.png" and place_of(own("tile")).width() == 517, place_of(own("tile"))); look("tile, own"); place(4); wait(100); tell(scene=1); wait(60); check("another ground under it", src(part("scene")) == "" and own("home").isVisible()); look("home, own on black"); tell(scene=0)
 tell(ownCar=0); own_picture(500, 700); tell(ownCar=1); wait(300); check("a tall one is fitted in and stands on the lower edge", status(own("home")) == 1 and abs(own("home").property("paintedHeight") - 290) < 1 and own("home").property("paintedWidth") < 220, own("home").property("paintedWidth")); look("home, own tall")
 tell(ownCar=0); open(OWN, "wb").write(open(OWN, "rb").read()[:60]); tell(ownCar=1, ownSaid=1); wait(300)
 check("a file that Qt cannot read: the car it came with stays, with its paint", status(own("home")) == 3 and not own("home").isVisible() and came("home") == "uvod.png" and layers("home") == ("", "") and part("paint", part("home")).isVisible(), status(own("home"))); look("home, own bad")
-tap("toSet"); tap("toLook"); check("its page opens on the own picture and says so", shown("ownTake") and "nejde zobrazit" in text("ownSays"), text("ownSays")); look("look, own bad")
+tap("toSet"); tap("toLook"); tap("toCarLook"); check("its page opens on the own picture and says so", shown("ownTake") and "nejde zobrazit" in text("ownSays"), text("ownSays")); look("look, own bad")
 tell(ownSaid=0); wait(60); check("0.7.2: the same file after a new start, when nothing was said yet: it does not say that the own picture is shown", text("ownSays") == "Uložený obrázek nejde zobrazit. Zůstává původní auto.", text("ownSays")); look("look, own bad after a start"); tell(ownSaid=1)
 tap("ownDrop"); did("the car it came with is asked for", (49, 0)); tell(ownCar=0, ownSaid=0); os.remove(OWN); check("and shown, on the same part of the page", text("ownSays") == "Ukazuje se původní auto." and not shown("ownDrop") and layers("look") == ("", "") and status(own("look")) == 0, (text("ownSays"), layers("look"), status(own("look"))))
 check("nothing is kept to try again", not shown("ownAgain")); tell(ownKept=1); check("one that a start turned off is offered once more, with why", shown("ownAgain") and not shown("ownDrop") and "vypnutý" in text("ownSays"), text("ownSays")); look("look, own off"); commands.clear(); tap("ownAgain"); did("and asked for", (49, 2)); tell(ownKept=0)
@@ -239,12 +239,12 @@ tap("lookMore"); check("the paints again", not shown("ownTake"))
 tap("back"); tap("back")
 
 # the car's model: a sketch over the picture without a car
-tap("toSet"); tap("toLook"); tell(paint=0, wheel=0); commands.clear(); check("the basic picture is chosen, with its paints", shown("model7") and src(part("sketch", part("look"))) == ""); tap("model0"); did("what is chosen is not chosen again")
+tap("toSet"); tap("toLook"); tap("toCarLook"); tell(paint=0, wheel=0); commands.clear(); check("the basic picture is chosen, with its paints", shown("model7") and src(part("sketch", part("look"))) == ""); tap("model0"); did("what is chosen is not chosen again")
 for i, name in enumerate(["v60", "s60", "v90", "s90", "xc60", "xc90", "xc40"], 1): tap("model%d" % i); did("the car %s" % name, (50, i)); tell(model=i, paint=11, wheel=1); wait(60); check(name + " is drawn, without paint and wheels", src(part("sketch", part("look"))) == name + ".png" and status(part("sketch", part("look"))) == 1 and layers("look") == ("", "") and not shown("wheel1"), layers("look")); look("look, " + name)
-tap("back"); check("said in the settings, by its name", text("lookSays") == "XC40", text("lookSays")); tap("back"); check("the home page has it, over the picture without a car", src(part("sketch", part("home"))) == "xc40.png" and came("home") == "" and status(part("scene")) == 1); look("home, xc40")
+tap("back"); check("0.8.0: said on the page of the theme and the car, by its name", text("carSays") == "XC40, Hory", text("carSays")); tap("back"); check("and in the settings after the theme", text("lookSays") == "Původní, XC40", text("lookSays")); tap("back"); check("the home page has it, over the picture without a car", src(part("sketch", part("home"))) == "xc40.png" and came("home") == "" and status(part("scene")) == 1); look("home, xc40")
 place(3); wait(100); check("and the tile too", src(part("sketch", part("tile"))) == "xc40.png" and status(part("sketch", part("tile"))) == 1); look("tile, xc40"); place(4); wait(100)
 # what lies behind the car
-check("the hills, unless another is chosen", src(part("scene")) == "prazdno.png"); tap("toSet"); tap("toLook"); commands.clear()
+check("the hills, unless another is chosen", src(part("scene")) == "prazdno.png"); tap("toSet"); tap("toLook"); tap("toCarLook"); commands.clear()
 for i, (file, name) in enumerate([("prazdno.png", "Hory"), ("", "Černá"), ("studio.png", "Studio"), ("zare.png", "Polární záře")]):
     tell(scene=i); wait(60); check("behind the car: " + name, text("sceneName") == name, text("sceneName")); tap("sceneNext"); did("the next one", (51, (i + 1) % 4)); look("look, scene %d" % i); tell(model=0); wait(40); look("look, scene %d, basic" % i); place(3); wait(80); check("the tile has it", src(part("tileScene")) == file.replace(".png", "-dlazdice.png") and status(part("tileScene")) == (1 if file else 0), src(part("tileScene"))); look("tile, scene %d" % i); place(4); root.setProperty("scr", "home"); wait(60); check("the home page has it", src(part("scene")) == file and status(part("scene")) == (1 if file else 0)); look("home, scene %d" % i); root.setProperty("scr", "look"); tell(model=6)
 tell(scene=77); check("a number that is none: the hills", text("sceneName") == "Hory"); tell(scene=0); commands.clear(); root.setProperty("scr", "home")
@@ -264,11 +264,11 @@ root.setProperty("scr", "set"); wait(50)
 tell(live=0, pictureHeight=0, car=1, dim=0); wait(1000); check("still in the settings", scr() == "set", scr()); commands.clear()
 tap("swPinch"); did("two fingers: on", (6, 2))
 for pinch in (-2, -1, 0, 1, 2, 3): tell(pinch=pinch); look("set, fingers %d" % pinch); check("fingers %d" % pinch, part("swPinch").property("on") == (pinch in (-2, 1, 2, 3)))
-tap("swPinch"); did("off", (6, 1)); tell(pinch=0); tap("back"); commands.clear(); tap("map"); did("the map's button turns it on", (4, 60)); check("and stays", scr() == "home")
-tell(dim=5, dialGuided=0, dialIdle=3); commands.clear(); tap("map"); did("0.7.2: on already: a tap asks for the clock at all times, also where the car's own window was chosen, and does not turn the map off", (41, 2), (40, 0)); tell(dialGuided=2, dialIdle=0); check("shown by a dot in place of the bar", shown("mapOn") and part("mapOn").width() == 6); look("home, dials show the clock"); tap("map"); did("once more: the map again while a route is guided, and what is shown without one stays", (41, 0)); tell(dialGuided=0); check("the bar again", part("mapOn").width() == 40); tell(dialIdle=1, dialGuided=1); tap("map"); did("a clock chosen for the time without a route is left as it is", (41, 2)); tell(dim=0, dialGuided=0, dialIdle=3); commands.clear()
+tap("swPinch"); did("off", (6, 1)); tell(pinch=0); tap("back"); commands.clear(); tap("map"); did("the map's button while it is off: nothing is turned on yet"); check("but the page with the warning about adapters opens", scr() == "dials" and "adaptérem" in text("dimSays"), (scr(), text("dimSays"))); root.setProperty("scr", "home"); wait(50)
+tell(dim=5, dialGuided=0, dialIdle=3); commands.clear(); tap("map"); did("0.7.2: on already: a tap asks for the clock at all times, also where the car's own window was chosen, and does not turn the map off", (41, 2), (40, 0)); tell(dialGuided=2, dialIdle=0); check("shown by a dot in place of the bar", shown("mapOn") and part("mapOn").width() == 6); look("home, dials show the clock"); tap("map"); did("once more: the map again while a route is guided, as it was chosen (0.8.0: with the song's line if that was chosen; the program keeps which), and what is shown without one stays", (41, 3)); tell(dialGuided=0); check("the bar again", part("mapOn").width() == 40); tell(dialIdle=1, dialGuided=1); tap("map"); did("a clock chosen for the time without a route is left as it is", (41, 2)); tell(dim=0, dialGuided=0, dialIdle=3); commands.clear()
 for route, dim, words in ((0, 0, ""), (0, 1, ""), (0, 2, "připoj"), (0, 3, ""), (0, 4, "neposílá"), (1, 5, ""), (2, 5, ""), (0, -1, "nejde"), (0, -3, "nejde"), (0, -4, "nejde"), (0, -5, "vypnula")):
     for low in (2400, 1500): tell(dim=dim, route=route, tyre0=low); look("home, map %d %d %d" % (dim, route, low)); check("map %d: a word only where there is something to do" % dim, words in text("mapText") and bool(words) == shown("mapText"), text("mapText"))
-    check("map %d: the button shows it, by its bar" % dim, shown("mapOn") == (dim > 0 or dim < -3))
+    check("map %d: the button shows it, by its bar" % dim, shown("mapOn") == (dim > 0 or dim in (-4, -5)))
 was = root.property("car"); tell(car=2, route=0, tyre0=2400)
 for dim, words in ((0, "Zkratky jdou jen s mapou mezi budíky"), (1, "Zkratky jdou jen s mapou mezi budíky"), (3, "Čekám na mapu z iPhonu"), (5, ""), (2, "Pro mapu odpoj a připoj iPhone")):
     tell(dim=dim); wait(60); look("home, iPhone, map %d" % dim); check("second build: with an iPhone, map %d: why the shortcuts are grey, or nothing when they are not" % dim, text("mapText") == words and part("icon1", part("home")).property("source").toString().endswith("-ne.png") == (dim != 5), text("mapText"))
@@ -396,8 +396,24 @@ tap("swBack"); did("back after the camera: asked for", (37, 1)); tell(cameraBack
 tap("swSize"); did("the large size kept: asked for", (38, 1)); tell(keepSize=1); check("and shown", part("swSize").property("on")); tap("swSize"); did("and off", (38, 0)); tell(keepSize=0)
 tap("swChip"); did("0.7.0: the video chip for the map: asked for", (5, 1)); tell(dimChip=1); check("and shown", part("swChip").property("on") and "vypni to" in text("chipSays")); look("lab, second half on"); tap("swChip"); did("and off", (5, 0)); tell(dimChip=0)
 tap("labMore"); check("the third page of it", shown("swTyped") and not shown("swKey") and not shown("swBoot")); tap("swTyped"); did("the map through an adapter without a cable: asked for", (48, 1)); tell(dimTyped=1); check("shown, with when it is for", part("swTyped").property("on") and "adaptérem" in text("typedSays") and "kabelem" in text("typedSays")); look("lab, adapter"); tap("swTyped"); did("and off", (48, 0)); tell(dimTyped=0); tap("labMore"); check("and round to the first", shown("swKey") and not shown("swTyped"))
-tap("labMore"); tap("labMore"); check("0.7.2, not the owner's build: the copy of the car's CarPlay programs is not offered", not shown("saveLib")); tap("labMore")
-tap("labMore"); tap("labMore"); check("0.7.2: a lower map from the iPhone for the song's line: a switch on the third page, off", shown("swLow") and not part("swLow").property("on") and "ořízne" in text("lowSays")); tap("swLow"); did("asked for", (52, 1)); tell(dimLow=1); check("shown", part("swLow").property("on")); look("lab, lower map"); tap("swLow"); did("and off", (52, 0)); tell(dimLow=0); tap("labMore")
+# 0.8.0: one build for all. The part for developers is hidden until seven taps on the title of the settings and the code; the page only asks, the program decides (command 56)
+tap("labMore"); tap("labMore"); check("0.8.0: the copy of the car's CarPlay programs is not offered while the part for developers is hidden", not shown("saveLib") and not shown("devHide")); tap("labMore"); tap("labBack"); commands.clear(); tell(appVer=8 << 8)
+for i in range(6): tap("toDev")
+check("six taps on the title open nothing", not shown("devPad")); wait(3300); tap("toDev"); check("nor does a seventh after a while", not shown("devPad"))
+for i in range(6): tap("toDev")
+check("seven in a row open the keys, with the version", shown("devPad") and text("devVersion") == "SensPlay 0.8.0" and text("devSays") == "Zadej kód.", text("devVersion")); look("set, dev keys")
+tap("devKey1"); tap("devKey2"); tap("devBack"); tap("devKey9"); tap("devKey9"); did("nothing is asked before four digits"); tap("devKey0"); did("the fourth sends them", (56, 11990)); tap("devKey5"); did("and no fifth")
+tell(devSaid=2); check("a wrong code: said, and the keys are empty again", shown("devPad") and text("devSays") == "Kód nesedí." and str(part("devPad").property("typed")) == ""); look("set, dev wrong")
+tap("devKey0"); check("the next digit takes the words away", text("devSays") == "Zadej kód."); tap("devKey0"); tap("devKey0"); tap("devKey7"); did("a code that begins with noughts", (56, 10007)); tell(devSaid=2)
+tap("devClose"); check("closed without a code: the settings, nothing opened", not shown("devPad") and scr() == "set" and root.property("dev") == 0)
+for i in range(7): tap("toDev")
+for d in "2027": tap("devKey" + d)
+did("the code", (56, 12027)); tell(dev=1, devSaid=1); wait(100); check("right: the keys close and the trials open", not shown("devPad") and scr() == "lab", scr())
+tap("labMore"); tap("labMore"); check("the part for developers is open: the copy of the car's CarPlay programs for the icon is on the third page, and says that it only reads and is not to be published", shown("saveLib") and "Jen čte" in text("libSays") and "nezveřejňuj" in text("libSays"), text("libSays")); tap("saveLib"); did("asked for", (31, 0)); tell(dumpSaid=1); tap("saveLib"); did("not twice while it runs"); check("and said", text("libDumpSays") == "Čtu soubor"); tell(dumpSaid=3); check("and when it is there", text("libDumpSays") == "Uloženo na flashku"); look("lab, data for the icon"); tell(dumpSaid=0); check("0.8.0: a missing icon in the car's menu: a switch for everybody, off", shown("swIcon") and not part("swIcon").property("on") and "Jen když soubor chybí" in text("iconSays"), text("iconSays")); tap("swIcon"); did("asked for", (59, 1)); tell(iconFill=1, iconSaid=43); wait(60); check("on, and it says when one was put back", part("swIcon").property("on") and text("iconSays").startswith("Doplněno"), text("iconSays")); look("lab, icon put back"); tell(iconSaid=13); wait(60); check("and not when none was", "Jen když" in text("iconSays")); tap("swIcon"); did("off", (59, 0)); tell(iconFill=0, iconSaid=11)
+tap("labMore"); check("it is not on the other pages", not shown("saveLib")); tap("labMore"); tap("labMore"); check("it can be hidden again", shown("devHide")); tap("devHide"); did("asked for", (56, 0)); tell(dev=0, devSaid=0); check("and then the copy is not offered; the switch of the icon stays", not shown("saveLib") and shown("swIcon"))
+tap("labMore")
+tap("labMore"); tap("labMore"); check("0.8.0: the range on fuel is not among the trials: its switch is on the page of the theme", not shown("swRange")); tap("labMore")
+tap("labMore"); tap("labMore"); check("0.8.0: the lower map from the iPhone is no longer offered (the car, 1 January 2027: it left an empty strip under the map and cut the arrival off)", not shown("swLow")); tell(dimLow=1); wait(60); check("one who has it on from 0.7.2 can turn it off, and is told to", shown("swLow") and part("swLow").property("on") and "Vypni" in text("lowSays"), text("lowSays")); look("lab, lower map"); tap("swLow"); did("off", (52, 0)); tell(dimLow=0); wait(60); check("and then it is gone", not shown("swLow")); tap("labMore")
 tap("swMore"); did("0.7.0: the car's own notes with the log: asked for", (47, 1)); tell(logFull=1); check("shown, and what they are is said", part("swMore").property("on") and "Píše je auto" in text("moreSays")); look("lab, more in the log"); tap("swMore"); did("and off", (47, 0)); tell(logFull=0)
 check("the copy of the car's program is not offered while the song's place is not missing", not shown("saveDump") and not shown("songSays")); tell(songOn=1, songState=-2); look("lab, song not found"); check("offered when it was not found, with what to do", shown("saveDump") and "nezveřejňuj" in text("songSays"), text("songSays"))
 tap("saveDump"); did("the copy for a stick is asked for", (31, 0)); tell(dumpSaid=1); tap("saveDump"); did("not twice while it runs"); check("and said", text("dumpSays") == "Čtu soubor", text("dumpSays"))
@@ -426,7 +442,7 @@ tell(car=2); wait(200); check("an iPhone is there and nothing is in the way: no 
 # ---- 0.7.0: English. Every text of the pages has its counterpart, each page is looked at once more, and nothing Czech is left on it ----
 import glob, json, re, shutil, tempfile
 words = json.loads("{" + open(os.path.join(PKG, "qml", "Words.js"), encoding="utf-8").read().split("var en = {", 1)[1].rsplit("}", 1)[0] + "}")
-sources = sorted(glob.glob(os.path.join(PKG, "qml", "*.qml"))) + [os.path.join(PKG, "qml", n) for n in ("Paint.js", "Models.js")]
+sources = sorted(glob.glob(os.path.join(PKG, "qml", "*.qml"))) + [os.path.join(PKG, "qml", n) for n in ("Paint.js", "Models.js")]      # Skins.js has its English beside each name
 literals = [(os.path.basename(f), json.loads('"' + m + '"'), bool(through)) for f in sources for line in open(f, encoding="utf-8") for through, m in re.findall(r'(\bw\()?"((?:[^"\\]|\\.)*)"', line.split(" //")[0] if not line.lstrip().startswith("//") else "")]
 used = [m for f, m, through in literals if through or m in words]
 check("the pages have texts", len(used) > 150, len(used)); check("each has its English", not [u for u in used if u not in words], [u for u in used if u not in words]); check("and no English is left over", not [k for k in words if k not in used], [k for k in words if k not in used])
@@ -456,19 +472,22 @@ tell(logSaid=1); root.setProperty("logWaits", True); english("set, log stuck"); 
 for pinch in (-2, -1, 0, 1, 2): tell(pinch=pinch); english("set, fingers %d" % pinch)
 tell(pinch=0, dim=5); english("set, map on"); tap("toDials")
 for route in (0, 1, 2):
-    for dim in (-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): tell(dim=dim, route=route); english("dials, map %d %d" % (dim, route))
+    for dim in (-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): tell(dim=dim, route=route); english("dials, map %d %d" % (dim, route))
 tell(route=0, dim=5)
 for idle in range(4):
     for guided in range(3): tell(dialIdle=idle, dialGuided=guided); english("dials, %d %d" % (idle, guided))
 for state in (-1, -2, 2): tell(songOn=1, songState=state); english("dials, song state %d" % state)
 tell(songOn=0, songState=0, dimFar=1, dimFarSlow=1); english("dials, far gave way"); tell(dimFar=0, dimFarSlow=0, dialIdle=3, dialGuided=0, dim=0); tap("back")
-tap("toLook"); english("look"); tap("lookMore"); english("look, own")
+tap("toLook"); tap("toCarLook"); english("look"); tap("lookMore"); english("look, own")
 for said in (-1, -2, -3, -4, -5, -6, 1): tell(ownSaid=said); english("look, own %d" % said)
 tell(ownSaid=0, ownKept=1); english("look, own off"); tell(ownKept=0)
-own_picture(660, 278); tell(ownCar=1, ownSaid=1); wait(300); english("look, own taken"); tell(ownSaid=0); english("look, own there"); tap("back"); english("set, own"); tell(ownCar=0); os.remove(OWN); tap("toLab"); english("lab")
+own_picture(660, 278); tell(ownCar=1, ownSaid=1); wait(300); english("look, own taken"); tell(ownSaid=0); english("look, own there"); tap("back"); english("theme, own"); tap("back"); english("set, own"); tell(ownCar=0); os.remove(OWN); tap("toLab"); english("lab")
 tell(songOn=1, songState=-2)
 for said in range(7): tell(dumpSaid=said); english("lab, copy %d" % said)
+tap("labMore"); tap("labMore"); tell(dimLow=1); wait(60); check("en: the lower map that is still on is there to be turned off", shown("swLow")); english("lab, lower map"); tell(dimLow=0); tell(dev=1, iconSaid=43); english("lab, icon put")
+tell(dev=0, iconSaid=0); tap("labMore")
 tell(songOn=0, songState=0, dumpSaid=0, keyLearning=1); english("lab, key asks"); tell(keyLearning=0, keyCode=0x01000083, keyCount=3, keyLearnt=0x01000080); english("lab, key"); tell(lateKeys=0); english("lab, no keys"); tell(lateKeys=1, keyCode=0, keyCount=0, keyLearnt=0); tap("labMore")
+s_ = scr(); root.setProperty("scr", "set"); root.setProperty("devPad", True); tell(devSaid=2); english("set, dev wrong"); tell(devSaid=0); english("set, dev keys"); root.setProperty("devPad", False); root.setProperty("scr", s_); wait(100)      # 0.8.0
 for state in (-2, -1, 0, 1, 2, 3): tell(boot=state); english("lab, boot %d" % state)
 tell(boot=0); tap("labBack"); tap("back"); tap("carplay"); english("cp, no iPhone"); tell(car=2)
 for live in (-1, -2, -3, -4, -5, 3, 1): tell(live=live); wait(1000); english("cp, live %d" % live)
@@ -539,13 +558,83 @@ tell(clockDim=OLD, dialIdle=3, dialTint=0); tap("back"); wait(60); tap("back"); 
 top = tempfile.mkdtemp(); one = os.path.join(top, "pkg"); shutil.copytree(os.path.join(PKG, "qml"), os.path.join(one, "qml"))
 js = open(os.path.join(one, "qml", "Paint.js"), encoding="utf-8").read(); head, paints = js.split("var paints = [", 1); paints, rest = paints.split("]\nvar wheels = [", 1); wheels, tail = rest.split("\n]", 1)
 open(os.path.join(one, "qml", "Paint.js"), "w", encoding="utf-8").write(head + "var paints = [" + paints.split("}")[0] + "}\n]\nvar wheels = [" + wheels.split("}")[0] + "}\n]" + tail)
+# 0.8.0: the look of the pages (qml/Skins.js): four themes, each with four or five colours. The look of old unless another is chosen; every theme has the same things on its home page
+THEMES = (("Původní", "Classic", ("Uhel", "Denim", "Soumrak", "Jehličí")), ("Dlaždice", "Tiles", ("Oranžová", "Denim", "Soumrak", "Jehličí", "Úsvit")), ("Klid", "Calm", ("Denim", "Soumrak", "Jehličí", "Úsvit", "Led")), ("Krajina", "Landscape", ("Soumrak", "Denim", "Jehličí", "Úsvit", "Led")))
+TX = {"Denim": "#eef1f5", "Soumrak": "#ece7e0", "Jehličí": "#ebf1ed", "Úsvit": "#f2ebe9", "Led": "#f4f5f6"}
+def at_home(name): item = part(name, part("home")); return item.property("text") if item and item.isVisible() else ""      # the tile and the theme's page have parts of the same names
+page_of = lambda name: str(part(name).property("source").toString()).split("/")[-1]
+def calm(): tell(lang=0, live=2, pictureHeight=856, lent=0, car=2, dim=5, route=1, dialGuided=0, dialIdle=0, clock=10 * 60 + 40, day=31, month=12, weekday=4, model=1, ownCar=0, paint=0, wheel=0, scene=0, clockMid=OLD, clockDim=OLD, tyre0=2400, tyre1=2400, tyre2=2400, tyre3=2400, carState=1, songOn=1, songIs=1, songTitle="Želva", songArtist="Olympic", navApp=0, logSaid=0, theme=0, tone=0); root.setProperty("scr", "home"); place(4); wait(200); commands.clear()
+calm()
+check("the look of old unless another is chosen: its pages", page_of("home") == "Home.qml" and page_of("tile") == "Tile.qml" and shown("clock"), (page_of("home"), page_of("tile")))
+tap("toSet"); wait(100); check("the settings name the theme and the car", text("lookSays") == "Původní, V60", text("lookSays")); tap("toLook"); wait(150)
+check("the page of the theme and the car: four themes, the first chosen, its four colours, and the way to the car", scr() == "theme" and all(text("themeName%d" % i) == THEMES[i][0] for i in range(4)) and part("theme0").property("on") and [text("toneName%d" % i) for i in range(4)] == list(THEMES[0][2]) and not part("tone4") and text("carSays") == "V60, Hory", [text("toneName%d" % i) for i in range(4)])
+look("theme page, classic")
+check("0.8.0: the range on fuel: a switch under the colours, off", shown("swRange") and not part("swRange").property("on")); tap("swRange"); did("asked for", (58, 1)); tell(rangeOn=1, range=640); check("shown", part("swRange").property("on")); look("theme page, range"); tell(lang=1); english("theme page, range"); tell(lang=0); tap("swRange"); did("and off", (58, 0)); tell(rangeOn=0)
+tap("theme0"); tap("tone0"); did("what is chosen is not chosen again")
+for n, (name, en, tones) in enumerate(THEMES):
+    tell(theme=0, tone=0); root.setProperty("scr", "theme"); wait(100); commands.clear()
+    if n: tap("theme%d" % n); did("theme %s: asked for with the colour it had last" % en, (57, n + 8 * 7))
+    tell(theme=n); wait(250)
+    check("%s: its pages" % en, page_of("home") == "Home%s.qml" % ("", "2", "3", "6")[n] and page_of("tile") == ("TileM.qml" if n else "Tile.qml") and part("theme%d" % n).property("on"), (page_of("home"), page_of("tile")))
+    check("%s: its colours by name" % en, [text("toneName%d" % i) for i in range(len(tones))] == list(tones) and not part("tone%d" % len(tones)), [text("toneName%d" % i) for i in range(len(tones))])
+    for t in range(len(tones)):
+        if t: tap("tone%d" % t); did("%s, colour %d: asked for" % (en, t), (57, n + 8 * t))
+        tell(tone=t); wait(200); look("theme page, %s %d" % (en, t))
+        root.setProperty("scr", "home"); wait(200); look("theme %s %d, home" % (en, t))
+        if n == 0: check("%s %d: the clock of old" % (en, t), shown("clock") and shown("date"))
+        else: want = "#f3f3f1" if n == 1 else TX[tones[t]]; check("%s %d: the clock is drawn in the theme's text colour" % (en, t), shown("date") and len(digits("clockFace")) == 5 and digits("clockFace")[0][6] == want, (digits("clockFace")[0][6], want))
+        root.setProperty("scr", "theme"); wait(100)
+    tell(tone=0); root.setProperty("scr", "home"); wait(200)
+    # the same things on every home page
+    tap("carplay"); wait(100); check("%s: CarPlay opens" % en, scr() == "cp"); root.setProperty("scr", "home"); wait(100); commands.clear()
+    for k in (1, 2, 3): tap("app%d" % k); wait(60); check("%s: shortcut %d asks the iPhone and CarPlay comes up" % (en, k), (21, k) in commands and scr() == "cp", commands); root.setProperty("scr", "home"); wait(100); commands.clear()
+    if n == 1:
+        tap("mapOff"); did("Tiles: the driver display is turned off", (4, 0)); tell(dim=0); wait(60); check("said, and why the shortcuts are grey", text("mapText") == "Zkratky jdou jen s mapou" and not part("map").property("on"), text("mapText")); look("theme Tiles, map off")
+        tap("map"); did("on: not without the page that warns"); check("Tiles: that page", scr() == "dials"); tap("dials1"); did("there it is turned on", (4, 60)); root.setProperty("scr", "home"); tell(dim=5); wait(60); check("it says what is there", text("mapText") == "Mapa", text("mapText")); tap("mapSwap"); did("a tap on the tile changes the map for the clock", (41, 2)); tell(dialGuided=2); wait(60); check("said", text("mapText") == "Hodiny", text("mapText")); tell(dialGuided=0)
+    else:
+        tap("map"); did("%s: the driver display's icon changes the map for the clock" % en, (41, 2)); tell(dim=0); wait(60); tap("map"); did("%s: off, it turns nothing on" % en); check("%s: but opens the page that warns" % en, scr() == "dials"); root.setProperty("scr", "home"); tell(dim=5)
+    tap("toSet"); wait(100); check("%s: the settings open and name the theme and the car" % en, scr() == "set" and text("lookSays") == name + ", V60", text("lookSays")); look("theme %s, set" % en)
+    if n == 1:
+        for what, sent in (("swAuto1", (10, 1)), ("swConnect1", (17, 1)), ("swButton0", (11, 0)), ("swPinch1", (6, 2)), ("nav1", (39, 1)), ("nav2", (39, 2)), ("saveLog", (15, 0)), ("language", (46, 2))): tap(what); did("Tiles, settings: " + what, sent)
+        tap("nav0"); tap("swAuto0"); did("what is chosen is not chosen again")
+        for said, words in ((1, "Ukládám"), (2, "Uloženo"), (3, "není"), (4, "nepřijala"), (0, "Zasuň")): tell(logSaid=said); look("theme Tiles, set, log %d" % said); check("Tiles, the log %d: said" % said, words in text("logSays"), text("logSays"))
+        for pinch in (-2, -1, 0, 1, 2, 3): tell(pinch=pinch); look("theme Tiles, set, fingers %d" % pinch)
+        tell(pinch=0); tap("toDials"); check("Tiles: the driver display's page", scr() == "dials"); tap("back"); tap("toLab"); check("Tiles: the trials", scr() == "lab"); tap("labBack")
+        for i in range(7): tap("toDev")
+        check("Tiles: seven taps on the title open the keys", shown("devPad")); look("theme Tiles, keys"); tap("devClose")
+    for page in ("dials", "lab", "look", "car"): root.setProperty("scr", page); wait(150); look("theme %s, %s" % (en, page))
+    root.setProperty("scr", "home"); wait(100)
+    for m in range(8): tell(model=m); wait(150); look("theme %s, model %d" % (en, m))
+    tell(model=1, car=1, dim=1); wait(100); look("theme %s, no iPhone" % en); check("%s: without an iPhone it says what to do" % en, "Připoj iPhone" in at_home("cpText").replace("\n", " "), at_home("cpText"))
+    tell(car=0); wait(60); look("theme %s, looking" % en); tell(car=2, dim=2, tyre0=1500, tyre3=1700); wait(100); look("theme %s, low and a hint" % en); check("%s: low tyres and what the map needs are said" % en, at_home("lowText") == "Nízký tlak ve 2 pneumatikách" and at_home("mapText") == "Pro mapu odpoj a připoj iPhone", (at_home("lowText"), at_home("mapText")))
+    tap("low"); check("%s: the warning leads to the tyres" % en, scr() == "car"); tap("back"); tell(dim=3); wait(60); look("theme %s, waits for the map" % en); tell(dim=5, tyre0=2400, tyre3=2400)
+    tap("toClock"); wait(150); check("%s: a tap on the clock opens its sheet" % en, shown("clockFont0")); look("theme %s, sheet" % en); tap("clockAway"); wait(60)
+    for f in range(6):
+        for s in range(3): tell(clockMid=styled(f, 4, s, 7)); wait(120); look("theme %s, clock %d size %d" % (en, f, s)); d = digits("clockFace"); check("%s, clock %d size %d: the chosen colour comes before the theme's" % (en, f, s), n == 0 or d[0][6] == "#efe58f" and part("date").property("color").name() == "#bfb772", d[0][6])
+    tell(clockMid=OLD, month=9, day=30, weekday=3); wait(100); look("theme %s, long date" % en)
+    # 0.8.0: the range on fuel next to the date, only if the driver wants it and the car says it
+    check("%s: no range unless it is wanted" % en, not at_home("range")); tell(rangeOn=1, range=640); wait(80); look("theme %s, range" % en); r = part("range", part("home")); edge = r.mapRectToScene(r.boundingRect()).right()
+    check("%s: the range on fuel next to the longest date, clear of the settings' button" % en, at_home("range") == "palivo 640 km" and edge < 10 + 640, (at_home("range"), edge))
+    for f in range(6): tell(clockMid=styled(f, 4, 2, 0)); wait(100); look("theme %s, range, clock %d" % (en, f))
+    tell(clockMid=OLD, lang=1, songTitle="Help", songArtist="Beatles"); wait(120); english("theme %s, range" % en); r = part("range", part("home")); check("%s: in English too, and it fits" % en, at_home("range") == "fuel 640 km" and r.mapRectToScene(r.boundingRect()).right() < 650, at_home("range")); tell(lang=0, songTitle="Želva", songArtist="Olympic")
+    tell(range=-1); wait(60); check("%s: the car does not say it: nothing" % en, not at_home("range")); tell(range=640, carState=-1); wait(60); check("%s: nor when the car says nothing at all" % en, not at_home("range")); tell(carState=1, rangeOn=0); wait(60); check("%s: and off again" % en, not at_home("range"))
+    place(3); wait(200); look("theme %s, tile" % en); check("%s: the tile has the date and CarPlay" % en, shown("tileDate") and shown("tileCarPlay")); tell(car=1); wait(60); look("theme %s, tile, no iPhone" % en); tell(car=-1); wait(60); look("theme %s, tile, trouble" % en); tell(car=2)
+    full.clear(); tap("tileArea"); asked("%s: a tap on the tile asks for full view" % en, 1); place(4); wait(150)
+    tell(lang=1, songTitle="Help", songArtist="Beatles"); wait(150)
+    for page in ("home", "set", "theme", "dials", "look"): root.setProperty("scr", page); wait(150); english("theme %s, %s" % (en, page))
+    root.setProperty("scr", "theme"); wait(100); check("%s: English names of the themes" % en, [text("themeName%d" % i) for i in range(4)] == [x[1] for x in THEMES], [text("themeName%d" % i) for i in range(4)])
+    tell(car=1, dim=2, tyre0=1500); root.setProperty("scr", "home"); wait(100); english("theme %s, home, no iPhone, low" % en); place(3); wait(150); english("theme %s, tile" % en); place(4); tell(lang=0, car=2, dim=5, tyre0=2400, month=12, day=31, weekday=4, songTitle="Želva", songArtist="Olympic")
+tell(theme=9, tone=0); wait(150); check("a number that is no theme: the look of old", page_of("home") == "Home.qml" and shown("clock")); tell(theme=2, tone=6); wait(150); check("a number that is no colour of the theme: its first", digits("clockFace")[0][6] == "#eef1f5", digits("clockFace")[0][6])
+tell(theme=0, tone=1); wait(150); look("theme Classic 1, home again"); check("the look of old in another colour: its own ring for CarPlay and the car in its tone", src(part("icon0")) == "carplay-pripojeno.png" and "chladna" in str(part("sketch", part("home")).property("source").toString()), src(part("icon0")))
+tell(theme=0, tone=0); wait(150); check("and back: the pictures of old", src(part("icon0")) == "rada-carplay.png" and str(part("sketch", part("home")).property("source").toString()).endswith("img/modely/v60.png")); calm()
+
 first = (view, root); view = QQuickView(); view.setResizeMode(QQuickView.SizeRootObjectToView); view.resize(768, 1024); view.setSource(QUrl.fromLocalFile(os.path.join(one, "qml", "main.qml"))); check("it loads", not view.errors(), [e.toString() for e in view.errors()]); view.show(); root = view.rootObject()
 place(4); tell(car=1, clock=8 * 60 + 5, day=30, month=12, weekday=3); wait(300); check("the home page is there, with no layer over the car", scr() == "home" and src(part("paint", part("home"))) == "" and src(part("wheel", part("home"))) == ""); look("one paint, home")
-tap("toSet"); wait(100); check("the settings lead to the car's look, and name the basic picture, not a paint", shown("toLook") and text("lookSays") == "Základní" and shown("toDials") and shown("swPinch"), text("lookSays")); look("one paint, set")
-tap("toLook"); wait(100); check("its page has the cars, and no paints or wheels", shown("model0") and shown("model7") and shown("lookMore") and not shown("ownTake") and not shown("paint0") and not shown("wheel0")); look("one paint, look")
+tap("toSet"); wait(100); check("the settings lead to the car's look, and name the basic picture, not a paint", shown("toLook") and text("lookSays") == "Původní, Základní" and shown("toDials") and shown("swPinch"), text("lookSays")); look("one paint, set")
+tap("toLook"); tap("toCarLook"); wait(100); check("its page has the cars, and no paints or wheels", shown("model0") and shown("model7") and shown("lookMore") and not shown("ownTake") and not shown("paint0") and not shown("wheel0")); look("one paint, look")
 tell(model=4); wait(60); check("a car is drawn", src(part("sketch", part("look"))) == "s90.png"); look("one paint, look s90"); tell(model=0)
 tap("lookMore"); check("and the own picture is a tap away", shown("ownTake") and not shown("model0")); tap("back")
-tell(paint=5, wheel=1); tap("back"); wait(100); check("a number kept from another build shows nothing", src(part("paint", part("home"))) == "" and src(part("wheel", part("home"))) == "")
+tell(paint=5, wheel=1); tap("back"); tap("back"); wait(100); check("a number kept from another build shows nothing", src(part("paint", part("home"))) == "" and src(part("wheel", part("home"))) == "")
 view.hide(); view, root = first; shutil.rmtree(top)
 place(2); wait(100)
 warnings = [w for w in warnings if "Injection of parameters" not in w and not ("auto.png" in w and "Error decoding" in w)]      # the second: the picture that was made unreadable on purpose      # Qt 6 wants another way to write it, which Qt 5.1 does not know

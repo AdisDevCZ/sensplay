@@ -1,36 +1,72 @@
-# Pictures of 0.7.2
+# Pictures of 0.8.0
 
-## On a computer
+All of them are drawn on a computer, by the app's own pages in Qt 5.1.1, the version the car has. **None is a photo from a car.** The pictures of the driver display are drawn by the app's own program in an emulator. The song, the artist and all values are invented. The cars are line drawings.
 
-Drawn by the app's own pages in Qt 5.1.1, the version the car has. The pictures of the driver display are drawn by the app's own program in an emulator. The song and the artist are invented. The cars are line drawings.
+## Themes
 
-| Start page, XC40 | Start page, V60 | Car look |
+**Classic**
+
+| Charcoal | Denim | Dusk | Pine |
+|---|---|---|---|
+| ![Classic, Charcoal](img/home-en.png) | ![Classic, Denim](img/classic-denim.png) | ![Classic, Dusk](img/classic-dusk.png) | ![Classic, Pine](img/classic-pine.png) |
+
+**Tiles**
+
+| Orange | Denim | Dusk | Pine | Dawn |
+|---|---|---|---|---|
+| ![Tiles, Orange](img/tiles-orange.png) | ![Tiles, Denim](img/tiles-denim.png) | ![Tiles, Dusk](img/tiles-dusk.png) | ![Tiles, Pine](img/tiles-pine.png) | ![Tiles, Dawn](img/tiles-dawn.png) |
+
+**Calm**
+
+| Denim | Dusk | Pine | Dawn | Ice |
+|---|---|---|---|---|
+| ![Calm, Denim](img/calm-denim.png) | ![Calm, Dusk](img/calm-dusk.png) | ![Calm, Pine](img/calm-pine.png) | ![Calm, Dawn](img/calm-dawn.png) | ![Calm, Ice](img/calm-ice.png) |
+
+**Landscape**
+
+| Dusk | Denim | Pine | Dawn | Ice |
+|---|---|---|---|---|
+| ![Landscape, Dusk](img/landscape-dusk.png) | ![Landscape, Denim](img/landscape-denim.png) | ![Landscape, Pine](img/landscape-pine.png) | ![Landscape, Dawn](img/landscape-dawn.png) | ![Landscape, Ice](img/landscape-ice.png) |
+
+| Theme and car | Fuel range next to the date | Settings in Tiles |
 |---|---|---|
-| ![XC40](img/home-en.png) | ![V60](img/home-v60.png) | ![Car look](img/look-en.png) |
+| ![Theme and car](img/theme-en.png) | ![Fuel range](img/tiles-range.png) | ![Settings in Tiles](img/tiles-settings.png) |
 
-| Settings | Driver display | Tyres |
+**The tile**
+
+| Classic | Tiles | Calm | Landscape |
+|---|---|---|---|
+| ![Classic](img/tile-en.png) | ![Tiles](img/tiles-tile.png) | ![Calm](img/calm-tile.png) | ![Landscape](img/landscape-tile.png) |
+
+## Settings
+
+| Settings | Driver display | Car look | Tyres |
+|---|---|---|---|
+| ![Settings](img/settings-en.png) | ![Driver display](img/dials-en.png) | ![Car look](img/look-en.png) | ![Tyres](img/tyres-en.png) |
+
+**Trials**
+
+| First page | Second page | Third page |
 |---|---|---|
-| ![Settings](img/settings-en.png) | ![Driver display](img/dials-en.png) | ![Tyres](img/tyres-en.png) |
+| ![Trials 1](img/trials-1.png) | ![Trials 2](img/trials-2.png) | ![Trials 3](img/trials-3.png) |
 
-**Clock styles**
+## Clock styles
 
-| The panel | Round | Serif |
+| The panel | Serif in Calm | Round in Landscape |
 |---|---|---|
-| ![Panel](img/clock-style-en.png) | ![Round](img/clock-round.png) | ![Serif](img/clock-serif.png) |
+| ![Panel](img/clock-style-en.png) | ![Serif in Calm](img/calm-clock-serif.png) | ![Round in Landscape](img/landscape-clock-round.png) |
 
-| Technical | Tall | Wide |
-|---|---|---|
-| ![Technical](img/clock-technical.png) | ![Tall](img/clock-tall.png) | ![Wide](img/clock-wide.png) |
+| Round | Serif | Technical | Tall | Wide |
+|---|---|---|---|---|
+| ![Round](img/clock-round.png) | ![Serif](img/clock-serif.png) | ![Technical](img/clock-technical.png) | ![Tall](img/clock-tall.png) | ![Wide](img/clock-wide.png) |
 
-**Backgrounds and the tile**
+## Backgrounds in Classic
 
 | Aurora | Studio | Black |
 |---|---|---|
 | ![Aurora](img/home-aurora.png) | ![Studio](img/home-studio.png) | ![Black](img/home-black.png) |
 
-![Tile](img/tile-en.png)
-
-**Between the dials**
+## Between the dials
 
 | Clock | Round | Tall |
 |---|---|---|
@@ -41,11 +77,3 @@ Drawn by the app's own pages in Qt 5.1.1, the version the car has. The pictures 
 | ![Song](img/dial-song.png) | ![Map and song](img/dial-map.png) |
 
 The map is a drawing that shows where the map goes. It is not from a real app.
-
-## In a car
-
-The older version 0.7.0 in a V60 with IHU 3.2 on 31 December 2026, parked. The map is blurred on purpose, for privacy. Version 0.7.2 has not been in a car yet.
-
-| Clock and date | Song | Google Maps and song |
-|---|---|---|
-| ![Clock in the car](img/car-clock.jpg) | ![Song in the car](img/car-song.jpg) | ![Map and song in the car](img/car-map-song.jpg) |
