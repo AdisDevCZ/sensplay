@@ -86,7 +86,7 @@ There are five icons at the bottom:
 | Arrow | Opens navigation on the iPhone. |
 | Note | Opens music. |
 | Handset | Opens the phone. |
-| Dial | Turns the window between the dials on. Once it is on, each tap changes between the iPhone's map (a line under the icon) and always the clock (a dot). The map comes back as you chose it, with the song too. Turn the window off in Settings, Driver display. |
+| Dial | While the window between the dials is off, it only opens the page Driver display with the warning about wireless adapters. You turn the window on there. Once it is on, each tap changes between the iPhone's map (a line under the icon) and always the clock (a dot). The map comes back as you chose it, with the song too. Turn the window off in Settings, Driver display. |
 
 - Navigation, music and phone stay grey until you connect the iPhone **and turn on the window between the dials**. The last icon opens the page for it. After turning it on you may have to unplug the iPhone and connect it again.
 - When the iPhone connects, the start page stays. Open CarPlay with the first icon.

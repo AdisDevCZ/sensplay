@@ -88,7 +88,7 @@ Dole je pět ikon:
 | Šipka | Otevře navigaci v iPhonu. |
 | Nota | Otevře hudbu. |
 | Sluchátko | Otevře telefon. |
-| Budík | Zapne okno mezi budíky. Když je zapnuté, každé ťuknutí přepne mezi mapou z iPhonu (čárka pod ikonou) a stálými hodinami (tečka). Mapa se vrátí tak, jak sis ji zvolil(a), tedy i se skladbou. Okno vypneš v Nastavení, Mezi budíky. |
+| Budík | Když je okno mezi budíky vypnuté, jen otevře stránku Mezi budíky s varováním před bezdrátovým adaptérem. Okno zapneš až tam. Když je zapnuté, každé ťuknutí přepne mezi mapou z iPhonu (čárka pod ikonou) a stálými hodinami (tečka). Mapa se vrátí tak, jak sis ji zvolil(a), tedy i se skladbou. Okno vypneš v Nastavení, Mezi budíky. |
 
 - Navigace, hudba a telefon jsou šedé, dokud nepřipojíš iPhone **a nezapneš okno mezi budíky**. Jeho stránku otevře poslední ikona. Po zapnutí může být potřeba iPhone odpojit a připojit.
 - Po připojení iPhonu zůstane úvodní stránka. CarPlay otevřeš první ikonou.

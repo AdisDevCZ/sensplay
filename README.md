@@ -56,7 +56,7 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 
 * **Icons on the start page:** navigation, music and phone work only while the window between the dials is on. It is off after a fresh installation. The last icon in the row opens the page where you turn it on.
 * **Wireless CarPlay adapters:** best use a cable, see the warning at the top. The trials have a switch for the map over an adapter. Leave it off.
-* **If it crashes:** when the car's program stops within 20 seconds after the iPhone connects, the app turns the window between the dials and Pinch to zoom off by itself. This does not prevent a crash, only its repetition. If the car cuts the power in that time, the window can be off without a crash. Just turn it on again.
+* **If it crashes:** when the car's program stops within 20 seconds after the iPhone connects, the app turns the window between the dials and Pinch to zoom off by itself. This does not prevent a crash, only its repetition, and it does not turn off CarPlay itself over an adapter. If the car cuts the power in that time, the window can be off without a crash. Just turn it on again.
 * The app needs Homebrew for Sensus, a store of unofficial apps, installed in the car.
 
 The model or the year does not reliably tell which CarPlay program a car has, and you do not need to find it out beforehand. If the app does not know the program, it says so and shows the number. With `0F5D5C05` the page says that the map does not work with the CarPlay version in this car yet, when you turn on the window between the dials. If you are not sure about your car, [ask first](../../issues/new/choose).
@@ -226,7 +226,7 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 
 * **Ikony na úvodní stránce:** navigace, hudba a telefon fungují, jen když je zapnuté okno mezi budíky. Po čisté instalaci je vypnuté, zapneš ho na stránce, kterou otevře poslední ikona v řadě.
 * **Bezdrátové adaptéry:** radši kabel, viz varování nahoře. Ve Zkouškách je vypínač pro mapu přes adaptér. Nech ho vypnutý.
-* **Když to spadne:** jestli program auta skončí do 20 sekund od připojení iPhonu, aplikace okno mezi budíky i přibližování dvěma prsty sama vypne. Pádu to nezabrání, jen jeho opakování. Když v té době auto vypne proud, může se okno vypnout i bez pádu. Stačí ho znovu zapnout.
+* **Když to spadne:** jestli program auta skončí do 20 sekund od připojení iPhonu, aplikace okno mezi budíky i přibližování dvěma prsty sama vypne. Pádu to nezabrání, jen jeho opakování, a samotný CarPlay přes adaptér to nevypne. Když v té době auto vypne proud, může se okno vypnout i bez pádu. Stačí ho znovu zapnout.
 * V autě musí být Homebrew pro Sensus, obchod s neoficiálními aplikacemi.
 
 Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zjišťovat nemusíš. Když ji aplikace nezná, napíše to a ukáže číslo. S `0F5D5C05` stránka po zapnutí okna mezi budíky napíše, že s verzí CarPlay v tomhle autě mapa zatím nejde. Když si nejsi jistý(á), [nejdřív se zeptej](../../issues/new/choose).
