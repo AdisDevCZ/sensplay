@@ -22,7 +22,7 @@ os.makedirs(OUT, exist_ok=True)
 def thin(path):
     """Qt 5.1 kreslí velká písmena ze zmenšené předlohy (vysoké 54 bodů) a zvětšuje ji: velké číslice pak mají hranaté oblouky a u Širokého písma někdy tečku u rohu.
     U písma s tenkými tahy bere předlohu dvojnásobnou, a pozná ho podle písmene O. Proto je v každém řezu tenké obdélníkové O, které se nikde nekreslí.
-    Nález a úprava: vlákno „Odladit polohu grafiky bez auta“ v Qt 5.1.1 (0.7.2/snimky-qt51/hladke-pismo/hladke.py), tady beze změny. Číslice, šířky a výška řádku zůstávají."""
+    Nález a úprava z vykreslení v Qt 5.1.1. Číslice, šířky a výška řádku zůstávají."""
     from fontTools.pens.ttGlyphPen import TTGlyphPen
     t = TTFont(path); g = t["glyf"]; z = g[t.getBestCmap()[ord("0")]]; u = t["head"].unitsPerEm; s = u * 0.022
     x0, y0, x1, y1 = u * .08, 0, u * .48, z.yMax * .9; pen = TTGlyphPen(None)
