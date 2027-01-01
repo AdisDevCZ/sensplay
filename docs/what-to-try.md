@@ -1,7 +1,7 @@
 # What to try
 ## SensPlay 0.8.0
 
-> **Version 0.8.0 has not run in any car yet.** Version 0.7.2 has, in one V60 and only parked. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
+> **Version 0.8.0 runs in one car so far, a V60, and the test is not finished.** The reversing camera is not confirmed with it yet. Use the Classic theme, touch is bad in the others. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Video chip decodes the driver map or Wider view.
 
 Go in order and tick the boxes. If something is not right, note the number and the time. **Do numbers 1 to 22 with a cable.**
 
@@ -70,7 +70,7 @@ Numbers 23 to 25 and 28 are left out for that reason. If you have already used a
 - [ ] **29. Clock style.** Tap the clock on the start page and try the typefaces, weights, sizes and colours. *The digits are sharp, the clock does not touch the car, and the same look is in the tile and between the dials.* Close the app and open it again. *The style is still there.*
 - [ ] **31. Dial icon.** In Settings, Driver display choose Map and now playing, start a route and play music. On the start page tap the last icon twice. *First the clock, then the map again, with the song under it.*
 - [ ] **32. Updating.** Only if SensPlay 0.7.2 was installed and you did not remove it. *Your settings are still there.*
-- [ ] **33. Themes.** In Settings, Theme and car try all four themes and a few colours. Look at the start page, the settings and the tile in each. *No white areas, no text is cut off, and the change comes at once.* Close the app and open it again. *The theme is still there.*
+- [ ] **33. Themes.** We know that touch on the start page is bad in Tiles, Calm and Landscape, so look only at the appearance. In Settings, Theme and car try all four themes and a few colours. Look at the start page, the settings and the tile in each. *No white areas, no text is cut off, and the change comes at once.* Close the app and open it again. *The theme is still there.*
 - [ ] **34. Icon in the car's menu.** Look at SensPlay in the car's app menu after installing, and again the next day. *The icon with the headlights is there both times.* If it is missing the next day, turn on Put back a missing icon in the car's menu on the third page of the trials, close and open the app, and look again a day later. Tell us either way, it is the thing we most want to know.
 - [ ] **35. Fuel range.** On the page Theme and car turn on Fuel range next to the date. *The number is the same as on the driver display.* Some cars do not send it. Nothing is shown then.
 

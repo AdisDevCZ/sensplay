@@ -1,7 +1,7 @@
 # Co vyzkoušet
 ## SensPlay 0.8.0
 
-> **Verze 0.8.0 zatím neběžela v žádném autě.** Verze 0.7.2 ano, v jednom V60 a jen ve stoje. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
+> **Verze 0.8.0 zatím běží v jediném autě, ve V60, a zkouška ještě neskončila.** Couvací kamera s ní zatím není potvrzená. Používej motiv Původní, v ostatních zlobí dotyk. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Mapu mezi budíky počítá videočip a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -70,7 +70,7 @@ Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a
 - [ ] **29. Styl hodin.** Ťukni na hodiny na úvodní stránce a vyzkoušej písma, tloušťky, velikosti a barvy. *Číslice jsou ostré, hodiny nesahají do auta a stejný vzhled je v dlaždici i mezi budíky.* Zavři aplikaci a znovu ji otevři. *Styl zůstal.*
 - [ ] **31. Ikona budíku.** V Nastavení, Mezi budíky zvol Mapa a co hraje, spusť trasu a hudbu. Na úvodní stránce ťukni dvakrát na poslední ikonu. *Nejdřív hodiny, potom zase mapa i se skladbou.*
 - [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 a neodebral(a) jsi ho. *Nastavení zůstalo.*
-- [ ] **33. Motivy.** V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
+- [ ] **33. Motivy.** O špatném dotyku na úvodní stránce v Dlaždicích, Klidu a Krajině už víme, sleduj jen vzhled. V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
 - [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Zkoušek Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš nám, ať to dopadne jakkoli, zajímá nás to nejvíc.
 - [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Dojezd na palivo vedle data. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
 

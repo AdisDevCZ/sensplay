@@ -4,7 +4,7 @@ The versions before 0.7.0 were private and are listed only to show what has been
 
 ## 0.8.0 (1 January 2027): test version
 
-The first public version. **Tested on a computer only. It has not run in a car yet.** There is one edition for everybody now.
+The first public version. **Published after tests on a computer only.** It now runs in one car, a V60 with IHU 3.2 and a cable. That test is not finished, and the reversing camera is not confirmed yet. There is one edition for everybody now.
 
 New:
 - Four themes: Classic (the look so far, set after installing), Tiles, Calm and Landscape, each with four or five colours. They are on the page Theme and car in the settings.
@@ -28,9 +28,12 @@ Fixed:
 - Two possible crashes in the core, found in CarPlay Full 0.8.9. No test brings them about, so only the normal way is checked.
 
 Known faults:
+- **Touch in the new themes:** in Tiles, Calm and Landscape the start page responds badly, sometimes only to the third tap, probably worst in Landscape. Classic, set after installing, works well. Please stay with it for now.
+- **The language can change by itself, in every theme:** one tap on the settings icon can also switch the app's language. The language button at the top right of the settings brings it back.
+- **The car's own menu can open instead of the settings** in Tiles and Landscape, because the settings icon is right under the car's top bar.
+- **The song's name between the dials is sometimes missing** until the iPhone is unplugged and connected again. The cause is not known. The car itself did not show the name then either.
 - After the display's next start, 0.7.2 had no icon in the car's menu. We do not know the cause, and whether 0.8.0 does the same.
 - **With a wireless CarPlay adapter keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with one. The cause is not known.
-- The song's name between the dials can be missing until the next song, because the car's program does not always give it.
 - After the app has been used, the car's own CarPlay can stay black until you close the app and connect the iPhone again. We know this from the code.
 - With the CarPlay program `0F5D5C05` the map between the dials does not work, and CarPlay may be small after the iPhone is connected a second time. Nobody has tried the app in such a car.
 - In the Classic theme the largest Tall clock touches the roof of the XC90 and XC40.

@@ -12,7 +12,7 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 </p>
 
 > [!IMPORTANT]
-> **This is a test version. Version 0.8.0 has not run in any car yet**, only on a computer. Install it only if you accept that. The version before it, 0.7.2, worked in one V60 with IHU 3.2, and only while parked.
+> **This is a test version. Version 0.8.0 runs in one car so far**, a V60 with IHU 3.2 and a cable. The test is not finished, and **the reversing camera is not confirmed with 0.8.0 yet**. Faults have already been found, see [known faults](#known-faults-of-080). Install it only if you accept that.
 > Get the file from [Releases](../../releases), read the [guide](docs/guide.md) and do the [first checks](docs/what-to-try.md) in a parked car: start page, CarPlay, reversing camera, parking sensors, a call. Drive only when they are all right.
 
 > [!CAUTION]
@@ -20,6 +20,19 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 
 > [!CAUTION]
 > Installing unofficial software can damage your car's display unit. There is no warranty and you use it entirely at your own risk.
+
+## Known faults of 0.8.0
+
+From the first use in a car, one V60 with IHU 3.2 and a cable:
+
+* **Touch in the new themes:** in Tiles, Calm and Landscape the start page responds badly, sometimes only to the third tap, probably worst in Landscape. Classic, set after installing, works well. Please stay with it for now.
+* **The language can change by itself, in every theme:** one tap on the settings icon can also switch the app's language. The language button at the top right of the settings brings it back.
+* **The car's own menu can open instead of the settings** in Tiles and Landscape, because the settings icon is right under the car's top bar.
+* **The song's name between the dials is sometimes missing** until the iPhone is unplugged and connected again. The cause is not known. The car itself did not show the name then either.
+
+We are working on fixes for 0.8.1. More faults are in the [changelog](CHANGELOG.md). Have you found another one? [Tell us](../../issues/new/choose).
+
+## About the app
 
 Not affiliated with Volvo or Apple. No Volvo software or firmware is included, and none will be provided. CarPlay is a trademark of Apple Inc. Volvo and Sensus are trademarks of Volvo.
 
@@ -45,7 +58,7 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 
 | Equipment | What to expect | How we know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60, versions 0.7.0 and 0.7.2, only while parked, see [what has been tried](#what-has-been-tried-in-a-car) |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | In one V60: versions 0.7.0 and 0.7.2 while parked, 0.8.0 only partly, see [what has been tried](#what-has-been-tried-in-a-car) |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work, probably with the navigation, music and phone icons too | An estimate, nobody has tried it |
@@ -65,7 +78,7 @@ The model or the year does not reliably tell which CarPlay program a car has, an
 
 Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran the author's own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
 
-**0.8.0: nothing yet.**
+**0.8.0: the test has begun and is not finished.** In the V60 with a cable the app runs, the map from Waze is shown between the dials, and the Landscape theme and the fuel range appear. Touch works well in the Classic theme only, see [known faults](#known-faults-of-080). The reversing camera is not confirmed yet.
 
 **Messages from testers, an earlier version:** in an XC90 with IHU 3.2 the app worked, but the song's name between the dials did not change with the song, and **starting it with a wireless adapter restarted the whole display unit**.
 
@@ -104,13 +117,16 @@ Our own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display,
 | CarPlay after connecting the iPhone | Once it came up small. Unplugging and connecting the iPhone helped (0.5.0) |
 | Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.8.0 |
 
-**Not tried in a car, or no result noted:** everything new in 0.8.0 (themes, fuel range, the faster drawing, the repairs above); a longer drive; opening the app when the car starts; phone calls; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
+**Not tried in a car, or no result noted:** phone calls; the reversing camera with 0.8.0; the faster drawing and the repairs in 0.8.0; a longer drive; opening the app when the car starts; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
 
 ## What we plan next
 
 No dates are promised, and the order and the content can change.
 
 **First**
+* Reliable touch in all themes, and a settings icon that does not switch the language.
+* Clearer texts in Czech.
+* The song's name, when it stays missing between the dials.
 * Wireless adapters that work reliably, and the cause of the crash with one.
 * The car's own CarPlay does not stay black after you have used the app.
 * The icon does not disappear from the car's menu.
@@ -187,11 +203,24 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo co hraje.
 
-> **Tohle je zkušební verze. Verze 0.8.0 zatím neběžela v žádném autě**, jen na počítači. Instaluj ji, jen když s tím počítáš. Předchozí 0.7.2 fungovala v jednom V60 s jednotkou IHU 3.2, a to jen ve stoje.
+> **Tohle je zkušební verze. Verze 0.8.0 zatím běží v jediném autě**, ve V60 s jednotkou IHU 3.2 a s kabelem. Zkouška ještě neskončila a **couvací kamera s 0.8.0 zatím není potvrzená**. Už se našly první vady, viz [známé vady](#známé-vady-080). Instaluj ji, jen když s tím počítáš.
 > Soubor je v [Releases](../../releases). Přečti si [návod](docs/navod.md) a v zaparkovaném autě projdi [první body](docs/co-vyzkouset.md): úvodní stránka, CarPlay, couvací kamera, parkovací senzory, hovor. Jeď, až když jsou v pořádku.
 
 > [!CAUTION]
 > **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčina není známá. Aplikace adaptér předem spolehlivě nepozná, proto jen varuje.
+
+### Známé vady 0.8.0
+
+Z prvního používání v autě, jedno V60 s IHU 3.2 a kabelem:
+
+* **Dotyk v nových motivech:** v Dlaždicích, Klidu a Krajině úvodní stránka reaguje špatně, někdy až na třetí ťuknutí, nejvíc asi v Krajině. Motiv Původní, který je nastavený po instalaci, funguje dobře. Zatím prosím zůstaň u něj.
+* **Jazyk se může sám přepnout, a to ve všech motivech:** jedno ťuknutí na ikonu Nastavení někdy zároveň změní jazyk aplikace. Zpátky ho vrátíš tlačítkem jazyka v Nastavení vpravo nahoře.
+* **Místo Nastavení se může otevřít nabídka auta**, a to v Dlaždicích a Krajině. Ikona Nastavení je tam hned pod horní lištou auta.
+* **Název skladby mezi budíky někdy chybí**, dokud iPhone neodpojíš a znovu nepřipojíš. Příčinu neznáme. Ve stejnou chvíli ho neukazovalo ani samo auto.
+
+Opravy chystáme do verze 0.8.1. Další vady jsou anglicky v [seznamu změn](CHANGELOG.md). Našel(a) jsi jinou? [Napiš nám](../../issues/new/choose).
+
+### O aplikaci
 
 **Je bez záruky a na vlastní riziko.** Neoficiální program může displej auta poškodit. Aplikace není od Volva ani od Applu.
 
@@ -217,7 +246,7 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 a 0.7.2, jen ve stoje, viz níž |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60: verze 0.7.0 a 0.7.2 ve stoje, 0.8.0 zatím jen zčásti, viz níž |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat, nejspíš i s ikonami navigace, hudby a telefonu | Odhad, nikdo to nezkoušel |
@@ -235,7 +264,7 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 
 Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm autorova verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
 
-* **0.8.0: zatím nic.**
+* **0.8.0: zkouška začala a ještě neskončila.** Ve V60 s kabelem aplikace běží, mapa z Waze se mezi budíky ukazuje a je vidět motiv Krajina i dojezd na palivo. Dotyk funguje dobře jen v motivu Původní, viz [známé vady](#známé-vady-080). Couvací kamera zatím potvrzená není.
 * **Zprávy testerů, starší verze:** v XC90 s IHU 3.2 aplikace fungovala, jen se mezi budíky neměnil název skladby, a **po spuštění s bezdrátovým adaptérem se restartovala celá jednotka**.
 * **0.7.2 ve stoje fungovala:** styly hodin, úvodní stránka, dlaždice, mapa se skladbou v plné šířce, návrat mapy po odpojení iPhonu a návrat po kameře (pětkrát).
 * **Vady 0.7.2:** při aktualizaci z 0.7.0 se ztratilo nastavení, protože se změnilo jméno aplikace (dál už se nemění). Dvě ťuknutí na ikonu budíku zrušila řádek se skladbou a CarPlay jel při prvním spuštění pomalejší cestou, obojí má 0.8.0 opravené. Po dalším startu displeje chyběla v nabídce auta ikona aplikace, příčinu zatím neznáme.
@@ -244,13 +273,16 @@ Naše vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem
 * **Vada 0.7.0:** mapa se skladbou měla po stranách ostré okraje a černou mezeru, v 0.7.2 jsou pryč.
 * **Nefunguje:** tlačítka na volantu, auto je aplikaci nepředává.
 * **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. Oprava v 0.7.0 za jízdy ještě neběžela.
-* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** všechno nové v 0.8.0 (motivy, dojezd, rychlejší kreslení, opravy výš), delší jízda, otevření po nastartování, hovory, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
+* **Nezkoušelo se, nebo výsledek nemáme zapsaný:** hovory, couvací kamera s 0.8.0, rychlejší kreslení a opravy v 0.8.0, delší jízda, otevření po nastartování, parkovací senzory, Apple Mapy, vlastní obrázek z flashky, většina stránek Zkoušky, displej řidiče 8" a IHU 3.0.
 
 ### Co chystáme dál
 
 Termíny neslibujeme a pořadí i obsah se můžou změnit.
 
 **Nejdřív**
+* Spolehlivý dotyk ve všech motivech a ikona Nastavení, která nepřepne jazyk.
+* Srozumitelnější české texty.
+* Název skladby, když mezi budíky chybí.
 * Aby spolehlivě fungovaly bezdrátové adaptéry, a najít příčinu pádu.
 * Aby původní CarPlay z auta nezůstal po použití aplikace černý.
 * Aby z nabídky auta nemizela ikona aplikace.

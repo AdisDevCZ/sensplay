@@ -1,9 +1,10 @@
 # SensPlay 0.8.0
 ## Návod pro testery
 
-> **Verze 0.8.0 zatím neběžela v žádném autě**
+> **Verze 0.8.0 zatím běží v jediném autě a zkouška ještě neskončila**
 >
-> - Prošla jen zkouškami na počítači. Předchozí verze 0.7.2 fungovala 1. 1. 2027 v jednom V60 s jednotkou IHU 3.2 (IHU je počítač, který řídí prostřední displej) a displejem řidiče 12,3", a to ve stoje. O delší jízdě nám zatím nikdo nenapsal ani s jednou.
+> - Je to V60 s jednotkou IHU 3.2 (počítač, který řídí prostřední displej), displejem řidiče 12,3" a kabelem. **Couvací kamera s 0.8.0 zatím není potvrzená.** S verzí 0.7.2 ve stejném autě fungovala.
+> - **Zatím zůstaň u motivu Původní.** V ostatních třech úvodní stránka někdy reaguje až na třetí ťuknutí. Víc je v kapitole 7.
 > - Do verze 0.7.0 se aplikace jmenovala CarPlay TEST.
 > - **Poprvé ji zkoušej jen v zaparkovaném autě.** Neinstaluj ji těsně před cestou, na které displej potřebuješ.
 > - **Nezapínej Mapu mezi budíky počítá videočip** (ve Zkouškách) ani **Širší okolí** mapy. Jsou to nejrizikovější části.
@@ -40,7 +41,7 @@ Na modelu nezáleží. Rozhoduje jednotka, verze programu CarPlay v autě a disp
 
 | Výbava | Co čekat | Jak to víme |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 a 0.7.2, jen ve stoje. Verze 0.8.0 jen na počítači |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | V jednom V60, verze 0.7.0 a 0.7.2, jen ve stoje. Verze 0.8.0 zatím jen zčásti |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
 | IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat | Odhad, nikdo to nezkoušel |
@@ -156,6 +157,8 @@ V Nastavení otevři **Motiv a auto**. Vlevo je malý živý náhled úvodní st
 | Klid | Málo obsahu a hodně černé | Denim, Soumrak, Jehličí, Úsvit, Led |
 | Krajina | Hory za autem a zkratky v seznamu | Soumrak, Denim, Jehličí, Úsvit, Led |
 
+**Ve verzi 0.8.0 zůstaň u motivu Původní.** V Dlaždicích, Klidu a Krajině úvodní stránka špatně reaguje na dotyk.
+
 Motiv mění stránky aplikace a její dlaždici, ne CarPlay ani displej řidiče. Každý motiv si pamatuje naposled zvolenou barvu. Barva zvolená ve stylu hodin má přednost.
 
 **Dojezd na palivo vedle data** ukáže dojezd, který dává auto, pokud ho dává. Po instalaci je vypnutý. U plug-in hybridu je to jen dojezd na palivo. V autě nastaveném na míle je jednotka u čísla nejspíš špatně.
@@ -211,7 +214,10 @@ Za jízdy nic neřeš. Nejdřív zastav na bezpečném místě. Pak jdi po řad�
 | Původní CarPlay z auta je po použití SensPlay černý | SensPlay zavři, odpoj iPhone a znovu ho připoj. Tuhle vadu 0.8.0 známe z kódu, v autě jsme ji neviděli. |
 | Couvací kamera se neukázala nebo se zasekla | Aplikaci přestaň používat, odinstaluj ji a napiš hned do [Issues](../../../issues/new/choose). |
 | Aplikace píše, že to minule spadlo krátce po připojení iPhonu | Okno mezi budíky a přibližování dvěma prsty proto sama vypnula. Jestli auto v tu chvíli jen vypnulo proud, zapni je znovu. Jinak je nech vypnuté a napiš nám do [Issues](../../../issues/new/choose), co jsi měl(a) připojené. |
-| Mezi budíky chybí název skladby | Program auta ho vždycky nedá. Vrátí se s další skladbou. |
+| Úvodní stránka reaguje až na druhé nebo třetí ťuknutí | Známá vada motivů Dlaždice, Klid a Krajina. V Nastavení, Motiv a auto vyber Původní. |
+| Místo Nastavení se otevře nabídka auta | V Dlaždicích a Krajině je ikona Nastavení hned pod horní lištou auta. Nabídku zavři a ťukni kousek níž. |
+| Jazyk aplikace se sám přepnul | Známá vada všech motivů: jedno ťuknutí na ikonu Nastavení může zároveň změnit jazyk. Ťukej na tlačítko jazyka v Nastavení vpravo nahoře, dokud tam nebude ten správný. |
+| Mezi budíky chybí název skladby | Někdy se vrátí s další skladbou. Když ne, zaparkuj, odpoj iPhone a znovu ho připoj. Příčinu zatím neznáme. |
 | Mapa mezi budíky zmizela | Odpoj a připoj iPhone. Když mizí pořád, okno mezi budíky vypni. |
 | Aplikace píše, že s verzí CarPlay v tomhle autě neumí pracovat | Nic v autě nezměnila. Číslo, které ukazuje, napiš do hlášení a aplikaci odinstaluj. |
 | Homebrew soubor nevidí | Zkontroluj, že je flashka FAT32 a soubor má celé jméno `SensPlay_v0.8.0.vbf`. |
