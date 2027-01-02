@@ -33,6 +33,15 @@ with the H.264 decoder of FFmpeg 7.1.6 (https://ffmpeg.org), unmodified, by the 
 How that map gets onto the driver display of an IHU 3.0 (core/display30.c, and the places for it in core/into.c), and that the CarPlay program 08B3C81F has the same places as D9E75D0D, is from
 mazzarin's Stormbreaker 0.1.16. What an iPhone on a wireless adapter does there is from mazzarin's Mjolnir 0.1.33. Both: https://github.com/mazzarin/sensus-apps, under version 2.
 
+An adapter for CarPlay without a cable on an IHU 3.2 (core/adapter.c, core/adapter.h, what belongs to them in core/carplay.c, the 128 places in core/video.c, and their stories in tests/test_unit.py) is by alew3
+and nis057489, from Sensus-CarPlay-Core (https://github.com/nis057489/Sensus-CarPlay-Core, commits f26e11c, bc55877, a1a1d29, 2eee723, b20bdc1, d1f1ab8, fcb5277), under version 2, fitted to this older core. That the map's
+three seconds begin with each stream is danlovegrove's way, from alew3's b661bd0 (https://github.com/alew3/Sensus-CarPlay-Core). That waiting pictures use the same few places again was found by dkholode.
+
+That a call whose caller is gone is ended (core/carplay.c), and that each socket of the map is closed once (core/inside.c), is after OnlyCarPlay by ZsomborRajki
+(https://github.com/ZsomborRajki/OnlyCarPlay, commits 7bac67d, ae5a451, 4c6884c), under version 2; the first was found by danlovegrove.
+That what was put into DiPO.exe is found again by a later start (core/into.c), and that the menu's word is looked for before the screen is given back (car_takes() in core/carplay.c), answers two faults
+that ZsomborRajki found and mended in OnlyCarPlay (pull requests 163 and 183); the code for them here is SensPlay's own.
+
 The small runtime and CE build tools are by X119 and OpenIHU contributors: see openihu.txt (MIT).
 Credit to sls13n for Sensus Qt interface research (MIT).
 OpenIHU also showed that CarPlay can fill a Sensus screen, and what size in millimetres it needs.

@@ -62,6 +62,7 @@ void carplay_on(int place);                            /* PLACE_... Only in full
 int dipo_peek(u32 at, void *to, u32 n), dipo_poke(u32 at, const void *from, u32 n);      /* DiPO.exe's memory */
 HANDLE dipo_process(void);
 extern int dipo_map;                                   /* 1: this DiPO.exe is one that has had the map in it: a 3.2 of which places.ui is known, or a 3.0 */
+int car_streams(void);                                 /* 1: the middle screen's stream runs, as far as DiPO.exe has said last */
 int carplay_waits(void);                               /* how many pictures of the middle screen wait for their decoder */
 int has_mark(const wchar_t *name);                     /* a file of that name in data */
 void keep_mark(const wchar_t *name, int on);
@@ -143,7 +144,9 @@ void row_mixed(u8 *to, const u8 *u, const u8 *v, int n);
 extern volatile int video_failed;                      /* 1: the decoder cannot be had */
 void video_start(int width, int height, int crop_x, int crop_y, int crop_w, int crop_h);     /* a new stream */
 void video_push(const u8 *p, u32 n, u32 ts, int config);
-enum { VIDEO_SLOTS = 24 };
+/* So many pictures can wait for the decoder (bc55877 of Sensus-CarPlay-Core, by alew3). An adapter for CarPlay without a cable keeps what its iPhone draws until it has the screen, and sends that at once: in a car 48
+ * pictures within 0.11 seconds, 60 and 61 within 0.6, and up to 91 have waited. The ring has room for 450 KB, and its writer does not wait for us. Memory is taken for as many as have waited at once */
+enum { VIDEO_SLOTS = 128, MAP_SLOTS = 24 };
 int video_room(void);                                  /* how many more video_push takes now */
 void video_stop(void);
 void video_closed(void);                               /* waits until it is */

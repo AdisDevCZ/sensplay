@@ -53,6 +53,8 @@ def part(name, among=None):
         if found: return found
 
 
+VERSION_NAME = __import__("re").search(r"VersionName\s*=\s*(\S+)", open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "app.conf"), encoding="utf-8").read()).group(1)      # never written out here: a test with last version's number fails for no fault of the program
+VERSION_WORD = (int(VERSION_NAME.split(".")[1]) << 8) | int(VERSION_NAME.split(".")[2])
 touches = []                                                            # 0.8.1: what the page says of every finger (commands 61 to 65) is kept apart
 root.command.connect(lambda what, value: (touches if 61 <= what <= 65 else commands).append((what, value)))
 root.fullScreenAsked.connect(lambda: full.append(1))
@@ -402,11 +404,11 @@ tap("swSize"); did("the large size kept: asked for", (38, 1)); tell(keepSize=1);
 tap("swChip"); did("0.7.0: the video chip for the map: asked for", (5, 1)); tell(dimChip=1); check("and shown", part("swChip").property("on") and "vypni to" in text("chipSays")); look("lab, second half on"); tap("swChip"); did("and off", (5, 0)); tell(dimChip=0)
 tap("labMore"); check("the third page of it", shown("swTyped") and not shown("swKey") and not shown("swBoot")); tap("swTyped"); did("the map through an adapter without a cable: asked for", (48, 1)); tell(dimTyped=1); check("shown, with when it is for", part("swTyped").property("on") and "adaptérem" in text("typedSays") and "kabelem" in text("typedSays")); look("lab, adapter"); tap("swTyped"); did("and off", (48, 0)); tell(dimTyped=0); tap("labMore"); check("and round to the first", shown("swKey") and not shown("swTyped"))
 # 0.8.0: one build for all. The part for developers is hidden until seven taps on the title of the settings and the code; the page only asks, the program decides (command 56)
-tap("labMore"); tap("labMore"); check("0.8.0: the copy of the car's CarPlay programs is not offered while the part for developers is hidden", not shown("saveLib") and not shown("devHide")); tap("labMore"); tap("labBack"); commands.clear(); tell(appVer=(8 << 8) | 1)
+tap("labMore"); tap("labMore"); check("0.8.0: the copy of the car's CarPlay programs is not offered while the part for developers is hidden", not shown("saveLib") and not shown("devHide")); tap("labMore"); tap("labBack"); commands.clear(); tell(appVer=VERSION_WORD)
 for i in range(6): tap("toDev")
 check("six taps on the title open nothing", not shown("devPad")); wait(3300); tap("toDev"); check("nor does a seventh after a while", not shown("devPad"))
 for i in range(6): tap("toDev")
-check("seven in a row open the keys, with the version", shown("devPad") and text("devVersion") == "SensPlay 0.8.1" and text("devSays") == "Zadej kód.", text("devVersion")); look("set, dev keys")
+check("seven in a row open the keys, with the version", shown("devPad") and text("devVersion") == "SensPlay " + VERSION_NAME and text("devSays") == "Zadej kód.", text("devVersion")); look("set, dev keys")
 tap("devKey1"); tap("devKey2"); tap("devBack"); tap("devKey9"); tap("devKey9"); did("nothing is asked before four digits"); tap("devKey0"); did("the fourth sends them", (56, 11990)); tap("devKey5"); did("and no fifth")
 tell(devSaid=2); check("a wrong code: said, and the keys are empty again", shown("devPad") and text("devSays") == "Kód nesedí." and str(part("devPad").property("typed")) == ""); look("set, dev wrong")
 tap("devKey0"); check("the next digit takes the words away", text("devSays") == "Zadej kód."); tap("devKey0"); tap("devKey0"); tap("devKey7"); did("a code that begins with noughts", (56, 10007)); tell(devSaid=2)

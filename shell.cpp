@@ -345,9 +345,9 @@ public:
       if (keys) late.filter(view->object(), this);
       set("lateKeys", keys); set("lateWords", late.variant != 0);
     }
-    boot_open();
     beat = startTimer(10, Qt::CoarseTimer);
     if (!sysui) {                                      /* no way to ask the unit: just show it */
+      boot_open();
       last.x = 10; last.y = 56; last.width = 748; last.height = 856; last.layoutState = 4;
       place(last);
       render(true);
@@ -370,6 +370,10 @@ public:
       LOG("[view] layout x=%d y=%d w=%d h=%d free from %d,%d state=%u", l.x, l.y, l.width, l.height, l.secondaryX, l.secondaryY, l.layoutState);
       place(l);
     }
+    /* 0.8.2: only an app that is to be seen says that it is open. After a cold start the unit starts the app by itself as a tile that is not to be seen (state 2; seen in
+     * one car), and up to 0.8.1 that counted as open: the small program of "start with the car" then never asked for the app, and the iPhone that came half a minute later
+     * got the car's own CarPlay. It is said once and stays, so an app that the driver has left is not asked for again */
+    if (l.layoutState == 3 || l.layoutState == 4) boot_open();
     render(l.layoutState == 3 || l.layoutState == 4);    /* on the home screen, full screen */
   }
 
@@ -489,7 +493,7 @@ enum { STYLE_OLD = 0 | 2 << 3 | 1 << 6 };
     LOG("[view] " APP_NAME " " APP_VERSION ": DiPO.exe %x, IHU %s; home button %d, CarPlay at once %d, with an iPhone %d; map %d at %d, chip %d, far %d (gave way %d), shows %d; dials %d %d, plain %d, colour %d; song %d, keys %d, boot %d, "
         "camera back %d, keep size %d, navigation %d, paint %d, wheels %d, model %d, scene %d, language %d, more in the log %d",
         (unsigned)carplay_sum, carplay_plane ? "3.0" : "3.2", button, car_kept(L"set-auto", 0), car_kept(L"set-connect2", 0), dim_state, dim_rate, dim_chip, dim_far, dim_far_slow, dim_shows, idle, guided, back, tint,
-        song_on || idle == IDLE_SONG, key_on, boot_state, car_kept(L"set-back", 0), carplay_keep_size, car_kept(L"set-nav", 0), car_kept(L"set-paint", 0), car_kept(L"set-wheel", 0), car_kept(L"set-model", 0), car_kept(L"set-scene", 0), car_kept(L"set-lang", 1), log_more);
+        song_on || idle == IDLE_SONG, key_on, boot_state ? (int)boot_state : boot_marked(BOOT_ON) ? (int)BOOT_IS_ON : 0, car_kept(L"set-back", 0), carplay_keep_size, car_kept(L"set-nav", 0), car_kept(L"set-paint", 0), car_kept(L"set-wheel", 0), car_kept(L"set-model", 0), car_kept(L"set-scene", 0), car_kept(L"set-lang", 1), log_more);
   }
   /* 0.7.0: Czech or English, for the page and for what is drawn between the dials. Chosen, or as the unit has it: Czech if it says so, English for any other language, and Czech if it says none.
    * Whether the unit's own setting of the language reaches Windows at all is not known: what it says is in the log */

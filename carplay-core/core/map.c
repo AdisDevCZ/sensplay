@@ -298,7 +298,8 @@ static void look_at_middle(u32 now)
   /* V60: after the camera or a call the middle screen's stream begins anew, and pictures wait there just as at its start. In a car (30 December 2026) 21 of 24 places were taken for a moment after the camera, and this
    * would have ended the map. Nothing is drawn on the driver display anyway while six wait (display.c) */
   if (carplay_lent) { live_since = full_since = 0; return; }
-  if (carplay_live != LIVE_YES) { live_since = full_since = 0; return; }
+  /* From alew3's core (b661bd0; the way is danlovegrove's): the three seconds begin with each stream. An adapter for CarPlay without a cable that takes the screen again sends up to 61 pictures at once, which is no sign of a middle screen that falls behind */
+  if (carplay_live != LIVE_YES || !car_streams()) { live_since = full_since = 0; return; }
   if (!live_since) live_since = now | 1;
   if (slow == 1 && steps_back < MOST_STEPS_BACK && now - stepped_at >= STEP_BACK_MS && carplay_waits() <= 2) {
     slow = 0; strikes = 0; steps_back++;

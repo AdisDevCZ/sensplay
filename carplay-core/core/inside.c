@@ -279,7 +279,14 @@ HERE static void say(inside *p, u32 session)
 HERE static void say_soon(inside *p)
 {
   if (!(p->key_wanted | p->show_wanted | p->open_wanted) || p->posted) return;
-  if (!p->at.async) { say(p, p->session); return; }
+  if (!p->at.async) {                                  /* SensPlay: a 3.2 has no pointer that tells of a session's end. Our thread outlives that, as the stream's line can stay open, and the app hears of it up to a quarter of a second
+                                                        * later, or not at all when the next session is there by then, as with an adapter for CarPlay without a cable that connects anew. So only the session that has begun last is
+                                                        * written to, and only while it still has our pointer */
+    u32 session = p->session, is = 0;
+    if (session && session == p->client_session && look_at(p, session + p->at.s_setup, &is, 4) && is == (u32)p->thunk[HOOK_SETUP]) say(p, session);
+    else p->key_wanted = p->show_wanted = p->open_wanted = 0;
+    return;
+  }
   if (!p->queue) return;
   p->posted = 1;
   FN(f3, LIB(p->at.async))(p->queue, (u32)p, (u32)p->thunk[HOOK_TELL]);
@@ -312,14 +319,23 @@ HERE static int more(inside *p)                         /* waits for the next on
   }
 }
 
+/* Two threads close our sockets: the one that answers the next SETUP closes them to wake the one that reads, and that one closes them as it ends. In between DiPO.exe may have given the number to another socket, such as
+ * the iPhone's own. So whoever closes one takes it out of its place in one step. After OnlyCarPlay's 4c6884c (ZsomborRajki, GPL-2.0). 0: somebody else has */
+HERE static int close_socket(inside *p, volatile u32 *from)
+{
+  u32 is = __atomic_exchange_n(from, (u32)NO_SOCKET, __ATOMIC_ACQ_REL);
+  if (is == (u32)NO_SOCKET) return 0;
+  FN(f1, p->does[DO_CLOSESOCKET])(is);
+  return 1;
+}
+
 /* the stream: 128 bytes with the length, the kind at 4, then the data. Only pictures are encrypted. */
 HERE u32 inside_reader(inside *p)
 {
   u32 no = 0, shown = 0;
   FN(f3, p->does[DO_IOCTL])(p->listener, FIONBIO, (u32)&no);      /* the library makes it one that does not wait */
   p->conn = FN(f3, p->does[DO_ACCEPT])(p->listener, 0, 0);
-  FN(f1, p->does[DO_CLOSESOCKET])(p->listener);
-  p->listener = (u32)NO_SOCKET;
+  if (!close_socket(p, &p->listener)) close_socket(p, &p->conn);      /* it was taken meanwhile: the next iPhone is there already */
   if (p->conn == (u32)NO_SOCKET) return 0;             /* it never came, so it has not ended either */
   FN(f3, p->does[DO_IOCTL])(p->conn, FIONBIO, (u32)&no);
   p->start = p->put;
@@ -354,8 +370,7 @@ HERE u32 inside_reader(inside *p)
       p->put = at + 8 + whole;
     }
   }
-  FN(f1, p->does[DO_CLOSESOCKET])(p->conn);
-  p->conn = (u32)NO_SOCKET;
+  close_socket(p, &p->conn);
   p->ended++;
   return 0;
 }
@@ -363,8 +378,7 @@ HERE u32 inside_reader(inside *p)
 HERE static int still_reading(inside *p)               /* the reader before this one: its sockets are closed, so it ends */
 {
   if (!p->thread) return 0;
-  if (p->listener != (u32)NO_SOCKET) FN(f1, p->does[DO_CLOSESOCKET])(p->listener);
-  if (p->conn != (u32)NO_SOCKET) FN(f1, p->does[DO_CLOSESOCKET])(p->conn);
+  close_socket(p, &p->listener); close_socket(p, &p->conn);
   if (FN(f2, p->does[DO_WAIT])(p->thread, 2000)) return 1;
   FN(f1, p->does[DO_CLOSE])(p->thread);
   p->thread = 0;
@@ -400,7 +414,7 @@ HERE static u32 open_stream(inside *p, u32 session, u32 stream)      /* gives 0,
   p->session = session;
   if (FN(f7, LIB(p->at.listen))(*(volatile u16 *)(session + p->at.s_family), 1, 6, 0, (u32)&port, (u32)(-176 * 1024), (u32)&p->listener)) return 7;
   p->thread = FN(f6, p->does[DO_THREAD])(0, 32768, p->reader, (u32)p, 0, 0);
-  if (!p->thread) { FN(f1, p->does[DO_CLOSESOCKET])(p->listener); p->listener = (u32)NO_SOCKET; return 8; }
+  if (!p->thread) { close_socket(p, &p->listener); return 8; }
   p->port = port;
   return 0;
 }

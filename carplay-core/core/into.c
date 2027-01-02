@@ -108,6 +108,31 @@ u32 into_room(u32 bytes)
   0x05, 0x01, 0x09, 0x30, 0x15, 0x00, 0x26, 0xFF, 0x7F, 0x75, 0x10, 0x95, 0x01, 0x81, 0x02,  0x09, 0x31, 0x81, 0x02,  0xC0
 static const u8 SCREEN[SCREEN_BYTES] = { 0x05, 0x0D, 0x09, 0x04, 0xA1, 0x01,  ONE_FINGER,  ONE_FINGER,  0xC0 };
 
+/* SensPlay: what was put into DiPO.exe stays there when the app ends. If the iPhone is unplugged and plugged in again meanwhile, the next server has the library's own pointers, and nothing in DiPO.exe leads to ours any more: each
+ * such start put it there once more, and the map took another 1.5 MB with it (found by ZsomborRajki, OnlyCarPlay's PR 163, GPL-2.0; the way here is our own). So where it is is kept in data\inside-at, with DiPO.exe's number. It is
+ * used again only if that number is the same and what is there is, byte for byte, what this program would put there: all that is written before anything runs, and the code. */
+typedef struct { u32 magic, dipo, at; } where_kept;
+static const wchar_t *kept_name(wchar_t *w) { wsprintfW(w, L"%sinside-at", core->data); return w; }
+static u32 kept_at(void)                               /* 0: nothing is known of one in this DiPO.exe */
+{
+  wchar_t w[300];
+  DWORD n = 0;
+  where_kept *k = has_mark(L"inside-at") ? ihu_read_file(kept_name(w), &n) : 0;
+  u32 at = k && n == sizeof *k && k->magic == INSIDE_MAGIC && k->dipo == dipo_number() && !(k->at & 0xFFF) ? k->at : 0;
+  if (k) ihu_free(k);
+  return at;
+}
+static void keep_at(u32 at)
+{
+  wchar_t w[300];
+  where_kept k = { INSIDE_MAGIC, dipo_number(), at };
+  DWORD put = 0;
+  if (kept_at() == at) return;
+  HANDLE h = CreateFileW(kept_name(w), GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+  if (h == INVALID_HANDLE_VALUE || !WriteFile(h, &k, sizeof k, &put, 0) || put != sizeof k) LOGE("[inside] inside-at cannot be written, error %u", GetLastError());
+  if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
+}
+
 static int install(void)                               /* 1: it is there; 0: not yet; below 0: INTO_... */
 {
   u32 hook[3] = { 0 }, server = server_now(hook), client = word(build->client), theirs = 0;
@@ -123,7 +148,7 @@ static int install(void)                               /* 1: it is there; 0: not
     for (which = 0; which < LIBRARIES; which++) if (dipo_peek(lib + LIBRARY[which].at.client, &theirs, 4) && theirs == client) break;
     if (which == LIBRARIES) return INTO_OTHER;
     into_has_map = LIBRARY[which].map;
-    if (head[0] == INSIDE_MAGIC) { into_at = thunk[2]; LOG("[inside] it is in DiPO.exe already, at %x", into_at); return 1; }
+    if (head[0] == INSIDE_MAGIC) { into_at = thunk[2]; LOG("[inside] it is in DiPO.exe already, at %x", into_at); keep_at(into_at); return 1; }
     LOG("[inside] an older one is in DiPO.exe, it is replaced");      /* its memory is left alone: the iPhone may be using it */
     /* the server's own pointers first, as attach() changes nothing that it does not know */
     u32 copy = lib + LIBRARY[which].at.copy, session = lib + LIBRARY[which].at.made;
@@ -142,8 +167,9 @@ static int install(void)                               /* 1: it is there; 0: not
   int is = INTO_CLOSED;
   if (!flush || !mine || !back) goto end;
   for (int i = 0; i < DOES; i++) if (!(p->does[i] = (u32)dll_function(DOES_NAME[i].net ? ws : core, DOES_NAME[i].name))) goto end;
-  u32 at = into_room(front);
+  u32 before = kept_at(), at = before ? before : into_room(front);
   if (!at) { LOGE("[inside] no memory in DiPO.exe, error %u", GetLastError()); goto end; }
+fresh:
   p->magic = INSIDE_MAGIC; p->bytes = front; p->lib = lib; p->at = LIBRARY[which].at; p->input = build->input;
   p->reader = at + (u32)__builtin_offsetof(inside, thunk[HOOK_READER]);
   for (int i = 0; i < HOOKS; i++) {
@@ -153,11 +179,24 @@ static int install(void)                               /* 1: it is there; 0: not
   p->listener = p->conn = ~0u;
   memcpy(p->screen, SCREEN, sizeof SCREEN);
   memcpy(mine + data, (const void *)from, code);
+  if (before) {                                        /* an earlier start's: only read, and used if it is the same. attach() does the rest, as for an iPhone that is plugged in again while the app is open */
+    u32 first = __builtin_offsetof(inside, width);
+    if (dipo_peek(at, back, front) && !memcmp(mine, back, first) && !memcmp(mine + data, back + data, code)) {
+      LOG("[inside] what an earlier start put into DiPO.exe is still there, at %x: used again, no more memory is taken", at);
+      into_at = at; is = 1;
+      goto end;
+    }
+    LOG("[inside] what is noted of an earlier start is not there any more, or is another one: put there anew");
+    before = 0;
+    if (!(at = into_room(front))) { LOGE("[inside] no memory in DiPO.exe, error %u", GetLastError()); goto end; }
+    goto fresh;
+  }
   LOG("[inside] going into DiPO.exe: %u bytes of code, all of it %u KB at %x; the library at %x", code, front >> 10, at, lib);
   if (!dipo_poke(at, mine, front) || !dipo_peek(at, back, front) || memcmp(mine, back, front)) { LOGE("[inside] it did not arrive whole"); goto end; }
   flush(dipo_process(), (void *)at, front);
   into_at = at;
   is = 1;
+  keep_at(at);
 end:
   if (mine) ihu_free(mine);
   if (back) ihu_free(back);

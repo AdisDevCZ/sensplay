@@ -1,14 +1,14 @@
-# SensPlay 0.8.1
+# SensPlay 0.8.2
 ## Guide for testers
 
-> **Version 0.8.1 is a test version and has not run in a car yet**
+> **Version 0.8.2 is a test version and has not run in a car yet**
 >
-> - It differs from 0.8.0 in repairs and texts. 0.8.0 was tried in one car, a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. It ran for 35 minutes on a drive without a crash, and CarPlay came back after the camera both times. Other cars, other CarPlay programs and wireless adapters are not tried with either. **Try the reversing camera in a parked car first all the same.**
-> - **Begin with the Classic theme.** In 0.8.0 the start page of the other three sometimes responded only to the third tap. 0.8.1 should be better, but nobody has tried it in a car.
+> - What it does with a wireless adapter and when the car starts is checked only in an emulator on a computer. The last version tried on a drive is 0.8.0, in one car, a V60 with IHU 3.2 (the IHU is the computer behind the centre screen), the 12.3" driver display and a cable. It ran for 35 minutes on a drive without a crash, and CarPlay came back after the camera both times. I have no full results from other cars, other CarPlay programs or wireless adapters. **Try the reversing camera in a parked car first all the same.**
+> - **Begin with the Classic theme.** In 0.8.0 the start page of the other three sometimes responded only to the third tap. Since 0.8.1 it should be better, but I have no results from a car.
 > - The app was called CarPlay TEST until 0.7.0.
 > - **Try it for the first time only in a parked car.** Do not install it right before a trip on which you need the display.
 > - **Do not turn on Lighter map on the driver display** (in the trials) or **Wider view** of the map. They are the riskiest parts.
-> - **If something goes wrong:** unplug the iPhone, do not open the app again and uninstall it. Chapters 7 and 8 say how. They also say what we have not verified ourselves. **The display cannot be restarted by hand**, so do not count on that.
+> - **If something goes wrong:** unplug the iPhone, do not open the app again and uninstall it. Chapters 7 and 8 say how. They also say what I have not verified myself. **The display cannot be restarted by hand**, so do not count on that.
 
 Thank you for trying the app. This guide is for anyone who can plug in a USB stick. Please read all of it before you begin.
 
@@ -27,19 +27,19 @@ In a Volvo with Sensus, CarPlay fills only part of the centre screen. This app s
 
 ## 2. What you need
 
-- A Volvo with IHU 3.2 in which **Volvo's own Apple CarPlay already works**. The app only makes it larger and does not add it. If it is not activated in the car, the app does not see the iPhone, according to reports from other people. If you have another IHU version or do not know yours, ask in [Issues](../../../issues/new/choose) before you install anything. We do not have a verified way to look it up in the car yet.
+- A Volvo with IHU 3.2 in which **Volvo's own Apple CarPlay already works**. The app only makes it larger and does not add it. If it is not activated in the car, the app does not see the iPhone, according to reports from other people. If you have another IHU version or do not know yours, ask in [Issues](../../../issues/new/choose) before you install anything. I do not have a verified way to look it up in the car yet.
 - **Homebrew** installed in the car. It is a store for unofficial Sensus apps.
 - An iPhone and a cable, even if you have a wireless adapter. See the box in chapter 2.
 - A USB stick formatted as FAT32. Your computer can do that with its Format command. **Formatting erases everything on the stick.**
-- The file `SensPlay_v0.8.1.vbf` from [Releases](../../../releases). You can also [build it yourself](build.md).
+- The file `SensPlay_v0.8.2.vbf` from [Releases](../../../releases). You can also [build it yourself](build.md).
 
 ### What to expect in your car
 
 The model does not matter. What decides is the head unit, the version of the car's own CarPlay program and the display behind the wheel. **Detailed results come from one car only, a V60.**
 
-| Equipment | What to expect | How we know |
+| Equipment | What to expect | How I know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 on a drive, with known faults, and 0.7.0 and 0.7.2 while parked. 0.8.1 not yet |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 on a drive, with known faults, and 0.7.0 and 0.7.2 while parked. 0.8.1 and 0.8.2 not yet |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
 | IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work | An estimate, nobody has tried it |
@@ -52,9 +52,11 @@ The model does not matter. What decides is the head unit, the version of the car
 - **How to recognise 0F5D5C05:** when you turn on the window between the dials, the page says that the map does not work with the CarPlay version in this car yet. The number is also in the first lines of the log (chapter 9), after the word `DiPO.exe`.
 
 > [!CAUTION]
-> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known. The app cannot reliably recognise an adapter beforehand, so it can only warn you.
+> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known, and I do not claim that 0.8.2 repairs it. The app cannot recognise an adapter beforehand, so it can only warn you.
 >
 > Turn both off before you plug the adapter in, and try it only in a parked car. Without the window there is no map, clock or song between the dials, and the navigation, music and phone icons stay grey.
+>
+> **The first two times with an adapter the car's own CarPlay will probably open and SensPlay will close.** The app has to see this twice before it knows that your car has an adapter. Each time open SensPlay again, unplug the adapter and plug it in with the app open. From the third connection on CarPlay should come up in SensPlay. This is checked only in an emulator, and with some adapters it may not help. After three connections in a row by cable the app forgets the adapter.
 
 ## 3. Installing
 
@@ -63,14 +65,14 @@ There are two ways. In both, first uninstall any other app for large CarPlay and
 **Through Homebrew, with internet in the car.** New, and nobody has tried it in a car yet.
 
 1. Open **Homebrew**, tap **Repositories**, then **Add repository** and type `AdisDevCZ/sensplay`.
-2. Tap **Apps**, open **SensPlay** and install it. If SensPlay is installed already, Homebrew offers an update only when ours is newer.
+2. Tap **Apps**, open **SensPlay** and install it. If SensPlay is installed already, Homebrew offers an update only when mine is newer.
 3. From then on Homebrew offers each new version with an **Update** button. A new version can take a few minutes to appear. If you installed from a USB stick, adding the repository is enough to get updates, do not uninstall anything.
 
 **From a USB stick**
 
 1. If the car already has another app for large CarPlay (CarPlay Full, Lysview or similar), uninstall it. Two of them get in each other's way.
-2. Make a folder on the stick, for example `carplay`, and copy `SensPlay_v0.8.1.vbf` into it. It has to be in a folder, or the car may offer it as an update of its own. Decline such an offer.
-3. Unplug the iPhone from the car. **If you have SensPlay 0.7.2 or 0.8.0**, close it and do not uninstall it, so that your settings stay. From 0.7.2 to 0.8.0 they did in the V60. Coming from CarPlay TEST 0.7.0 the settings are lost in any case, because Homebrew takes the new name for another app.
+2. Make a folder on the stick, for example `carplay`, and copy `SensPlay_v0.8.2.vbf` into it. It has to be in a folder, or the car may offer it as an update of its own. Decline such an offer.
+3. Unplug the iPhone from the car. **If you have SensPlay 0.7.2 or newer**, close it and do not uninstall it, so that your settings stay. From 0.7.2 to 0.8.0 they did in the V60. Coming from CarPlay TEST 0.7.0 the settings are lost in any case, because Homebrew takes the new name for another app.
 4. Plug in the stick and open **Homebrew** on the display.
 5. Tap **Repositories**, then **Install from USB**. Open the folder and choose the file.
 6. Wait until Homebrew says it is done. Take the stick out.
@@ -128,7 +130,7 @@ After installing, only the button from CarPlay back to the app is on, and the na
 
 | Option | Meaning |
 |---|---|
-| English (at the top) | Language. The button goes round Čeština, English and Auto. Auto follows the car's language; we have not tried that in a car yet. |
+| English (at the top) | Language. The button goes round Čeština, English and Auto. Auto follows the car's language; I have not tried that in a car yet. |
 | Open CarPlay when the app opens | Skips the start page. |
 | Open CarPlay when an iPhone connects | CarPlay opens as soon as you connect the iPhone. |
 | Back from CarPlay | The car icon in the CarPlay dock. |
@@ -165,7 +167,7 @@ In the settings open **Theme and car**. On the left is a small live view of the 
 | Calm | A little content and much black | Denim, Dusk, Pine, Dawn, Ice |
 | Landscape | Hills behind the car and a list of shortcuts | Dusk, Denim, Pine, Dawn, Ice |
 
-**Begin with Classic.** In 0.8.0 the start page of Tiles, Calm and Landscape responded badly to touch. In 0.8.1 touch is new, but not tried in a car yet.
+**Begin with Classic.** In 0.8.0 the start page of Tiles, Calm and Landscape responded badly to touch. Touch is new since 0.8.1, but I have no results from a car yet.
 
 A theme changes the app's own pages and its tile, not CarPlay and not the driver display. Each theme keeps the colour you chose last. A colour chosen in the clock style comes first.
 
@@ -192,44 +194,49 @@ While your own picture is on, there is no choice of model. The button **Use orig
 
 ### Trials
 
-The button **Trials** in the settings leads to things that are not finished. **Leave them off** until we ask you to try them. This matters most for **Lighter map on the driver display** and **Open the app when the car starts**. **Leave Map with a wireless adapter too off in any case.** **Put back a missing icon in the car's menu** is only for number 34 in the list of tests.
+The button **Trials** in the settings leads to things that are not finished. **Leave them off** until I ask you to try them. This matters most for **Lighter map on the driver display** and **Open the app when the car starts**. **Leave Map with a wireless adapter too off in any case.** **Put back a missing icon in the car's menu** is only for number 34 in the list of tests.
+
+**Open the app when the car starts** did not work in 0.8.1 and older versions in a car whose display brings the app back by itself as a hidden tile. 0.8.2 is made to repair it, but only an emulator says so. If you want to help, number 40 in the list of tests says how, in a parked car.
 
 The settings also have a hidden part for developers behind a code. It has nothing for everyday use. What can be saved there are copies of Volvo's programs, so never share those files.
 
 ### Tyres
 
-If the car sends tyre pressures, you see them by tapping the car on the start page. Some cars do not send them. We have not verified the values yet. If the app reports low pressure, measure it. If it reports nothing, that does not mean all is well. Trust the car's own warning.
+If the car sends tyre pressures, you see them by tapping the car on the start page. Some cars do not send them. I have not verified the values yet. If the app reports low pressure, measure it. If it reports nothing, that does not mean all is well. Trust the car's own warning.
 
 ## 7. If something goes wrong
 
 Do none of this while driving. Stop in a safe place first. Then go in order, and stop as soon as the display is all right:
 
-| Step | What we know about it |
+| Step | What I know about it |
 |---|---|
 | **1. Unplug the iPhone** and the USB stick. | In the V60 this brought back the right size of CarPlay. |
-| **2. Is the display frozen or still wrong?** Park, get out, lock the car and leave it for about 30 minutes. The display then starts again by itself. | This is Volvo's advice for cars with Sensus. We have not tried it after a fault of this app. Holding the Home button does not restart the display, it only turns the screen off for cleaning. The app keeps the larger size only in memory, so a new start should undo it. |
-| **3. Do not open the app again, and uninstall it** as in chapter 8. | In one V60 with IHU 3.2, removing an earlier version of this app worked. **We have not tried it with versions 0.8.0 and 0.8.1 yet.** |
-| **4. The display keeps restarting?** Leave the iPhone unplugged and do not open the app. As soon as the display stays on, uninstall the app. | According to the code, the app does not start by itself after installing, unless you turn on Open the app when the car starts. We have not tried this in a car. |
-| **5. None of that helped?** Write at once in [Issues](../../../issues/new/choose) and install nothing else. The last resorts are a factory reset (Settings, System) and a Volvo workshop. | A factory reset erases your personal data. **We do not know whether it removes the app.** The workshop may charge you. |
+| **2. Is the display frozen or still wrong?** Park, get out, lock the car and leave it for about 30 minutes. The display then starts again by itself. | This is Volvo's advice for cars with Sensus. I have not tried it after a fault of this app. Holding the Home button does not restart the display, it only turns the screen off for cleaning. The app keeps the larger size only in memory, so a new start should undo it. |
+| **3. Do not open the app again, and uninstall it** as in chapter 8. | In one V60 with IHU 3.2, removing an earlier version of this app worked. **I have not tried it with version 0.8.0 or newer yet.** |
+| **4. The display keeps restarting?** Leave the iPhone unplugged and do not open the app. As soon as the display stays on, uninstall the app. | The display can bring the app back by itself after a start, as a tile that you cannot see. I know this from one car. CarPlay does not open in it without an iPhone. So do not leave the app installed if the display keeps restarting. |
+| **5. None of that helped?** Write at once in [Issues](../../../issues/new/choose) and install nothing else. The last resorts are a factory reset (Settings, System) and a Volvo workshop. | A factory reset erases your personal data. **I do not know whether it removes the app.** The workshop may charge you. |
 
 ### Particular problems
 
 | What happens | What to do |
 |---|---|
 | CarPlay is small or cut off | Unplug the iPhone and connect it again. If that does not help, leave the locked car for about 30 minutes, then open the app first and only then connect the iPhone. |
-| You have a wireless adapter connected | Park, unplug it and use a cable. With an adapter the whole display unit restarted in one car. |
+| You have a wireless adapter connected and something is wrong | Park, unplug it and use a cable. With an adapter the whole display unit restarted in one car. |
+| With an adapter the car's own CarPlay opens and SensPlay closes | Expected the first two times, see the box in chapter 2. If it goes on after that, use a cable and tell me the type of the adapter in [Issues](../../../issues/new/choose). |
+| The car's own CarPlay opens when you connect the iPhone by cable | This happened in one car with 0.8.1. Open SensPlay again. |
+| The app does not open when the car starts, though you turned that on | Tap its tile. After two such starts the switch turns itself off and says so. |
 | The picture is frozen or black | Steps 1 and 2 above. |
-| The car's own CarPlay is black after you used SensPlay | Close SensPlay, unplug the iPhone and connect it again. We know this fault from the code and have not seen it in a car. |
+| The car's own CarPlay is black after you used SensPlay | Close SensPlay, unplug the iPhone and connect it again. I know this fault from the code and have not seen it in a car. |
 | The reversing camera did not appear, or froze | Stop using the app, uninstall it and write at once in [Issues](../../../issues/new/choose). |
-| The app says it failed soon after the iPhone connected | It has turned the window between the dials and Pinch to zoom off by itself. If the car only cut the power at that moment, turn them on again. Otherwise leave them off and tell us in [Issues](../../../issues/new/choose) what you had connected. |
-| The start page responds only to the second or third tap | This happened with 0.8.0 in Tiles, Calm and Landscape. If it happens with 0.8.1 too, tell us in [Issues](../../../issues/new/choose) in which theme, and choose Classic in Settings, Theme and car. |
-| The car's own menu opens instead of the settings | In Tiles and Landscape the settings icon is near the car's top bar. Close the menu and tap a little lower. In 0.8.1 the icon is further from the bar. |
-| The app's language has changed by itself | A fault of 0.8.0 and older, which should be gone in 0.8.1. Tap the language button at the top of the settings until it is right, and tell us if it happens with 0.8.1. |
-| The song's name between the dials is missing | It may come back with the next song. If not, unplug the iPhone and connect it again when parked. We do not know the cause yet. The name of the song before should go after 8 seconds at most. |
+| The app says it failed soon after the iPhone connected | It has turned the window between the dials and Pinch to zoom off by itself. If the car only cut the power at that moment, turn them on again. Otherwise leave them off and tell me in [Issues](../../../issues/new/choose) what you had connected. |
+| The start page responds only to the second or third tap | This happened with 0.8.0 in Tiles, Calm and Landscape. If it happens with 0.8.2 too, tell me in [Issues](../../../issues/new/choose) in which theme, and choose Classic in Settings, Theme and car. |
+| The car's own menu opens instead of the settings | In Tiles and Landscape the settings icon is near the car's top bar. Close the menu and tap a little lower. Since 0.8.1 the icon is further from the bar. |
+| The app's language has changed by itself | A fault of 0.8.0 and older, which should be gone in 0.8.1. Tap the language button at the top of the settings until it is right, and tell me if it happens with 0.8.2. |
+| The song's name between the dials is missing | It may come back with the next song. If not, unplug the iPhone and connect it again when parked. I do not know the cause yet. The name of the song before should go after 8 seconds at most. |
 | The map between the dials is gone | Unplug the iPhone and connect it again. If it keeps going away, turn the window between the dials off. |
 | The app says it cannot work with this car's CarPlay version | It has changed nothing in the car. Put the number it shows in a report and uninstall the app. |
-| Homebrew does not see the file | Check that the stick is FAT32 and that the file still has its full name `SensPlay_v0.8.1.vbf`. |
-| SensPlay has no icon in the car's menu | A known fault. We saw it with 0.7.2, and with 0.8.0 the icon's files were missing in the V60 too. The app itself opens all the same. Try number 34 in [What to try](what-to-try.md) and tell us. |
+| Homebrew does not see the file | Check that the stick is FAT32 and that the file still has its full name `SensPlay_v0.8.2.vbf`. |
+| SensPlay has no icon in the car's menu | A known fault. I saw it with 0.7.2, and with 0.8.0 the icon's files were missing in the V60 too. The app itself opens all the same. Try number 34 in [What to try](what-to-try.md) and tell me. |
 | The display restarted | Uninstall the app and write at once in [Issues](../../../issues/new/choose). If it keeps restarting, step 4 above. |
 
 ## 8. Uninstalling
@@ -241,19 +248,19 @@ Do none of this while driving. Stop in a safe place first. Then go in order, and
 
 If the app is still in the list, look again after that. Sometimes Homebrew only removes it with the display's next start.
 
-> **What is verified:** in one V60 with IHU 3.2, removing an earlier version of this app worked. The authors of Homebrew write the same about their car. We have not tried it with SensPlay 0.8.0 or 0.8.1 yet. If you try it, tell us how it went.
+> **What is verified:** in one V60 with IHU 3.2, removing an earlier version of this app worked. The authors of Homebrew write the same about their car. I have not tried it with SensPlay 0.8.0 or newer yet. If you try it, tell me how it went.
 
 The app is made not to change any of the car's files or settings. The larger picture is only in memory, and the display's next start undoes it.
 
-## 9. Telling us how it went
+## 9. Telling me how it went
 
 Go through the list **[What to try](what-to-try.md)**. Then fill in the short report on GitHub: **[Issues](../../../issues/new/choose)**. If somebody gave you the app and you have no GitHub account, fill in [REPORT.txt](REPORT.txt) and send it to them. Add a photo if there is something to see. The time when it happened helps the most.
 
 > **Everyone can see a report on GitHub.** Do not put number plates, the VIN, addresses, locations, names or the log from the USB stick in it.
 
-**The log:** do not send it and do not post it anywhere. You can use it yourself: one of its first lines has the number of your car's CarPlay program after the word `DiPO.exe`, and that number is all we need in a report. The app keeps only its last three runs.
+**The log:** do not send it and do not post it anywhere. You can use it yourself: one of its first lines has the number of your car's CarPlay program after the word `DiPO.exe`, and that number is all I need in a report. The app keeps only its last three runs.
 
-**Saving the log:** the stick and the iPhone do not work at the same time. In the V60, the car blocks the stick while the iPhone is connected by cable and runs CarPlay instead. We do not know how other cars behave, so do it in this order everywhere:
+**Saving the log:** the stick and the iPhone do not work at the same time. In the V60, the car blocks the stick while the iPhone is connected by cable and runs CarPlay instead. I do not know how other cars behave, so do it in this order everywhere:
 
 1. Try what you want to try, with the iPhone connected.
 2. Park and unplug the iPhone. Do not close the app.
@@ -261,7 +268,7 @@ Go through the list **[What to try](what-to-try.md)**. Then fill in the short re
 4. In **Settings** tap **Save** beside the log and wait until the app says **Saved**. The log is on the stick in the folder `CarPlayV60-zaznam`.
 5. Take the stick out. Then you can connect the iPhone again.
 
-**What the log contains:** the number of the CarPlay program, the app's settings, the car's language, when the app ran, when the iPhone was connected, when the camera or a call was on, when navigation was running, how smooth the picture was, where and when you tapped the pages of the app itself, range, fuel consumption and tyre pressures. **What the app does not write into it:** where you tap in CarPlay, your location, your destination, song names, contacts or the name of your phone.
+**What the log contains:** the number of the CarPlay program, the app's settings, the car's language, when the app ran and when it was asked to open after the car's start, when the iPhone was connected, when the camera or a call was on, when navigation was running, how smooth the picture was, where and when you tapped the pages of the app itself, range, fuel consumption and tyre pressures. **What the app does not write into it:** where you tap in CarPlay, your location, your destination, song names, contacts or the name of your phone.
 
 > Leave **Add the car's own logs** in the trials off. It would add files named `restart-`, which the car writes. They may contain its number or the names of connected phones.
 

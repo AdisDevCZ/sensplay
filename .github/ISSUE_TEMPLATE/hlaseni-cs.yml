@@ -13,7 +13,7 @@ body:
     id: verze
     attributes:
       label: "Verze aplikace"
-      description: "Třeba 0.8.1"
+      description: "Třeba 0.8.2"
     validations:
       required: true
   - type: input

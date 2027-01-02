@@ -39,9 +39,14 @@ void (*volatile video_came)(void);
 volatile int video_failed;
 
 /* ---- the queue from carplay.c ---- */
+#ifndef SECOND
 enum { SLOTS = VIDEO_SLOTS };
+#else
+enum { SLOTS = MAP_SLOTS };
+#endif
 static struct { u8 *p; u32 n, cap, ts; int config; } slot[SLOTS];
 static u32 slot_in, slot_out, slots_full;
+static int in_use = -1;                                /* the decoder is reading this one, also if a video_start has emptied the queue meanwhile */
 
 /* ---- the pictures ---- */
 static u8 *picture[4];
@@ -73,6 +78,7 @@ void video_push(const u8 *p, u32 n, u32 ts, int config)
     lock_out(&lk);
     return;
   }
+  if (slot_in == slot_out && in_use < 0) slot_in = slot_out = 0;      /* nothing waits: the same few are used again. In turn, each of them would keep the largest picture it ever had. a1a1d29 of Sensus-CarPlay-Core; found by dkholode (Mjolnir 0.1.32) */
   u32 i = slot_in % SLOTS;
   if (slot[i].cap < n) {
     u32 cap = (n + 65536) & ~65535u;
@@ -460,7 +466,7 @@ static DWORD decoder(void *unused)
     }
     while (wanted && seen == asked) {
       u32 i, have;
-      lock_in(&lk); have = slot_in - slot_out; i = slot_out % SLOTS; lock_out(&lk);
+      lock_in(&lk); have = slot_in - slot_out; i = slot_out % SLOTS; if (have) in_use = (int)i; lock_out(&lk);
       if (!have) break;
       /* the slot is ours until slot_out moves on */
       if (!open) {
@@ -493,7 +499,7 @@ static DWORD decoder(void *unused)
 #endif
         }
       }
-      lock_in(&lk); if (seen == asked) slot_out++; lock_out(&lk);
+      lock_in(&lk); in_use = -1; if (seen == asked) slot_out++; lock_out(&lk);
     }
   }
   return 0;

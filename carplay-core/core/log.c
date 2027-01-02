@@ -185,6 +185,7 @@ static void saved_now(void)
       wsprintfW(path, L"\\%s\\%s", r.cFileName, core->stick_logs);
       CreateDirectoryW(path, 0);
       for (int i = 1; i < RUNS; i++) if (run > i) { wsprintfW(path, L"%s\\view-%04d.log", g_out, run - i); to_stick(r.cFileName, path, 1); }
+      wsprintfW(path, L"%s\\start.log", g_out); to_stick(r.cFileName, path, 1);      /* V60 0.8.2: what the small program of "start with the car" has written, if there is any. Nobody could read it before */
       if (log_more) restarts_to_stick(r.cFileName);    /* before this run's log, which tells of it, and before anything is said */
       log_sync();
       if (to_stick(r.cFileName, file, 1)) said = LOG_SAVED; else if (said != LOG_SAVED) said = LOG_NOT_TAKEN;
@@ -240,6 +241,9 @@ static void log_start(void)
     do {
       int n = number_of(r.cFileName);
       if (n > last) last = n;
+      const wchar_t *kept = L"start.log", *name = r.cFileName;      /* V60 0.8.2: the small program's own log stays; it keeps it short itself. It was deleted here at every start of the app, so nobody ever read it */
+      while (*kept && *kept == *name) kept++, name++;
+      if (!*kept && !*name) continue;
       if (pass && (n < 0 || n <= last - RUNS) && !(r.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {      /* old logs */
         wsprintfW(file, L"%s\\%s", g_out, r.cFileName);
         DeleteFileW(file);

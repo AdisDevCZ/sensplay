@@ -1,7 +1,7 @@
 # Co vyzkoušet
-## SensPlay 0.8.1
+## SensPlay 0.8.2
 
-> **Verze 0.8.1 v autě zatím neběžela.** 0.8.0 je vyzkoušená jen v jednom, ve V60 s kabelem. V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Začni s motivem Původní. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Úspornější mapu mezi budíky a Širší okolí nezapínej.
+> **Verze 0.8.2 v autě zatím neběžela.** Za jízdy je naposledy vyzkoušená 0.8.0, a to jen v jednom autě, ve V60 s kabelem. V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Začni s motivem Původní. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Úspornější mapu mezi budíky a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -40,7 +40,7 @@ S menším displejem za volantem (8") zkus body 13 a 14 a do hlášení napiš, 
 - [ ] **13. Zkratky.** Ťukni na poslední ikonu na úvodní stránce a zapni okno mezi budíky. Odpoj a připoj iPhone. Zkus navigaci, hudbu a telefon. *Každá otevře to svoje.*
 - [ ] **14. Hodiny.** V Nastavení, Mezi budíky zvol Hodiny a datum. Trasu nezadávej. *Jsou tam hodiny.*
 - [ ] **15. Mapa.** Spusť trasu v iPhonu. *Do 10 sekund je tam mapa.*
-- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a skladba, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Víme, že řádek může být prázdný, dokud iPhone znovu nepřipojíš. Starý název má zmizet nejpozději za 8 vteřin. Napiš nám, když tam zůstane déle. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
+- [ ] **16. Skladba.** V Nastavení, Mezi budíky zvol Mapa a skladba, nech běžet trasu a pusť hudbu. *Název je vidět, nic důležitého nekryje a po přepnutí skladby se do pár vteřin změní.* Přepni i několik skladeb rychle za sebou. Vím, že řádek může být prázdný, dokud iPhone znovu nepřipojíš. Starý název má zmizet nejpozději za 8 vteřin. Napiš mi, když tam zůstane déle. *Mapa sahá po obou stranách až k budíkům a karty odbočky a příjezdu nejsou uříznuté.*
 - [ ] **17. Mapa a kamera.** S mapou mezi budíky zopakuj bod 5. *Mapa se vrátí.*
 - [ ] **18. Konec trasy.** Trasu ukonči. *Vrátí se hodiny.*
 
@@ -53,28 +53,34 @@ Až když je část A v pořádku. **Všechno zapni předem. Za jízdy na nic ne
 - [ ] **21. Couvání při parkování.** *Kamera i senzory fungovaly jako vždycky.*
 - [ ] **22. Druhý den.** Po studeném startu aplikaci otevři. *Všechno funguje a nastavení zůstalo.*
 
-## D. Bezdrátový adaptér: nezkoušej ho
+## D. Bezdrátový adaptér: jen když ho máš, a jen ve stoje
 
 > [!CAUTION]
-> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčina není známá. Aplikace adaptér předem spolehlivě nepozná, proto jen varuje.
+> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčinu neznám a netvrdím, že ji 0.8.2 opravuje. Aplikace adaptér předem nepozná, proto jen varuje.
 
-Body 23 až 25 a 28 proto vypadly. Jestli jsi už adaptér s aplikací použil(a), napiš do [Issues](../../../issues/new/choose), jaký a co se stalo.
+Co 0.8.2 s adaptérem dělá, běželo jen v emulátoru. Zkoušet to nemusíš. **Nikdy to nezkoušej za jízdy. Když se restartuje celý displej, adaptér odpoj a dál nepokračuj.**
+
+- [ ] **38. První připojení.** Vypni okno mezi budíky, přibližování dvěma prsty i Mapu i s bezdrátovým adaptérem. Otevři SensPlay přes celou obrazovku, ťukni na CarPlay a teprve potom adaptér zapoj. *Poprvé a podruhé se nejspíš otevře původní CarPlay z auta a SensPlay se zavře.* Pokaždé SensPlay znovu otevři, adaptér odpoj, počkej 10 vteřin a zapoj ho s otevřenou aplikací.
+- [ ] **39. Třetí připojení a další.** Zopakuj to ještě třikrát. *CarPlay naskočí v SensPlay a zůstane tam.* Pak jdi na domovskou obrazovku auta a zpátky a zopakuj bod 5.
+
+Napiš mi do [Issues](../../../issues/new/choose) přesný typ adaptéru a co se stalo, i když to nevyšlo. Body 23 až 25 a 28 vypadly.
 
 ## E. Vzhled auta, ve stoje a kdykoli
 
 - [ ] **26. Výběr modelu.** V Nastavení, Vzhled auta vyber svůj model. Zmenši aplikaci tlačítkem Domů a zase ji otevři. *Stejné auto je na úvodní stránce i v dlaždici.* Vyzkoušej i všechna čtyři pozadí.
 - [ ] **27. Vlastní obrázek.** Nepovinné, postup je v návodu v kapitole 6. Než zasuneš flashku, odpoj iPhone. *Obrázek se načte a zůstane i bez flashky.*
 
-## F. Novinky v 0.7.2, 0.8.0 a 0.8.1, ve stoje
+## F. Novinky od 0.7.2, ve stoje
 
 - [ ] **29. Styl hodin.** Ťukni na hodiny na úvodní stránce a vyzkoušej písma, tloušťky, velikosti a barvy. *Číslice jsou ostré, hodiny nesahají do auta a stejný vzhled je v dlaždici i mezi budíky.* Zavři aplikaci a znovu ji otevři. *Styl zůstal.*
 - [ ] **31. Ikona budíku.** V Nastavení, Mezi budíky zvol Mapa a skladba, spusť trasu a hudbu. Na úvodní stránce ťukni dvakrát na poslední ikonu. *Nejdřív hodiny, potom zase mapa i se skladbou.*
-- [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 nebo 0.8.0 a neodebral(a) jsi ho. *Nastavení zůstalo.*
+- [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 nebo novější a neodebral(a) jsi ho. *Nastavení zůstalo.*
 - [ ] **33. Motivy.** V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
-- [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Pokusů Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš nám, ať to dopadne jakkoli, zajímá nás to nejvíc.
+- [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Pokusů Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš mi, ať to dopadne jakkoli, zajímá mě to nejvíc.
 - [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Ukázat u data dojezd na palivo. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
-- [ ] **36. Dotyk.** V 0.8.1 nejdůležitější bod. V každém ze čtyř motivů ťukni desetkrát na každou ikonu úvodní stránky a vždycky se vrať. *Pokaždé zareaguje na první ťuknutí a nic dalšího se při tom nestane.* Když ne, zapiš si motiv, ikonu a čas.
+- [ ] **36. Dotyk.** Nové od 0.8.1 a pro mě hodně důležité. V každém ze čtyř motivů ťukni desetkrát na každou ikonu úvodní stránky a vždycky se vrať. *Pokaždé zareaguje na první ťuknutí a nic dalšího se při tom nestane.* Když ne, zapiš si motiv, ikonu a čas.
 - [ ] **37. Nastavení a jazyk.** V každém motivu otevři pětkrát Nastavení ikonou na úvodní stránce. *Otevře se Nastavení, ne nabídka auta, a jazyk zůstane stejný.*
+- [ ] **40. Start s autem.** Nepovinné. Do 0.8.1 to v některých autech nefungovalo a oprava v 0.8.2 běžela jen v emulátoru. V Pokusech zapni Otevřít aplikaci po nastartování. Zamkni auto, počkej aspoň pět minut, nastartuj s iPhonem na kabelu a **dvě minuty na nic nesahej.** *Aplikace se sama ukáže asi 75 až 90 vteřin po zapnutí displeje, nikdy přes kameru ani hovor.* Když ne, nebo když se první ukáže původní CarPlay, ťukni na dlaždici a napiš mi. Po dvou takových startech se vypínač sám vypne.
 
 ## Hotovo
 
