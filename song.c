@@ -244,6 +244,7 @@ static void say_why(const entry_now *e, int moved)
       e->kind, a, b, e->state, e->from);
 }
 static void dump_beat(void);
+static int kept_any(void);
 static void beat(unsigned now, int phone)              /* on the core's thread */
 {
   static unsigned looked, found_at, lost_at, phone_since;
@@ -320,6 +321,7 @@ void song_start(const wchar_t *data)
   for (; data[i] && i < 299; i++) folder[i] = data[i];
   folder[i] = 0;
   info = remembered();
+  if (kept_any()) { song_dump_said = DUMP_KEPT; LOG("[song] a copy of the program is kept in the unit, for a stick"); }      /* 0.8.3 */
   if (info) LOG("[song] the place was found before: %x", info);
   carplay_beat = beat;
 }
@@ -366,6 +368,91 @@ static int to_file(const wchar_t *path, const void *from, u32 n)
   if (!ok) DeleteFileW(path);
   return ok;
 }
+/* 0.8.3: the copy in two steps. With an iPhone connected the car takes no stick, so the copy goes to the app's own folder in the unit, data\\kept\\, under the
+ * names it has on the stick. A later tap, with a stick in, copies the files there, reads them back, and only if every byte is the same deletes them in the unit:
+ * only files of these names, which this code has written. Nothing else in the unit is touched. */
+enum { KEEP_FREE_MB = 64 };                            /* what has to stay free in the unit after the copy */
+static const wchar_t *const kept_names[] = { L"dipo-", L"dipoclient-", L"obal-", L"sdilena-" };
+static int ours(const wchar_t *name) { for (int i = 0; i < 4; i++) { const wchar_t *a = kept_names[i], *b = name; while (*a && *a == *b) a++, b++; if (!*a) return 1; } return 0; }
+static int kept_any(void)
+{
+  WIN32_FIND_DATAW r;
+  wchar_t path[340];
+  int n = 0;
+  wsprintfW(path, L"%skept\\*", folder);
+  HANDLE h = FindFirstFileW(path, &r);
+  if (h == INVALID_HANDLE_VALUE) return 0;
+  do if (!(r.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && ours(r.cFileName)) n++; while (FindNextFileW(h, &r));
+  FindClose(h);
+  return n;
+}
+static void kept_delete(void)
+{
+  WIN32_FIND_DATAW r;
+  wchar_t path[340];
+  wsprintfW(path, L"%skept\\*", folder);
+  HANDLE h = FindFirstFileW(path, &r);
+  if (h == INVALID_HANDLE_VALUE) return;
+  do if (!(r.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && ours(r.cFileName)) { wsprintfW(path, L"%skept\\%s", folder, r.cFileName); DeleteFileW(path); } while (FindNextFileW(h, &r));
+  FindClose(h);
+}
+static int keep_here(void)
+{
+  wchar_t path[340];
+  unsigned long long free_bytes = 0;
+  if (!GetDiskFreeSpaceExW(folder, &free_bytes, 0, 0) || free_bytes < (unsigned long long)ALL_BYTES + ((unsigned long long)KEEP_FREE_MB << 20)) { LOG("[song] the unit has %u MB free: the copy is not kept there", (u32)(free_bytes >> 20)); return DUMP_NO_ROOM; }
+  kept_delete();                                       /* an older copy of ours */
+  wsprintfW(path, L"%skept", folder);
+  CreateDirectoryW(path, 0);
+  wsprintfW(path, L"%skept\\dipo-%08x.bin", folder, carplay_sum);
+  int ok = to_file(path, copy, DUMP_BYTES);
+  wsprintfW(path, L"%skept\\dipo-%08x.txt", folder, carplay_sum);
+  ok = ok && to_file(path, about, (u32)about_n);
+  if (ok && lib_at) { wsprintfW(path, L"%skept\\dipoclient-%08x.bin", folder, carplay_sum); ok = to_file(path, copy + DUMP_BYTES, LIB_BYTES); }
+  if (ok && art_at && art_readable) { wsprintfW(path, L"%skept\\obal-%08x.bin", folder, carplay_sum); ok = to_file(path, copy + DUMP_BYTES + LIB_BYTES, art_readable); }
+  if (ok && code_at && code_readable) { wsprintfW(path, L"%skept\\sdilena-%08x.bin", folder, carplay_sum); ok = to_file(path, copy + DUMP_BYTES + LIB_BYTES + ART_BYTES, CODE_BYTES_LIB); }
+  if (!ok) { LOGE("[song] the unit does not take the copy, error %u", GetLastError()); kept_delete(); return DUMP_NO_ROOM; }
+  return DUMP_KEPT;
+}
+static int kept_to(const wchar_t *stick)               /* 1: every kept file is on that stick, byte for byte */
+{
+  WIN32_FIND_DATAW r;
+  wchar_t from[340], to[340];
+  int ok = 1, n = 0;
+  wsprintfW(to, L"\\%s\\CarPlayV60-zaznam", stick);
+  CreateDirectoryW(to, 0);
+  wsprintfW(from, L"%skept\\*", folder);
+  HANDLE h = FindFirstFileW(from, &r);
+  if (h == INVALID_HANDLE_VALUE) return 0;
+  do if (!(r.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && ours(r.cFileName)) {
+    DWORD size = 0, back_size = 0;
+    wsprintfW(from, L"%skept\\%s", folder, r.cFileName);
+    wsprintfW(to, L"\\%s\\CarPlayV60-zaznam\\%s", stick, r.cFileName);
+    u8 *here = ihu_read_file(from, &size), *back = 0;
+    ok = here && size && to_file(to, here, size) && (back = ihu_read_file(to, &back_size)) != 0 && back_size == size && !memcmp(here, back, size);
+    if (!ok) LOGE("[song] a kept file is not the same on the stick: %u bytes here, %u there", (u32)size, (u32)back_size);
+    if (here) ihu_free(here);
+    if (back) ihu_free(back);
+    n++;
+  } while (ok && FindNextFileW(h, &r));
+  FindClose(h);
+  return ok && n;
+}
+static DWORD kept_thread(void *unused)
+{
+  WIN32_FIND_DATAW r;
+  int said = DUMP_KEPT_NO_STICK;
+  (void)unused;
+  HANDLE h = FindFirstFileW(L"\\UH*", &r);
+  if (h != INVALID_HANDLE_VALUE) {
+    do if (r.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) { if (kept_to(r.cFileName)) said = DUMP_DONE; else if (said != DUMP_DONE) said = DUMP_KEPT_NOT_TAKEN; } while (FindNextFileW(h, &r));
+    FindClose(h);
+  }
+  if (said == DUMP_DONE) kept_delete();                /* only now, and only ours */
+  LOG("[song] the kept copy: %s", said == DUMP_DONE ? "on the stick, and deleted in the unit" : said == DUMP_KEPT_NO_STICK ? "no stick was found, it stays in the unit" : "the stick does not take it, it stays in the unit");
+  song_dump_said = said;
+  return 0;
+}
 static DWORD dump_thread(void *unused)
 {
   WIN32_FIND_DATAW r;
@@ -388,7 +475,8 @@ static DWORD dump_thread(void *unused)
     } while (FindNextFileW(h, &r));
     FindClose(h);
   }
-  LOG("[song] the copy of the program: %s", said == DUMP_DONE ? "saved" : said == DUMP_NO_STICK ? "no stick was found" : "the stick does not take it");
+  if (said == DUMP_NO_STICK) said = keep_here();       /* 0.8.3: the car locks the stick while an iPhone is connected, and only then is there anything to read */
+  LOG("[song] the copy of the program: %s", said == DUMP_DONE ? "saved" : said == DUMP_KEPT ? "kept in the unit, for a stick later" : said == DUMP_NO_ROOM ? "the unit has no room for it" : "the stick does not take it");
   ihu_free(copy); copy = 0;
   song_dump_said = said;
   return 0;
@@ -483,7 +571,14 @@ static void dump_beat(void)
 }
 void song_dump(void)                                   /* the window's thread */
 {
-  if (song_dump_said == DUMP_READS || song_dump_said == DUMP_WRITES) return;
+  if (song_dump_said == DUMP_READS || song_dump_said == DUMP_WRITES || song_dump_said == DUMP_COPIES) return;
+  if (kept_any()) {                                    /* 0.8.3: the second step */
+    LOG("[song] the kept copy is asked for: to a USB stick");
+    song_dump_said = DUMP_COPIES;
+    HANDLE th = CreateThread(0, 0, kept_thread, 0, 0, 0);
+    if (th) CloseHandle(th); else song_dump_said = DUMP_KEPT;
+    return;
+  }
   if (!carplay_sum || carplay_link < LINK_READY) { song_dump_said = DUMP_NO_PROGRAM; return; }
   u8 *room = ihu_alloc(ALL_BYTES);
   part = 0;

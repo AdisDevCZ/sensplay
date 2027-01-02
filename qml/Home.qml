@@ -10,7 +10,8 @@ Item {
     CarPicture { }                                 // 0.7.0: zvolený lak a kola nebo skica modelu jako vrstvy přes obrázek
 
     Say { id: dateLine; objectName: "date"; x: 28; y: 32; text: plane.dateText; weight: 5; color: plane.dateInk; font.pixelSize: 30 }
-    Say { objectName: "range"; visible: text !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
+    Pump { id: pump; objectName: "pump"; visible: plane.rangeText !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.bottom: dateLine.baseline }      // 0.8.3
+    Say { objectName: "range"; visible: text !== ""; anchors.left: pump.right; anchors.leftMargin: 8; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
     // Číslice jsou obrázky 103 široké a posun k další je 99, dvojtečka 43 a 39 (obrazky/vyrob.py)
     Row {
         objectName: "clock"

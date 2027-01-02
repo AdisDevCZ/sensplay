@@ -1,6 +1,6 @@
-# Pictures of 0.8.1 and 0.8.2
+# Pictures of 0.8.1 to 0.8.3
 
-The pages of the two versions are the same. The pictures were drawn with 0.8.1.
+The pictures were drawn with 0.8.1. 0.8.2 looks the same. In 0.8.3 the fuel range has a small fuel pump in front of it instead of a word, and the third page of the trials has one more switch.
 
 All of them are drawn on a computer, by the app's own pages in Qt 5.1.1, the version the car has. **None is a photo from a car.** The pictures of the driver display are drawn by the app's own program in an emulator. The song, the artist and all values are invented. The cars are line drawings.
 

@@ -1,7 +1,7 @@
 # Co vyzkoušet
-## SensPlay 0.8.2
+## SensPlay 0.8.3
 
-> **Verze 0.8.2 v autě zatím neběžela.** Za jízdy je naposledy vyzkoušená 0.8.0, a to jen v jednom autě, ve V60 s kabelem. V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Začni s motivem Původní. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Úspornější mapu mezi budíky a Širší okolí nezapínej.
+> **Verze 0.8.3 v autě zatím neběžela.** Naposledy je vyzkoušená 0.8.2, a to jen v jednom autě, ve V60 s kabelem. V tvém se může chovat jinak. Couvací kameru vyzkoušej nejdřív ve stoje. Začni s motivem Původní. Nejdřív projdi část A v zaparkovaném autě. **Jeď s ní, až když je v části A všechno v pořádku.** Úspornější mapu mezi budíky a Širší okolí nezapínej.
 
 Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nemusíš stihnout všechno najednou. **Body 1 až 22 zkoušej s kabelem.**
 
@@ -14,7 +14,7 @@ Jdi po řadě a odškrtávej. Když něco nesedí, zapiš si číslo a čas. Nem
 | IHU 3.2, displej za volantem 12,3" | Všechno, co je v seznamu | Všechny |
 | IHU 3.2, displej za volantem 8" | Mezi budíky se nejspíš nic neukáže | A, 13, 14, C bez 20, E |
 | IHU 3.2 a stránka píše, že mapa s verzí CarPlay v autě nejde | Bez okna mezi budíky a bez zkratek | A, C bez 20, E |
-| IHU 3.0 | Zatím neinstaluj | Žádné |
+| IHU 3.0 | Zatím neinstaluj. 0.8.3 pro ni ověřená není a nemusí se vůbec otevřít | Žádné |
 
 ## A. Zaparkované auto
 
@@ -56,9 +56,9 @@ Až když je část A v pořádku. **Všechno zapni předem. Za jízdy na nic ne
 ## D. Bezdrátový adaptér: jen když ho máš, a jen ve stoje
 
 > [!CAUTION]
-> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčinu neznám a netvrdím, že ji 0.8.2 opravuje. Aplikace adaptér předem nepozná, proto jen varuje.
+> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčinu neznám a netvrdím, že ji 0.8.2 nebo 0.8.3 opravuje. Aplikace adaptér předem nepozná, proto jen varuje.
 
-Co 0.8.2 s adaptérem dělá, běželo jen v emulátoru. Zkoušet to nemusíš. **Nikdy to nezkoušej za jízdy. Když se restartuje celý displej, adaptér odpoj a dál nepokračuj.**
+Co aplikace od 0.8.2 s adaptérem dělá, běželo jen v emulátoru. Zkoušet to nemusíš. **Nikdy to nezkoušej za jízdy. Když se restartuje celý displej, adaptér odpoj a dál nepokračuj.**
 
 - [ ] **38. První připojení.** Vypni okno mezi budíky, přibližování dvěma prsty i Mapu i s bezdrátovým adaptérem. Otevři SensPlay přes celou obrazovku, ťukni na CarPlay a teprve potom adaptér zapoj. *Poprvé a podruhé se nejspíš otevře původní CarPlay z auta a SensPlay se zavře.* Pokaždé SensPlay znovu otevři, adaptér odpoj, počkej 10 vteřin a zapoj ho s otevřenou aplikací.
 - [ ] **39. Třetí připojení a další.** Zopakuj to ještě třikrát. *CarPlay naskočí v SensPlay a zůstane tam.* Pak jdi na domovskou obrazovku auta a zpátky a zopakuj bod 5.
@@ -77,9 +77,10 @@ Napiš mi do [Issues](../../../issues/new/choose) přesný typ adaptéru a co se
 - [ ] **32. Aktualizace.** Jen když v autě byl SensPlay 0.7.2 nebo novější a neodebral(a) jsi ho. *Nastavení zůstalo.*
 - [ ] **33. Motivy.** V Nastavení, Motiv a auto vyzkoušej všechny čtyři motivy a pár barev. V každém se podívej na úvodní stránku, Nastavení a dlaždici. *Nikde není bílá plocha ani uříznutý text a změna je hned.* Zavři aplikaci a znovu ji otevři. *Motiv zůstal.*
 - [ ] **34. Ikona v nabídce auta.** Podívej se na SensPlay v nabídce aplikací auta po instalaci a znovu druhý den. *Ikona se světly je tam pokaždé.* Když druhý den chybí, zapni na třetí stránce Pokusů Doplnit chybějící ikonu v nabídce auta, aplikaci zavři a otevři a podívej se zase další den. Napiš mi, ať to dopadne jakkoli, zajímá mě to nejvíc.
-- [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Ukázat u data dojezd na palivo. *Číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
-- [ ] **36. Dotyk.** Nové od 0.8.1 a pro mě hodně důležité. V každém ze čtyř motivů ťukni desetkrát na každou ikonu úvodní stránky a vždycky se vrať. *Pokaždé zareaguje na první ťuknutí a nic dalšího se při tom nestane.* Když ne, zapiš si motiv, ikonu a čas.
+- [ ] **35. Dojezd na palivo.** Na stránce Motiv a auto zapni Ukázat u data dojezd na palivo. *Je tam malý čerpací stojan a číslo je stejné jako na displeji řidiče.* Některá auta ho neposílají, pak se neukáže nic.
+- [ ] **36. Dotyk.** Změněný v 0.8.3 a pro mě nejdůležitější bod. V každém ze čtyř motivů ťukni desetkrát na každou ikonu úvodní stránky a vždycky se vrať. *Pokaždé zareaguje na první ťuknutí a nic dalšího se při tom nestane.* Když ne, zapiš si motiv, ikonu a čas. Kdyby se něco mačkalo samo, vypni v Pokusech na třetí straně Brát i dotyk, který auto hned zruší, a napiš mi.
 - [ ] **37. Nastavení a jazyk.** V každém motivu otevři pětkrát Nastavení ikonou na úvodní stránce. *Otevře se Nastavení, ne nabídka auta, a jazyk zůstane stejný.*
+- [ ] **41. iPhone připojený předem.** V Nastavení zapni Po připojení iPhonu spustit CarPlay. Aplikaci zavři, iPhone nech připojený a aplikaci otevři. *CarPlay se otevře sám.* Ikonou auta jdi na úvodní stránku. *Zůstane tam, i po couvací kameře.*
 - [ ] **40. Start s autem.** Nepovinné. Do 0.8.1 to v některých autech nefungovalo a oprava v 0.8.2 běžela jen v emulátoru. V Pokusech zapni Otevřít aplikaci po nastartování. Zamkni auto, počkej aspoň pět minut, nastartuj s iPhonem na kabelu a **dvě minuty na nic nesahej.** *Aplikace se sama ukáže asi 75 až 90 vteřin po zapnutí displeje, nikdy přes kameru ani hovor.* Když ne, nebo když se první ukáže původní CarPlay, ťukni na dlaždici a napiš mi. Po dvou takových startech se vypínač sám vypne.
 
 ## Hotovo

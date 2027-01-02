@@ -667,6 +667,10 @@ static void draw(void)
     glViewport(px, view[3] - py - h, w, h);            /* OpenGL counts from the bottom */
     if (around_tab(w, h)) { glBindBuffer(ARRAY_BUFFER, 0); glEnableVertexAttribArray(0); glVertexAttribPointer(0, 2, FLOAT, 0, 0, around); glDrawArrays(TRIANGLE_STRIP, 0, TAB_COLUMNS * 2); }      /* V60 */
     else whole_viewport();
+    if (icon_on && cw && (cw != FULL_W || ch != FULL_H)) {   /* V60 0.8.3: said once for each size, as the tab at the top is all there is then */
+      static int said_w, said_h, said;                  /* ten times at most: two sizes may take turns */
+      if ((said_w != cw || said_h != ch) && said < 10) { said++; said_w = cw; said_h = ch; LOG("[dock] not looked for: the iPhone's picture is %dx%d, and the Dock is known in %dx%d only", cw, ch, FULL_W, FULL_H); }
+    }
     if (icon_on && w == FULL_W && h == FULL_H && cw == FULL_W && ch == FULL_H) {      /* V60 */
       dock_look(luma, uv, which >= 0 ? SHARE_ROW : cw, fresh);
       if (screen_dock > 0) paste(view[3]);

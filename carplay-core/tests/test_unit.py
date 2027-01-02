@@ -3677,6 +3677,8 @@ def dock():
     press(18, 1); advance(3000); n = drawn["icons"]; advance(500); check("under the home screen nothing of it is drawn", drawn["icons"] == n); press(18, 0); advance(300); check("and with CarPlay it is there at once", drawn["icons"] > n and props["dock"] == 1)
     place(3); advance(500); n = drawn["icons"]; advance(1500); check("not in the tile", drawn["icons"] == n); place(4); advance(900); check("in full view again", props["dock"] == 1 and drawn["icons"] > n); press(11, 0); advance(300); n = drawn["icons"]; advance(1000); check("not wanted: not there", drawn["icons"] == n and tap(571, 860)); press(11, 1); advance(900); check("wanted again", props["dock"] == 1 and drawn["icons"] > n)
     Car.phone_sends = False; Car.stop(); check("the log says it in few lines", 5 < the_log().count("[dock]") < 40, the_log().count("[dock]"))
+    ways = [l.split("the way home: ")[1] for l in the_log().splitlines() if "the way home: " in l]
+    check("0.8.3: and why the car is where it is, each time that changes and no more than thirty times", 3 <= len(ways) <= 30 and ways[0].startswith("the icon in the Dock; the Dock is there, the picture 748x856") and any(w.startswith("the tab at the top; the Dock is not found") for w in ways), ways[:4])
 
 
 def dockstill():
@@ -4137,6 +4139,9 @@ def rangeline():
     press(58, 7); advance(100); check("any other number is on too", props["rangeOn"] == 1)
     press(58, 0); advance(100); check("off: kept and told", props["rangeOn"] == 0 and open(real(HOME + "data\\set-range"), "rb").read() == b"\0", props["rangeOn"])
     check("the map goes on", props["dim"] == 5, props)
+    check("0.8.3: the fuse of the touch is on as the app comes, with no mark", props.get("tapFuse") in (1, True) and not os.path.exists(real(HOME + "data\\set-tap-strict")), props.get("tapFuse"))
+    press(67, 0); advance(100); check("off: kept and told", props["tapFuse"] in (0, False) and open(real(HOME + "data\\set-tap-strict"), "rb").read() == b"\1", props["tapFuse"])
+    press(67, 1); advance(100); check("on again: kept and told", props["tapFuse"] in (1, True) and open(real(HOME + "data\\set-tap-strict"), "rb").read() == b"\0", props["tapFuse"])
 
 
 def rangelinekept():
@@ -5129,8 +5134,19 @@ def libdumpnone():
 
 
 def songdumpless():
-    start(); place(4); advance(900); press(31, 0); check("no stick: said", until(lambda: props["dumpSaid"] == 4, 15000), props)
-    put("\\UH1\\CarPlayV60-zaznam", b"a file of that name"); press(31, 0); check("a stick that does not take it: said", until(lambda: props["dumpSaid"] == 5, 15000), props)
+    global free_mb
+    kept = lambda: sorted(f for f in (os.listdir(real(HOME + "data\\kept")) if os.path.isdir(real(HOME + "data\\kept")) else []))
+    free_mb = 40; start(); place(4); advance(900); press(31, 0); check("0.8.3: no stick, and the unit has little room: said, and nothing is kept", until(lambda: props["dumpSaid"] == 10, 15000) and not kept(), (props, kept()))
+    free_mb = 2000; press(31, 0); check("0.8.3: no stick: the copy is kept in the unit", until(lambda: props["dumpSaid"] == 7, 15000), props)
+    names = kept(); check("under the names it has on a stick", any(f.startswith("dipo-") and f.endswith(".bin") for f in names) and any(f.endswith(".txt") for f in names) and all(re.match(r"(dipo|dipoclient|obal|sdilena)-[0-9a-f]{8}\.(bin|txt)$", f) for f in names), names)
+    whole = {f: open(real(HOME + "data\\kept\\" + f), "rb").read() for f in names}
+    put(HOME + "data\\kept\\another", b"not ours")
+    press(31, 0); check("a tap without a stick: said, and it stays", until(lambda: props["dumpSaid"] == 8, 15000) and kept() == sorted(names + ["another"]), (props, kept()))
+    put("\\UH1\\CarPlayV60-zaznam", b"a file of that name"); press(31, 0); check("a stick that does not take it: said, and it stays", until(lambda: props["dumpSaid"] == 9, 15000) and kept() == sorted(names + ["another"]), (props, kept()))
+    os.remove(real("\\UH1\\CarPlayV60-zaznam")); press(31, 0); check("a stick that takes it: done", until(lambda: props["dumpSaid"] == 3, 15000), props)
+    check("every file is there, byte for byte", all(os.path.exists(real("\\UH1\\CarPlayV60-zaznam\\" + f)) and open(real("\\UH1\\CarPlayV60-zaznam\\" + f), "rb").read() == whole[f] for f in names), os.listdir(real("\\UH1\\CarPlayV60-zaznam")))
+    check("and only then, and only ours, deleted in the unit", kept() == ["another"], kept())
+    check("the log says each step", all(w in the_log() for w in ("kept in the unit, for a stick later", "no stick was found, it stays in the unit", "the stick does not take it, it stays in the unit", "on the stick, and deleted in the unit", "the unit has 40 MB free")), [l for l in the_log().splitlines() if "[song]" in l][-8:])
 
 
 def wheel_key(code, down=True, repeat=False):
@@ -5513,5 +5529,5 @@ broken = [hex(a) for a, n in sizes.items() if bytes(uc.mem_read(a + n, 16)) != b
 check("no write behind a block of memory", not broken, broken)
 errors = [x for x in the_log().splitlines() if "ERROR" in x or " there is no " in x]
 if VERBOSE: print(the_log())
-check("no errors in the log but those expected", STORY in ("unaskedbusy", "unaskedmore", "mapsession", "ringhalf", "ringhalflater", "dialoff", "dialhold", "mapfarslow", "mapfarslowkept", "maphold", "mapstep", "mapbusy", "ringlater", "crash", "owncarcrash", "mapcamera", "mapsilent", "mapcamerakey", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "adapteralways", "drawncut", "drawnturn", "drawnpile", "drawnfails", "mapslow", "mapwrong", "mapdeaf", "mapother", "mapdown", "maptries", "mapdriver", "sharedown", "sharetwice", "directstart", "broken", "silent", "busy", "lastcall", "secondchance", "nothing", "gone", "stale", "other", "wrongplaces", "pinchother", "closed", "refused", "race", "race2", "toolate", "slow", "strange", "nolist", "notjoined", "nokey", "camerafirst", "covered", "notmade", "reverse_late", "rejoinpending", "rejoinsilent", "rejoinmutekept", "rejoinendjam", "rejoinlost", "rejointired", "rejoinmend", "rejoinmend2", "reverse_jam", "rejoinjam", "beginjam", "beginlost", "crossed") or CASE == "map_new" or not [e for e in errors if not any(w in e for w in MEANT.get(STORY, ()))], errors)
+check("no errors in the log but those expected", STORY in ("songdumpless", "unaskedbusy", "unaskedmore", "mapsession", "ringhalf", "ringhalflater", "dialoff", "dialhold", "mapfarslow", "mapfarslowkept", "maphold", "mapstep", "mapbusy", "ringlater", "crash", "owncarcrash", "mapcamera", "mapsilent", "mapcamerakey", "carleft", "carhang", "carhanglater", "carhangdll", "carhangphone", "adapteralways", "drawncut", "drawnturn", "drawnpile", "drawnfails", "mapslow", "mapwrong", "mapdeaf", "mapother", "mapdown", "maptries", "mapdriver", "sharedown", "sharetwice", "directstart", "broken", "silent", "busy", "lastcall", "secondchance", "nothing", "gone", "stale", "other", "wrongplaces", "pinchother", "closed", "refused", "race", "race2", "toolate", "slow", "strange", "nolist", "notjoined", "nokey", "camerafirst", "covered", "notmade", "reverse_late", "rejoinpending", "rejoinsilent", "rejoinmutekept", "rejoinendjam", "rejoinlost", "rejointired", "rejoinmend", "rejoinmend2", "reverse_jam", "rejoinjam", "beginjam", "beginlost", "crossed") or CASE == "map_new" or not [e for e in errors if not any(w in e for w in MEANT.get(STORY, ()))], errors)
 sys.exit(1 if fails else 0)

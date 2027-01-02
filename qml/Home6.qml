@@ -10,7 +10,8 @@ Item {
     CarM { at: 74; wide: 600; floor: 520; roof: 270 }
 
     Say { id: dateLine; objectName: "date"; x: 28; y: 26; text: plane.dateText; color: ((plane.clockMid >> 8) & 7) > 0 ? plane.dateInk : skin.text; font.pixelSize: 30 }
-    Say { objectName: "range"; visible: text !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
+    Pump { id: pump; objectName: "pump"; visible: plane.rangeText !== ""; anchors.left: dateLine.right; anchors.leftMargin: 22; anchors.bottom: dateLine.baseline }      // 0.8.3
+    Say { objectName: "range"; visible: text !== ""; anchors.left: pump.right; anchors.leftMargin: 8; anchors.baseline: dateLine.baseline; text: plane.rangeText; color: skin.sub; font.pixelSize: 26 }      // 0.8.0: dojezd na palivo, když si ho řidič zapne (Zkoušky)
     Loader { objectName: "clockFace"; x: 28; y: 91; visible: plane.clock >= 0; source: "ClockFace.qml" }
     Tap { objectName: "toCar"; enabled: !plane.noTyre || plane.carState === -2; x: 0; y: 270; width: 748; height: 250; onTapped: plane.scr = "car" }
     Tap { objectName: "toClock"; x: 0; y: 62; width: 640; height: 180; onTapped: plane.clockSheet = true }

@@ -50,7 +50,7 @@ Item {
     property int weekday: 0                       // 0: Sunday
     property int range: -1                        // 0.8.0: the range on fuel as the car says it, -1: not known
     property int rangeOn: 0                       // shown next to the date, if the driver wants it (command 58)
-    property string rangeText: rangeOn === 1 && range > 0 && carState === 1 ? w("dojezd") + " " + range + " km" : ""
+    property string rangeText: rangeOn === 1 && range > 0 && carState === 1 ? range + " km" : ""
     property int logFull: 0                       // 0.7.0, a trial's switch: 1: the car's own notes of its restarts and its values byte by byte go along with the log
     property int lang: 0                          // 0.7.0: the language of the page and of what is drawn between the dials: 0 Czech, 1 English
     property int langSet: 1                       // what was chosen: 0 as the unit has it, 1 Czech, 2 English
@@ -83,9 +83,10 @@ Item {
     property int songSeconds: -1                  // -1: not known
     property string songTitle: ""
     property string songArtist: ""
+    property int tapFuse: 1                       // 0.8.3: a press that the unit takes back at once counts as a tap (Tap.qml; command 67 turns it off and on)
     property int iconFill: 0                      // 0.8.0: an icon that is missing in the car's menu is put there again at the app's next start (command 59)
     property int iconSaid: 0                      // what the start found: tens the menu's icon, ones the store's; 1 there and ours, 2 there and another, 3 not there, 4 put there, 5 not known
-    property int dumpSaid: 0                      // the copy of the car's CarPlay program for a USB stick. 1: reads, 2: writes, 3: done, 4: no stick, 5: the stick did not take it, 6: there is no such program yet
+    property int dumpSaid: 0                      // the copy of the car's CarPlay program for a USB stick. 1: reads, 2: writes, 3: done, 4: no stick, 5: the stick did not take it, 6: there is no such program yet. 0.8.3: 7: kept in the unit, 8 and 9: kept, and no stick or the stick did not take it, 10: no room in the unit, 11: copies to the stick
     property int dev: 0                           // 0.8.0: 1: the part "Pro vývojáře" is open (kept). Opened by seven taps on the title of the settings and a code; what lies behind it is safe for anybody
     property int devSaid: 0                       // what the program said to the last code: 0 nothing yet, 1 right, 2 wrong
     property int appVer: 0                        // the app's version as major << 16 | minor << 8 | patch, for the page to show
@@ -119,7 +120,9 @@ Item {
     // 0.7.0, on the page of the driver display: said only while the song is wanted and something stands in its way
     property string songNote: songOn !== 1 ? "" : songState === -1 ? w("V tomhle autě to nejde") : songState === -2 ? w("Název se nenašel") : songState === 2 ? w("Pusť hudbu, hledám název") : ""
     property string farNote: dimFar === 1 && dimFarSlow === 1 ? w("Širší okolí auto nezvládlo, zůstává blízké") : w("Projeví se po novém připojení iPhonu")
-    property string dumpSays: dumpSaid === 1 ? w("Načítám soubor") : dumpSaid === 2 ? w("Ukládám na flashku") : dumpSaid === 3 ? w("Uloženo na flashku") : dumpSaid === 4 ? w("Flashka není zasunutá") : dumpSaid === 5 ? w("Na flashku nejde zapsat") : dumpSaid === 6 ? w("Soubor se zatím nenašel") : w("Soubor z auta")
+    property bool dumpKept: dumpSaid >= 7 && dumpSaid <= 9      // 0.8.3: the button copies what is kept in the unit to a stick
+    property bool dumpBusy: dumpSaid === 1 || dumpSaid === 2 || dumpSaid === 11
+    property string dumpSays: dumpSaid === 1 ? w("Načítám soubor") : dumpSaid === 2 ? w("Ukládám na flashku") : dumpSaid === 3 ? w("Uloženo na flashku") : dumpSaid === 4 ? w("Flashka není zasunutá") : dumpSaid === 5 ? w("Na flashku nejde zapsat") : dumpSaid === 6 ? w("Soubor se zatím nenašel") : dumpSaid === 7 ? w("Staženo do auta") : dumpSaid === 8 ? w("Flashka není zasunutá") : dumpSaid === 9 ? w("Na flashku nejde zapsat") : dumpSaid === 10 ? w("V jednotce není místo") : dumpSaid === 11 ? w("Kopíruju na flashku") : w("Soubor z auta")
     function hex(n) { return "0x" + (n >>> 0).toString(16).toUpperCase() }
     function keyName(n) { return n === 0x01000080 ? w("přehrát") : n === 0x01000082 ? w("předchozí") : n === 0x01000083 ? w("další") : n === 0x01000085 || n === 0x01000086 ? w("pauza") : hex(n) }
     property string keySays: lateKeys === 0 ? w("Auto aplikaci tlačítka nehlásí.") : keyLearning === 1 ? w("Stiskni tlačítko na volantu.") : keyCount === 0 ? w("Zatím žádné stisknutí.") : w("Naposled: ") + keyName(keyCode) + (keyCount > 1 ? w(", celkem ") + keyCount : "")
@@ -162,22 +165,28 @@ Item {
     property bool fresh: true                     // not in full view since the app was opened
     property bool opening: false                  // just opened: goes to full view as soon as an iPhone is there
     function begin() { scr = autoCarPlay === 1 ? "cp" : "home" }
+    // 0.8.3: the app is opened and an iPhone is connected already. "CarPlay when an iPhone connects" means that one too: who has turned that on and not "CarPlay when the app opens"
+    // got the home page then, and took the switch for broken (reported from one car). Asked when the app comes to its tile afresh, and when the iPhone that was there before the app is found: not after the driver has gone to the home page himself
+    property bool leftByHand: false               // 0.8.3: the driver has gone to the home page himself, with this iPhone. Until it is gone or he opens CarPlay, nothing opens it for him: not a tile that the unit hides and shows again for a camera either
+    function there() { if (autoConnect === 1 && car === 2 && !wants && !leftByHand) openCarPlay() }
     onAutoCarPlayChanged: if (layoutState === 0) begin()      // told once before the page has its place. After that it is for the next opening
     onLayoutStateChanged: {
         if (layoutState === 4) homeSeen = true; else if (layoutState > 0) tileSeen = true      // 2 and 3: the tile is what is seen
         if (layoutState !== 3) back.stop()
         if (layoutState === 2) { fresh = true; opening = false; backDue = false; begin() }
-        else if (layoutState === 3) { if (fresh && !opening) { opening = true; patience.restart(); if (car === 2) goFull.restart() } }
+        else if (layoutState === 3) { if (fresh && !opening) { opening = true; patience.restart(); if (car === 2) { goFull.restart(); there() } } }
         else if (layoutState === 4) { fresh = false; opening = false }
     }
     onShownChanged: if (shown) { if (wants || holds) goLive.restart() } else { goLive.stop(); gaveBack.stop(); command(2, 0) }
     property int carBefore: 0
     onCarChanged: {
         var plugged = car === 2 && carBefore === 1      // not one that was there when the app came up
+        var found = car === 2 && carBefore === 0        // 0.8.3: that one
         carBefore = car
-        if (car !== 2) { gaveBack.stop(); join.stop(); again = 0; return }
+        if (car !== 2) { gaveBack.stop(); join.stop(); again = 0; leftByHand = false; return }
         if (plugged && shown && (autoConnect === 1 || holds && !opening)) { opening = false; join.n = 0; join.restart() }      // without CarPlay only where the page holds the screen, as the core knows of the camera then
         if (opening) goFull.restart()
+        if (found && shown) there()
         if ((wants || holds) && !large) command(1, 1)        // as in openCarPlay(), for an iPhone that comes later
         if (shown && (wants || holds)) goLive.restart()
     }
@@ -217,9 +226,10 @@ Item {
     function show() { asked.restart(); command(2, 1) }
 
     // ---- from page to page ----
-    function openCarPlay() { scr = "cp"; if (car === 2) { if (!large) command(1, 1); if (!holds || live < 1) { goLive.stop(); show() } } }
+    function openCarPlay() { leftByHand = false; scr = "cp"; if (car === 2) { if (!large) command(1, 1); if (!holds || live < 1) { goLive.stop(); show() } } }
     function goHome() {
         join.stop()
+        leftByHand = true
         if (wants && !holds) { goLive.stop(); asked.stop(); gaveBack.stop(); command(2, 0) }
         scr = "home"
     }
@@ -312,6 +322,7 @@ Item {
     onFullChanged: { if (!full) { clockSheet = false; devPad = false } settle.restart() }
     // 0.8.1: po změně stránky se 300 ms nebere nový dotyk (Tap.qml). V autě jedno ťuknutí na ikonu Nastavení stisklo i tlačítko jazyka, které se pod prstem objevilo na nové stránce
     property bool settling: settle.running
+    property int tapLift: 0                       // 0.8.3: o kolik bodů výš hlásí jednotka dotyk, než kde je prst (Tap.qml). 0, dokud není změřeno v autě
     property bool tapping: tapGap.running          // 250 ms po platném ťuknutí (Tap.qml). Timer, ne Date.now(): hodiny jednotky se mohou posunout zpět
     property real tapX: -100
     property real tapY: -100

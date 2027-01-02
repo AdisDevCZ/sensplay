@@ -9,10 +9,10 @@ git clone https://github.com/AdisDevCZ/sensplay
 cd sensplay
 pip install ziglang==0.17.1 pillow
 python tools/get-build-tools.py
-python carplay-core/build.py --app . usb AN
+python carplay-core/build.py --app . usb AO
 ```
 
-The file is `build/usb/SensPlay_v0.8.2.vbf`. `AN` are the version letters. The car skips a file whose letters it already has, so use higher ones for every new build. Another `ziglang` makes a different program.
+The file is `build/usb/SensPlay_v0.8.3.vbf`. `AO` are the version letters. The car skips a file whose letters it already has, so use higher ones for every new build. Another `ziglang` makes a different program.
 
 **The build tools** (`carplay-core/ihu/*.py`, `divide.s`, `applog.h` and `libc/`) are by aaayd and have a licence of their own, PolyForm Noncommercial 1.0.0. They are not part of this repository. `tools/get-build-tools.py` gets them unchanged from [CarPlay Core](https://github.com/nis057489/Sensus-CarPlay-Core), always from the same commit. If you already have a clone of CarPlay Core, give the script its folder and it needs no internet. Read `carplay-core/ihu/LICENSE.md` before you pass anything on.
 

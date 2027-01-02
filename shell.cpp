@@ -239,6 +239,7 @@ public:
     if (!a || !a[1] || !a[2]) return;
     int what = *(int *)a[1], v = *(int *)a[2];
     LOG("[view] command %d, %d", what, v);
+    if (what == 66) { static int saved; saved++; if (saved <= 20 || saved % 20 == 0) LOG("[tap] a press that the unit took back at once counts as a tap: %d in this run", saved); }      /* 0.8.3 */
     if (what == 1) carplay_resize();
     else if (what == 2) carplay_show(v);
     else if (what == 3) carplay_press();
@@ -296,6 +297,7 @@ public:
     else if (what == 13) { facts_wanted = v != 0; facts_from = beats; }
     else if (what == 14) { car_again(); facts(); }
     else if (what == 15) { summary(); log_save(); saved = log_saved; set("logSaid", saved); }      /* 0.7.0: `saved` too. Without it a second saving in one run ended where the first had, the page was not told, and it said "saving" for good */
+    else if (what == 67) { car_keep(L"set-tap-strict", v == 0); set("tapFuse", car_kept(L"set-tap-strict", 0) != 1); }      /* 0.8.3: a press that the unit takes back within 60 ms counts as a tap (Tap.qml). On as the app comes: the mark is there only when it was turned off */
     else if (what == 59) { car_keep(L"set-icon-fill", v != 0); set("iconFill", car_kept(L"set-icon-fill", 0) == 1); }      /* 0.8.0: from the next start of the app; off as the app comes */
     else if (what == 58) { car_keep(L"set-range", v != 0); set("rangeOn", car_kept(L"set-range", 0)); }      /* 0.8.0: the range on fuel next to the date; off as the app comes */
     else if (what == 47) { car_keep(L"set-more", v != 0); log_more = car_kept(L"set-more", 0); set("logFull", log_more); }      /* 0.7.0: the car's own notes go along with the log, only if asked for */
@@ -336,7 +338,7 @@ public:
     /* 0.6 */
     song_start(g_data); strip_start(g_base); dial_letters(g_base);
     language(); dials(1);
-    log_more = car_kept(L"set-more", 0); set("logFull", log_more); set("rangeOn", car_kept(L"set-range", 0) == 1); summary();
+    log_more = car_kept(L"set-more", 0); set("logFull", log_more); set("rangeOn", car_kept(L"set-range", 0) == 1); set("tapFuse", car_kept(L"set-tap-strict", 0) != 1); summary();
     { int look = car_kept(L"set-theme", 0); if ((look & 7) >= THEMES || (look >> 3) >= TONES) look = 0; set("theme", look & 7); set("tone", look >> 3); }      /* 0.8.0: the look of old unless another was chosen */
     set("dev", car_kept(L"set-dev", 0)); set("appVer", version_number());      /* 0.8.0 */
     key_on = car_kept(L"set-key", 0); key_learnt = key_kept(); set("keyOn", key_on); set("keyLearnt", key_learnt);
@@ -568,7 +570,12 @@ private:
     if (shown && last.layoutState == 4 && button && !screen_covered) {
       if (screen_dock > 0) missed = 0; else if (missed < MISSED) missed++;
       int is = carplay_plane || screen_dock < 0 ? -1 : screen_dock > 0 ? 1 : missed >= MISSED ? -1 : 0;
-      if (is != dock) { dock = is; set("dock", dock); show(); }
+      if (is != dock) {
+        /* 0.8.3: why the car is at the top and not in the Dock could not be told from a log */
+        if (dock_said < 30) { dock_said++; LOG("[view] the way home: %s; the Dock is %s, the picture %dx%d%s", is > 0 ? "the icon in the Dock" : is < 0 ? "the tab at the top" : "neither for the moment",
+          screen_dock > 0 ? "there" : screen_dock < 0 ? "not looked for (no icon, or the unit cannot mix it in)" : "not found", carplay_w, carplay_h, carplay_plane ? ", an IHU 3.0: always the tab" : ""); }
+        dock = is; set("dock", dock); show();
+      }
       if (beats % 20 == 0 && screen_waits()) view->quickWindow()->update();
     } else if (missed) missed = 0;
     if (saved != log_saved) { saved = log_saved; set("logSaid", saved); }
@@ -624,7 +631,7 @@ private:
   /* V60: the tab of main.qml is there. Its corners are a little rounder, so that nothing shows between them */
   enum { TAB_X = 226, TAB_W = 92, TAB_H = 28, TAB_R = 14 };
   enum { MISSED = 150 };                               /* beats: so long the Dock may be gone before the tab comes */
-  int dock = 0, missed = 0, pressed = 0;               /* dock: 1 the icon is there, -1 the tab, 0 neither for the moment */
+  int dock = 0, missed = 0, pressed = 0, dock_said = 0;               /* dock: 1 the icon is there, -1 the tab, 0 neither for the moment */
   enum { FACTS_LATER = 200 };                          /* beats */
   int button = 1, strip = 0, time_is = -1, facts_wanted = 0, saved = 0;
   enum { IDLE_DATE, IDLE_CLOCK, IDLE_SONG, IDLE_OWN, GUIDED_MAP = 0, GUIDED_SONG, GUIDED_CLOCK };

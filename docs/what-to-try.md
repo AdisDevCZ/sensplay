@@ -1,7 +1,7 @@
 # What to try
-## SensPlay 0.8.2
+## SensPlay 0.8.3
 
-> **Version 0.8.2 has not run in a car yet.** The last version tried on a drive is 0.8.0, in one car only, a V60 with a cable. Yours can behave differently. Try the reversing camera in a parked car first. Begin with the Classic theme. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Lighter map on the driver display or Wider view.
+> **Version 0.8.3 has not run in a car yet.** The last version tried is 0.8.2, in one car only, a V60 with a cable. Yours can behave differently. Try the reversing camera in a parked car first. Begin with the Classic theme. Do part A first, in a parked car. **Drive with it only when everything in part A is right.** Do not turn on Lighter map on the driver display or Wider view.
 
 Go in order and tick the boxes. If something is not right, note the number and the time. **Do numbers 1 to 22 with a cable.**
 
@@ -14,7 +14,7 @@ Go in order and tick the boxes. If something is not right, note the number and t
 | IHU 3.2, 12.3" driver display | Everything in the list | All |
 | IHU 3.2, 8" driver display | Probably nothing between the dials | A, 13, 14, C without 20, E |
 | IHU 3.2, page says the map does not work here | No window, no shortcuts | A, C without 20, E |
-| IHU 3.0 | Do not install it yet | None |
+| IHU 3.0 | Do not install it yet. 0.8.3 is not checked for it and may not open at all | None |
 
 ## A. Parked
 
@@ -56,9 +56,9 @@ Only when part A is all right. **Turn everything on beforehand. While driving, t
 ## D. Wireless adapter: only if you have one, and only parked
 
 > [!CAUTION]
-> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known, and I do not claim that 0.8.2 repairs it. The app cannot recognise an adapter beforehand, so it can only warn you.
+> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known, and I do not claim that 0.8.2 or 0.8.3 repairs it. The app cannot recognise an adapter beforehand, so it can only warn you.
 
-What 0.8.2 does with an adapter has run in an emulator only. You do not have to try it. **Never try it while driving. If the whole display restarts, unplug the adapter and do not go on.**
+What the app does with an adapter since 0.8.2 has run in an emulator only. You do not have to try it. **Never try it while driving. If the whole display restarts, unplug the adapter and do not go on.**
 
 - [ ] **38. First connections.** Turn off the window between the dials, Pinch to zoom and Map with a wireless adapter too. Open SensPlay on the whole screen, tap CarPlay and only then plug the adapter in. *The first two times the car's own CarPlay will probably open and SensPlay will close.* Each time open SensPlay again, unplug the adapter, wait 10 seconds and plug it in with the app open.
 - [ ] **39. Third connection and later.** Do the same three more times. *CarPlay comes up in SensPlay and stays there.* Then go to the car's home screen and back, and repeat number 5.
@@ -76,10 +76,11 @@ Tell me in [Issues](../../../issues/new/choose) the exact type of the adapter an
 - [ ] **31. Dial icon.** In Settings, Driver display choose Map and song, start a route and play music. On the start page tap the last icon twice. *First the clock, then the map again, with the song under it.*
 - [ ] **32. Updating.** Only if SensPlay 0.7.2 or newer was installed and you did not remove it. *Your settings are still there.*
 - [ ] **33. Themes.** In Settings, Theme and car try all four themes and a few colours. Look at the start page, the settings and the tile in each. *No white areas, no text is cut off, and the change comes at once.* Close the app and open it again. *The theme is still there.*
-- [ ] **34. Icon in the car's menu.** Look at SensPlay in the car's app menu after installing, and again the next day. *The icon with the headlights is there both times.* If it is missing the next day, turn on Put back a missing icon in the car's menu on the third page of the trials, close and open the app, and look again a day later. Tell me either way, it is the thing I most want to know.
-- [ ] **35. Fuel range.** On the page Theme and car turn on Show the fuel range next to the date. *The number is the same as on the driver display.* Some cars do not send it. Nothing is shown then.
-- [ ] **36. Touch.** New since 0.8.1, and very important to me. In each of the four themes tap every icon of the start page ten times, always going back. *It responds to the first tap each time, and nothing else happens at the same time.* If not, note the theme, the icon and the time.
+- [ ] **34. Icon in the car's menu.** Look at SensPlay in the car's app menu after installing, and again the next day. *The icon with the headlights is there both times.* If it is missing the next day, turn on Put back a missing icon in the car's menu on the third page of the trials, close and open the app, and look again a day later. Tell me either way.
+- [ ] **35. Fuel range.** On the page Theme and car turn on Show the fuel range next to the date. *There is a small fuel pump and the number is the same as on the driver display.* Some cars do not send it. Nothing is shown then.
+- [ ] **36. Touch.** Changed in 0.8.3, and the most important number for me. In each of the four themes tap every icon of the start page ten times, always going back. *It responds to the first tap each time, and nothing else happens at the same time.* If not, note the theme, the icon and the time. If something gets pressed by itself, turn off Count a touch the car takes back at once, on the third page of the trials, and tell me.
 - [ ] **37. Settings and language.** In each theme open the settings five times with the icon on the start page. *The settings open, not the car's own menu, and the language stays the same.*
+- [ ] **41. iPhone connected first.** In the settings turn on Open CarPlay when an iPhone connects. Close the app, leave the iPhone connected and open the app. *CarPlay opens by itself.* Tap the car icon to go to the start page. *It stays there, also after the reversing camera.*
 - [ ] **40. Start with the car.** Optional. It did not work in some cars up to 0.8.1, and the repair in 0.8.2 has run in an emulator only. In the trials turn on Open the app when the car starts. Lock the car, wait at least five minutes, start it with the iPhone on the cable and **touch nothing for two minutes.** *The app shows itself about 75 to 90 seconds after the display comes on, never over the camera or a call.* If it does not, or the car's own CarPlay comes first, tap the tile and tell me. After two such starts the switch turns itself off.
 
 ## Done

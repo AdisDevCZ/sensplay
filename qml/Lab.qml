@@ -27,10 +27,10 @@ Item {
             Say { objectName: "dumpSays"; x: 28; y: 145; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.dumpSays; font.pixelSize: 28 }
             Press {
                 objectName: "saveDump"
-                anchors.right: parent.right; anchors.rightMargin: 28; y: 151; width: 150; height: 60; radius: 24
+                anchors.right: parent.right; anchors.rightMargin: 28; y: 151; width: plane.dumpKept ? 190 : 150; height: 60; radius: 24
                 kind: 1
-                onTapped: if (plane.dumpSaid !== 1 && plane.dumpSaid !== 2) plane.command(31, 0)
-                Say { anchors.centerIn: parent; text: plane.w("Uložit"); weight: 5 }
+                onTapped: if (!plane.dumpBusy) plane.command(31, 0)
+                Say { anchors.centerIn: parent; text: plane.dumpKept ? plane.w("Na flashku") : plane.w("Uložit"); weight: 5 }
             }
         }
         Rectangle {
@@ -92,7 +92,7 @@ Item {
             width: 708; height: 176; radius: 32 * skin.round; color: skin.card
             Switch { objectName: "swMore"; x: 28; width: 652; height: 72; label: plane.w("Přidat i vlastní záznamy auta"); on: plane.logFull === 1; onChosen: plane.command(47, yes ? 1 : 0) }
             Say { objectName: "moreSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Zapisuje je auto, ne aplikace. Může v nich být číslo systému auta nebo názvy telefonů. Zapni to, jen když tě o to požádáme.") }
+                  text: plane.w("Zapisuje je auto, ne aplikace. Může v nich být číslo systému auta nebo názvy telefonů. Zapni to, jen když o to požádá autor aplikace.") }
         }
         Rectangle {                                // 0.7.0: z jádra 4a2a447 (ppftt). Třetí strana: na první dvě se nevešlo
             visible: page.part === 2
@@ -107,6 +107,13 @@ Item {
             Switch { objectName: "swLow"; x: 28; width: 652; height: 72; label: plane.w("Nižší mapa kvůli skladbě"); on: plane.dimLow === 1; onChosen: plane.command(52, yes ? 1 : 0) }
             Say { objectName: "lowSays"; x: 28; y: 70; width: 652; height: 96; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
                   text: plane.w("Tenhle pokus skončil: pod mapou zůstával prázdný pruh a nebyl vidět čas příjezdu. Vypni ho. Projeví se to po novém připojení iPhonu.") }
+        }
+        Rectangle {                                // 0.8.3: pojistka dotyku (Tap.qml). Zapnutá po instalaci, protože je to oprava; tady se dá vypnout
+            visible: page.part === 2
+            width: 708; height: 110; radius: 32 * skin.round; color: skin.card
+            Switch { objectName: "swFuse"; x: 28; width: 652; height: 72; label: plane.w("Brát i dotyk, který auto hned zruší"); on: plane.tapFuse === 1; onChosen: plane.command(67, yes ? 1 : 0) }
+            Say { objectName: "fuseSays"; x: 28; y: 66; width: 652; color: skin.sub; font.pixelSize: 24; elide: Text.ElideRight
+                  text: plane.w("Oprava ztracených ťuknutí. Když něco zlobí, vypni.") }
         }
         Rectangle {                                // 0.8.0: ikona v nabídce aplikací auta. Při startu se vždy jen zapíše do záznamu, jestli tam je; doplnění chybějící je tahle zkouška
             visible: page.part === 2
@@ -127,15 +134,15 @@ Item {
                 Say { anchors.centerIn: parent; text: plane.w("Skrýt tuhle část"); weight: 5; font.pixelSize: 24 }
             }
             Say { objectName: "libSays"; x: 28; y: 66; width: 652; height: 100; color: skin.sub; font.pixelSize: 24; wrapMode: Text.WordWrap; elide: Text.ElideRight; maximumLineCount: 3
-                  text: plane.w("Uloží kopii programů auta pro CarPlay, nic v nich nemění. Nejdřív chvíli používej mapu mezi budíky, pak odpoj iPhone a zasuň flashku. Soubory nezveřejňuj.") }
+                  text: plane.w("Uloží kopii programů auta pro CarPlay, nic v nich nemění. S připojeným iPhonem zůstane v autě; pak ho odpoj, zasuň flashku a ťukni Na flashku. Soubory nezveřejňuj.") }
             Rectangle { x: 28; y: 172; width: 652; height: 1; color: skin.line }
             Say { objectName: "libDumpSays"; x: 28; y: 173; height: 72; verticalAlignment: Text.AlignVCenter; text: plane.dumpSays; font.pixelSize: 28 }
             Press {
                 objectName: "saveLib"
-                anchors.right: parent.right; anchors.rightMargin: 28; y: 179; width: 150; height: 60; radius: 24
+                anchors.right: parent.right; anchors.rightMargin: 28; y: 179; width: plane.dumpKept ? 190 : 150; height: 60; radius: 24
                 kind: 1
-                onTapped: if (plane.dumpSaid !== 1 && plane.dumpSaid !== 2) plane.command(31, 0)
-                Say { anchors.centerIn: parent; text: plane.w("Uložit"); weight: 5 }
+                onTapped: if (!plane.dumpBusy) plane.command(31, 0)
+                Say { anchors.centerIn: parent; text: plane.dumpKept ? plane.w("Na flashku") : plane.w("Uložit"); weight: 5 }
             }
         }
         Rectangle {                                // 0.7.0

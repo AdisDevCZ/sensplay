@@ -105,7 +105,7 @@ def tap(name):
     item = part(name)
     if name == "toSet" and scr() != "home": print("WRONG PAGE for toSet:", scr()); return      # 0.8.1: up to 0.8.0 such a tap fell on the language button, which lay at the same place, and nobody saw
     if item is None: print('NO PART', name, scr(), touches[-8:], commands[-4:])
-    QTest.mouseClick(view, Qt.LeftButton, Qt.NoModifier, item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint())
+    QTest.mouseClick(view, Qt.LeftButton, Qt.NoModifier, item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint() - QPoint(0, root.property("tapLift") or 0))      # 0.8.3: where the unit says the finger is
     QTest.qWait(30)
 
 
@@ -360,7 +360,10 @@ plug(3); wait(450); tap("tileCarPlay"); wait(100); full.clear(); place(4); wait(
 plug(3); wait(100); place(2); wait(1500); asked("closed meanwhile: no full view", 0); quiet(); check("and it is not held", commands[-1] in ((2, 0), (18, 0)) and commands.count((2, 1)) <= 1, commands)
 tell(car=1); commands.clear(); full.clear(); tell(car=2); wait(1500); asked("not on the screen: nothing", 0); quiet(); did("at all")
 plug(3); wait(100); tell(car=1); wait(1500); asked("unplugged at once: nothing", 0); check("nor CarPlay", (2, 1) not in commands, commands)
-tell(car=0); place(4); wait(100); commands.clear(); full.clear(); tell(car=2); wait(1500); check("one that was there before the app: only by hand", scr() == "home"); did("but it is held", (2, 1))
+tell(car=0); place(4); wait(100); commands.clear(); full.clear(); tell(car=2); wait(1500); check("0.8.3: one that was there before the app is meant too", scr() == "cp" and (2, 1) in commands, (scr(), commands)); tap("homeArea"); wait(300)
+tell(live=0, pictureHeight=0, lent=0, car=2); place(2); check("closed: the home page again", scr() == "home"); commands.clear(); place(3); wait(800); check("0.8.3: the tile comes back after the driver went home by hand: it stays the home page", scr() == "home" and root.property("leftByHand") and not root.property("wants"), (scr(), commands)); place(4); full.clear()
+tell(live=0, pictureHeight=0, lent=0, car=0); check("the iPhone is gone: forgotten", not root.property("leftByHand")); place(2); tell(car=2); commands.clear(); place(3); wait(300); check("0.8.3: opened afresh with the iPhone there: CarPlay", scr() == "cp" and (2, 1) in commands, (scr(), commands)); wait(400); asked("and full view", 1); place(4); tap("homeArea"); wait(1500); check("the driver goes home: it stays there", scr() == "home")
+tell(autoConnect=0); tell(live=0, pictureHeight=0, lent=0, car=2); place(2); commands.clear(); place(3); wait(800); check("not wanted: the home page, as ever", scr() == "home"); place(4); tell(autoConnect=1); commands.clear(); full.clear()
 tell(autoConnect=0); plug(4); wait(1500); check("not wanted: only by hand", scr() == "home"); did("but it is held", (2, 1)); asked("in full view already", 0)
 def later(**more): tell(live=0, pictureHeight=0, lent=0, car=1); place(2); place(3); place(4); place(3); wait(1000); commands.clear(); full.clear(); tell(car=2, **more)      # not just opened: it has been in full view, and is in its tile
 later(); wait(1000); asked("0.6.1, not wanted and in the tile: nothing before the core can know of the camera", 0); wait(500); asked("then full view", 1); check("with the home screen", scr() == "home"); did("which holds the screen", (2, 1)); place(4); wait(6000); asked("once", 0)
@@ -416,7 +419,7 @@ tap("devClose"); check("closed without a code: the settings, nothing opened", no
 for i in range(7): tap("toDev")
 for d in "2027": tap("devKey" + d)
 did("the code", (56, 12027)); tell(dev=1, devSaid=1); wait(100); check("right: the keys close and the trials open", not shown("devPad") and scr() == "lab", scr())
-tap("labMore"); tap("labMore"); check("the part for developers is open: the copy of the car's CarPlay programs for the icon is on the third page, and says that it only reads and is not to be published", shown("saveLib") and "nic v nich nemění" in text("libSays") and "nezveřejňuj" in text("libSays"), text("libSays")); tap("saveLib"); did("asked for", (31, 0)); tell(dumpSaid=1); tap("saveLib"); did("not twice while it runs"); check("and said", text("libDumpSays") == "Načítám soubor"); tell(dumpSaid=3); check("and when it is there", text("libDumpSays") == "Uloženo na flashku"); look("lab, data for the icon"); tell(dumpSaid=0); check("0.8.0: a missing icon in the car's menu: a switch for everybody, off", shown("swIcon") and not part("swIcon").property("on") and "jen když chybí" in text("iconSays"), text("iconSays")); tap("swIcon"); did("asked for", (59, 1)); tell(iconFill=1, iconSaid=43); wait(60); check("on, and it says when one was put back", part("swIcon").property("on") and text("iconSays").startswith("Doplněno"), text("iconSays")); look("lab, icon put back"); tell(iconSaid=13); wait(60); check("and not when none was", "jen když chybí" in text("iconSays")); tap("swIcon"); did("off", (59, 0)); tell(iconFill=0, iconSaid=11)
+tap("labMore"); tap("labMore"); check("the part for developers is open: the copy of the car's CarPlay programs for the icon is on the third page, and says that it only reads and is not to be published", shown("saveLib") and "nic v nich nemění" in text("libSays") and "nezveřejňuj" in text("libSays"), text("libSays")); tap("saveLib"); did("asked for", (31, 0)); tell(dumpSaid=1); tap("saveLib"); did("not twice while it runs"); check("and said", text("libDumpSays") == "Načítám soubor"); tell(dumpSaid=3); check("and when it is there", text("libDumpSays") == "Uloženo na flashku"); look("lab, data for the icon"); tell(dumpSaid=7); wait(60); check("0.8.3: kept in the unit: said, and the button is for the stick now", text("libDumpSays") == "Staženo do auta" and part("saveLib").width() == 190, text("libDumpSays")); look("lab, data kept in the unit"); commands.clear(); tap("saveLib"); did("0.8.3: and asks for the copy", (31, 0)); tell(dumpSaid=11); tap("saveLib"); did("0.8.3: not while it copies"); tell(dumpSaid=0); check("0.8.0: a missing icon in the car's menu: a switch for everybody, off", shown("swIcon") and not part("swIcon").property("on") and "jen když chybí" in text("iconSays"), text("iconSays")); tap("swIcon"); did("asked for", (59, 1)); tell(iconFill=1, iconSaid=43); wait(60); check("on, and it says when one was put back", part("swIcon").property("on") and text("iconSays").startswith("Doplněno"), text("iconSays")); look("lab, icon put back"); tell(iconSaid=13); wait(60); check("and not when none was", "jen když chybí" in text("iconSays")); tap("swIcon"); did("off", (59, 0)); tell(iconFill=0, iconSaid=11)
 tap("labMore"); check("it is not on the other pages", not shown("saveLib")); tap("labMore"); tap("labMore"); check("it can be hidden again", shown("devHide")); tap("devHide"); did("asked for", (56, 0)); tell(dev=0, devSaid=0); check("and then the copy is not offered; the switch of the icon stays", not shown("saveLib") and shown("swIcon"))
 tap("labMore")
 tap("labMore"); tap("labMore"); check("0.8.0: the range on fuel is not among the trials: its switch is on the page of the theme", not shown("swRange")); tap("labMore")
@@ -652,9 +655,10 @@ for n, (name, en, tones) in enumerate(THEMES):
     tell(clockMid=OLD, month=9, day=30, weekday=3); wait(100); look("theme %s, long date" % en)
     # 0.8.0: the range on fuel next to the date, only if the driver wants it and the car says it
     check("%s: no range unless it is wanted" % en, not at_home("range")); tell(rangeOn=1, range=640); wait(80); look("theme %s, range" % en); r = part("range", part("home")); edge = r.mapRectToScene(r.boundingRect()).right()
-    check("%s: the range on fuel next to the longest date, clear of the settings' button" % en, at_home("range") == "dojezd 640 km" and edge < 10 + 640, (at_home("range"), edge))
+    check("%s: the range on fuel next to the longest date, clear of the settings' button" % en, at_home("range") == "640 km" and edge < 10 + 640, (at_home("range"), edge))
+    pump = part("pump", part("home")); check("%s: 0.8.3: a pump stands before it, between the date and the words" % en, pump.isVisible() and pump.mapRectToScene(pump.boundingRect()).right() < r.mapRectToScene(r.boundingRect()).left()); tell(rangeOn=0); wait(60); check("%s: and goes with it" % en, not pump.isVisible()); tell(rangeOn=1); wait(60)
     for f in range(6): tell(clockMid=styled(f, 4, 2, 0)); wait(100); look("theme %s, range, clock %d" % (en, f))
-    tell(clockMid=OLD, lang=1, songTitle="Help", songArtist="Beatles"); wait(120); english("theme %s, range" % en); r = part("range", part("home")); check("%s: in English too, and it fits" % en, at_home("range") == "range 640 km" and r.mapRectToScene(r.boundingRect()).right() < 650, at_home("range")); tell(lang=0, songTitle="Želva", songArtist="Olympic")
+    tell(clockMid=OLD, lang=1, songTitle="Help", songArtist="Beatles"); wait(120); english("theme %s, range" % en); r = part("range", part("home")); check("%s: in English too, and it fits" % en, at_home("range") == "640 km" and r.mapRectToScene(r.boundingRect()).right() < 650, at_home("range")); tell(lang=0, songTitle="Želva", songArtist="Olympic")
     tell(range=-1); wait(60); check("%s: the car does not say it: nothing" % en, not at_home("range")); tell(range=640, carState=-1); wait(60); check("%s: nor when the car says nothing at all" % en, not at_home("range")); tell(carState=1, rangeOn=0); wait(60); check("%s: and off again" % en, not at_home("range"))
     place(3); wait(200); look("theme %s, tile" % en); check("%s: the tile has the date and CarPlay" % en, shown("tileDate") and shown("tileCarPlay")); tell(car=1); wait(60); look("theme %s, tile, no iPhone" % en); tell(car=-1); wait(60); look("theme %s, tile, trouble" % en); tell(car=2)
     full.clear(); tap("tileArea"); asked("%s: a tap on the tile asks for full view" % en, 1); place(4); wait(150)
@@ -665,6 +669,34 @@ for n, (name, en, tones) in enumerate(THEMES):
 tell(theme=9, tone=0); wait(150); check("a number that is no theme: the look of old", page_of("home") == "Home.qml" and shown("clock")); tell(theme=2, tone=6); wait(150); check("a number that is no colour of the theme: its first", digits("clockFace")[0][6] == "#eef1f5", digits("clockFace")[0][6])
 tell(theme=0, tone=1); wait(150); look("theme Classic 1, home again"); check("the look of old in another colour: its own ring for CarPlay and the car in its tone", src(part("icon0")) == "carplay-pripojeno.png" and "chladna" in str(part("sketch", part("home")).property("source").toString()), src(part("icon0")))
 tell(theme=0, tone=0); wait(150); check("and back: the pictures of old", src(part("icon0")) == "rada-carplay.png" and str(part("sketch", part("home")).property("source").toString()).endswith("img/modely/v60.png")); calm()
+
+# 0.8.3: the unit says a finger is higher than the driver sees it. With a lift of 30 the whole drawn button takes it, and 30 rows below it nothing does
+def taken_back(name, after):
+    """the unit takes a press back: the area loses the mouse `after` ms after the finger came down"""
+    item = part(name); finger = item.findChild(QQuickItem, "finger"); QTest.qWait(400)
+    QTest.mousePress(view, Qt.LeftButton, Qt.NoModifier, item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint()); QTest.qWait(after); finger.ungrabMouse(); QTest.qWait(60)
+    QTest.mouseRelease(view, Qt.LeftButton, Qt.NoModifier, item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint()); QTest.qWait(60)      # the finger goes up where it came down: nobody has the mouse then
+def fingers(): return [c for c, v in touches], [c for c, v in commands]
+def afresh(): root.setProperty("scr", "home"); wait(400); commands.clear(); touches.clear()
+check("0.8.3: the fuse of the touch is on", root.property("tapFuse") == 1); afresh()
+taken_back("toSet", 2); check("a press taken back at once is a tap", scr() == "set" and fingers() == ([61, 64], [66]), (scr(), touches, commands)); afresh()
+taken_back("toSet", 150); check("one taken back later is none", scr() == "home" and fingers() == ([61, 64], []), (scr(), touches, commands)); afresh()
+root.setProperty("tapFuse", 0); taken_back("toSet", 2); check("turned off: none either", scr() == "home" and fingers() == ([61, 64], []), (scr(), touches, commands)); root.setProperty("tapFuse", 1); afresh()
+taken_back("toSet", 2); spot = QPoint(10 + 60, 56 + 50); QTest.mouseClick(view, Qt.LeftButton, Qt.NoModifier, spot); QTest.qWait(80)      # the back button of the settings, under a finger at once
+check("one touch acts once: no release after it, and what comes under a finger on the next page at once is not pressed", scr() == "set" and fingers() == ([61, 64, 65, 63], [66]), (scr(), touches, commands)); afresh()
+item = part("toSet"); at = item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint()
+QTest.mousePress(view, Qt.LeftButton, Qt.NoModifier, at); QTest.mouseMove(view, at + QPoint(-90, 60)); QTest.mouseMove(view, at + QPoint(-200, 140)); item.findChild(QQuickItem, "finger").ungrabMouse(); QTest.qWait(60); QTest.mouseMove(view, at + QPoint(-300, 300)); QTest.mouseRelease(view, Qt.LeftButton, Qt.NoModifier, at + QPoint(-300, 300)); QTest.qWait(400)
+check("a finger that is drawn away and taken back at once: the button it came down on, once, and nothing where it went up", scr() == "set" and fingers() == ([61, 64], [66]), (scr(), touches, commands)); afresh()
+def said(name, dy): item = part(name); QTest.qWait(400); QTest.mouseClick(view, Qt.LeftButton, Qt.NoModifier, item.mapToScene(QPoint(int(item.width() / 2), 0)).toPoint() + QPoint(0, int(dy) - root.property("tapLift"))); QTest.qWait(60)
+root.setProperty("scr", "home"); wait(100); h = part("toSet").height()
+check("no lift: as ever", root.property("tapLift") == 0)
+said("toSet", 4); check("no lift: the upper edge of the button takes the finger", scr() == "set", scr()); root.setProperty("scr", "home"); wait(100)
+root.setProperty("tapLift", 30); wait(60)
+said("toSet", 24); check("a lift of 30: the finger in the upper part of the button (a button at the top of the page cannot take it higher: the page ends there)", scr() == "set", scr()); root.setProperty("scr", "home"); wait(100)
+said("toSet", h - 4); check("a lift of 30: the finger at its lower edge", scr() == "set", scr()); root.setProperty("scr", "home"); wait(100)
+said("toSet", h + 45); check("a lift of 30: the finger well below it is no tap", scr() == "home", scr()); root.setProperty("scr", "home"); wait(100)
+said("toSet", -45); check("a lift of 30: nor the finger well above it", scr() == "home", scr())
+root.setProperty("tapLift", 0); root.setProperty("scr", "home"); wait(100)
 
 first = (view, root); view = QQuickView(); view.setResizeMode(QQuickView.SizeRootObjectToView); view.resize(768, 1024); view.setSource(QUrl.fromLocalFile(os.path.join(one, "qml", "main.qml"))); check("it loads", not view.errors(), [e.toString() for e in view.errors()]); view.show(); root = view.rootObject()
 place(4); tell(car=1, clock=8 * 60 + 5, day=30, month=12, weekday=3); wait(300); check("the home page is there, with no layer over the car", scr() == "home" and src(part("paint", part("home"))) == "" and src(part("wheel", part("home"))) == ""); look("one paint, home")

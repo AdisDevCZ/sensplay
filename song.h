@@ -18,7 +18,8 @@ void song_start(const wchar_t *data);                  /* once: the app's data f
 void song_want(int on);                                /* the switch. Remembered by the caller */
 int song_get(song_now *to);                            /* the window's thread: 1 if it is another than at the last call */
 
-enum { DUMP_NONE, DUMP_READS, DUMP_WRITES, DUMP_DONE, DUMP_NO_STICK, DUMP_NOT_TAKEN, DUMP_NO_PROGRAM };
+enum { DUMP_NONE, DUMP_READS, DUMP_WRITES, DUMP_DONE, DUMP_NO_STICK, DUMP_NOT_TAKEN, DUMP_NO_PROGRAM,
+       DUMP_KEPT, DUMP_KEPT_NO_STICK, DUMP_KEPT_NOT_TAKEN, DUMP_NO_ROOM, DUMP_COPIES };      /* 0.8.3, from DUMP_KEPT on: the copy waits in the unit for a stick */
 extern volatile int song_dump_said;
 void song_dump(void);                                  /* a copy of the unit's CarPlay program as it is in memory, to a USB stick, for looking at it at a desk. Only on a tap */
 

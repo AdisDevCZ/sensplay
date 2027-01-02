@@ -12,11 +12,11 @@ An unofficial app that shows Apple CarPlay in a large view on the centre screen 
 </p>
 
 > [!IMPORTANT]
-> **This is a test version. 0.8.2 has not run in a car yet.** What is new in it, the way it deals with a wireless adapter and the repaired start with the car, is checked only in an emulator on a computer. The last version tried on a drive is 0.8.0, in one car: a V60 with IHU 3.2 and a cable, 35 minutes without a crash. I know [what works](#what-has-been-tried-in-a-car) and [what does not](#known-faults). I have no full results from other cars, other CarPlay programs or wireless adapters. **Try the reversing camera in a parked car first.** Install it only if you accept that.
+> **This is a test version. 0.8.3 has not run in a car yet.** What is new in it, above all the repair of touch, is checked on a computer only. The last version tried in a car is 0.8.2, in one V60 with IHU 3.2 and a cable: about 35 minutes, partly on a drive, without a crash. What the app does with a wireless adapter and when the car starts is still known from an emulator only. I know [what works](#what-has-been-tried-in-a-car) and [what does not](#known-faults). I have no full results from other cars, other CarPlay programs or wireless adapters. **Try the reversing camera in a parked car first.** Install it only if you accept that.
 > Get the file from [Releases](../../releases), read the [guide](docs/guide.md) and do the [first checks](docs/what-to-try.md) in a parked car: start page, CarPlay, reversing camera, parking sensors, a call. Drive only when they are all right.
 
 > [!CAUTION]
-> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known, and I do not claim that 0.8.2 repairs it. The app cannot recognise an adapter beforehand, so it can only warn you.
+> **Use a cable. If you connect through a wireless adapter all the same, keep the window between the dials and Pinch to zoom off.** A tester with an XC90 and IHU 3.2 reported that the whole display unit restarted after starting an earlier version with an adapter, with the window on. The cause is not known, and I do not claim that 0.8.2 or 0.8.3 repairs it. The app cannot recognise an adapter beforehand, so it can only warn you.
 
 > [!CAUTION]
 > Installing unofficial software can damage your car's display unit. There is no warranty and you use it entirely at your own risk.
@@ -30,18 +30,18 @@ When I publish a new version, Homebrew shows an **Update** button. Your settings
 <a id="known-faults-of-080"></a>
 ## Known faults
 
-What I know about 0.8.2, from the first drive with 0.8.0, from a little that I know of 0.8.1 in another car, and from tests on a computer:
+What I know about 0.8.3, from 0.8.0 and 0.8.2 in one V60, from a little that I know of other cars, and from tests on a computer:
 
-* **Touch** is new since 0.8.1 on all pages of the app, but I have no results from a car yet. In 0.8.0 the start page of Tiles, Calm and Landscape sometimes responded only to the third tap, and I know only a part of the cause. If a theme gives you trouble, choose Classic.
-* **The song's name between the dials can be missing**, sometimes until the iPhone is unplugged and connected again. The car itself did not show it then either. The cause is not known. An old name should now go after 8 seconds at most.
-* **Wider view makes the map between the dials less smooth:** 14 to 15 pictures a second. With Near view it is 30.
-* **The app's icon can be missing in the car's menu.** The app itself opens all the same.
+* **Touch in Tiles, Calm and Landscape.** In the V60 with 0.8.2 the display itself cancelled about half of the presses in these themes, 75 of 148, right after the finger came down. In Classic it cancelled none of 56. I do not know why. 0.8.3 counts such a press as a tap. That is a safety net, not a repair of the cause, and it has not run in a car. If a theme gives you trouble, choose Classic.
+* **The song's name between the dials can be missing**, sometimes until the iPhone is unplugged and connected again. With 0.8.0 that happened in three of five connections, with 0.8.2 in none of five. The cause is not known. The name also goes about 8 seconds after you pause the music.
+* **The map between the dials is not always smooth.** With Wider view it runs at 14 to 15 pictures a second. With Near view the iPhone sends 30, but on a drive with 0.8.2 only 15 to 26 of them were drawn.
+* **The app's icon can be missing in the car's menu.** In the V60 it was there right after installing 0.8.2 and gone after the display's next start. The app itself opens all the same.
 * **The car's own CarPlay can stay black** after you have used the app, until you close the app and connect the iPhone again.
 * **Once on the drive** the car closed the app when the iPhone was connected again, and showed its own CarPlay. The app came back by itself after 11 seconds. In another car, with 0.8.1, the car's own CarPlay opened when the iPhone was connected and closed the app. Open SensPlay again then.
 * **Open the app when the car starts** (a trial, off after installing) **does not work in 0.8.1 and older versions** in a car whose display brings the app back by itself as a tile that you cannot see. I know of one such car. 0.8.2 is made to repair it, but this is checked only in an emulator.
 * **A wireless adapter** takes the screen without being asked. The first two times the car's own CarPlay will probably open and SensPlay will close. From the third connection on CarPlay should come up in SensPlay. This is checked only in an emulator, and with some adapters it may not help at all.
 
-Changed in 0.8.2, checked on a computer only: wireless adapters, the start with the car, and several repairs in the part that runs inside the car's CarPlay program. The pages look the same as in 0.8.1. More is in the [changelog](CHANGELOG.md). Have you found another fault? [Tell me](../../issues/new/choose).
+Changed in 0.8.3, checked on a computer only: touch in the three themes, CarPlay opening for an iPhone that is already connected, and a small fuel pump in front of the range. More is in the [changelog](CHANGELOG.md). Have you found another fault? [Tell me](../../issues/new/choose).
 
 ## About the app
 
@@ -69,9 +69,9 @@ The model does not matter to the app. An XC60 or S90 with the same equipment as 
 
 | Equipment | What to expect | How I know |
 |---|---|---|
-| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 on a drive, with [known faults](#known-faults), and 0.7.0 and 0.7.2 while parked. 0.8.1 and 0.8.2 not yet |
+| IHU 3.2, CarPlay program `4971FD1F`, 12.3" driver display | Everything the app offers | Tried in one V60: 0.8.0 and 0.8.2, partly on a drive, with [known faults](#known-faults), and 0.7.0 and 0.7.2 while parked. 0.8.3 not yet |
 | IHU 3.2, CarPlay program `0F5D5C05` | Large CarPlay and the start page. **Nothing between the dials** (no map, clock or song), the navigation, music and phone icons stay grey, and the app does not open when the car starts | From the code and an emulator, not in a car |
-| IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing | From the code. This app has not run in such a car |
+| IHU 3.0, CarPlay program `D9E75D0D` or `08B3C81F` | **Please do not install it yet.** Several features would be missing. **0.8.3 was not checked for it at all.** It uses a system function that older versions did not, and if an IHU 3.0 lacks it, the app will not open. If you have a 3.0 and 0.8.2 runs there, keep the file of 0.8.2. I have not verified going back to an older version | From the code. This app has not run in such a car |
 | 8" driver display | Probably nothing between the dials. The centre screen should work, probably with the navigation, music and phone icons too | An estimate, nobody has tried it |
 | Unknown CarPlay program | The app is made to change nothing and to show the program's number. Send me that number | Emulator only |
 | Newer cars with Android in the centre screen | It will not work. The app is only for Sensus | A different system |
@@ -87,11 +87,13 @@ The model or the year does not reliably tell which CarPlay program a car has, an
 
 ## What has been tried in a car
 
-My own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, on 31 December 2026 and 1 January 2027. It ran my own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
+My own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, from 31 December 2026 to 2 January 2027. It ran my own edition. Its program differs from the public one only in the app's name (0.7.0) or not at all (0.7.2), its pictures of the car are different. From 0.8.0 there is one edition for everybody.
 
-**0.8.2: not tried in a car yet.** On a computer it went through all its tests: 493 stories with the very program for the car in an emulator, and a check of all its pages, which are the same as in 0.8.1. **What it does with a wireless adapter and when the car starts is known from that emulator only.**
+**0.8.3: not tried in a car yet.** On a computer it went through all its tests: 493 stories with the very program for the car in an emulator, and a check of all its pages.
 
-**0.8.1: not tried in the V60 yet.** From another car, with IHU 3.2 and a cable, I know two things. The trial Open the app when the car starts did nothing there, because the display had already started the app by itself as a hidden tile. And the car's own CarPlay opened when the iPhone was connected, and closed the app.
+**0.8.2: tried in the V60, with a cable, about 35 minutes, partly on a drive, without a crash.** The song's name came after all five connections of the iPhone, and went three times while the music was paused. The map between the dials drew 15 to 26 of 30 pictures a second on the drive. Touch was reliable in Classic only, in the other three themes the display cancelled about half of the presses. From one other car with a cable somebody wrote that it is stable and quick. **What it does with a wireless adapter and when the car starts is known from an emulator only.**
+
+**0.8.1: not tried in the V60.** From another car, with IHU 3.2 and a cable, I know two things. The trial Open the app when the car starts did nothing there, because the display had already started the app by itself as a hidden tile. And the car's own CarPlay opened when the iPhone was connected, and closed the app.
 
 **0.8.0: tried in the V60, with a cable, 35 minutes on a drive without a crash.** Large CarPlay, the map from Waze between the dials, the phone, the Landscape theme and the fuel range work. The car took the screen for the camera twice, and CarPlay came back within half a second each time. CarPlay reaches the centre screen in 18 to 19 ms, the same as with 0.7.2, so 0.8.0 is not faster in this car. The map between the dials ran at 30 pictures a second with Near view and at 14 to 15 with Wider view. The settings from 0.7.2 stayed after the update. Touch worked well in the Classic theme only, and the song's name came in two of five connections. Once the car closed the app and it started again by itself.
 
@@ -132,7 +134,7 @@ My own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, 
 | CarPlay after connecting the iPhone | Once it came up small. Unplugging and connecting the iPhone helped (0.5.0) |
 | Uninstalling through Homebrew | Worked with an earlier version. Not tried with 0.8.0 or newer |
 
-**Not tried in a car, or no result noted:** everything that is new in 0.8.2; touch and the other repairs of 0.8.1; other CarPlay programs and wireless adapters with 0.8.0 or newer; incoming calls; some of the repairs in 0.8.0; a drive of more than 35 minutes; opening the app when the car starts, as repaired in 0.8.2; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
+**Not tried in a car, or no result noted:** everything that is new in 0.8.3; what 0.8.2 does with a wireless adapter; other CarPlay programs and wireless adapters with 0.8.0 or newer; incoming calls; some of the repairs in 0.8.0; a drive of more than 35 minutes; opening the app when the car starts, as repaired in 0.8.2; parking sensors; Apple Maps; your own picture from a USB stick; most of the Trials pages; the 8" driver display; IHU 3.0.
 
 <a id="what-we-plan-next"></a>
 ## What I plan next
@@ -140,9 +142,10 @@ My own tests, in one car only: a V60 with IHU 3.2 and the 12.3" driver display, 
 No dates are promised, and the order and the content can change.
 
 **First**
-* Touch that is reliable in all themes, if the change in 0.8.1 was not enough.
+* Touch that is reliable in all themes, if the safety net in 0.8.3 is not enough.
 * The song's name between the dials every time.
-* A smoother map with Wider view for everyone. So far it is only a trial.
+* A smoother map between the dials on a drive.
+* The song's name stays while the music is paused.
 * Wireless adapters that work reliably in a car. 0.8.2 is the first step. I also look for the cause of the crash with one.
 * The car's own CarPlay does not stay black after you have used the app.
 * The icon does not disappear from the car's menu.
@@ -219,11 +222,11 @@ The app is free. **Please do not sell it or charge for installing it.**
 
 Neoficiální aplikace, která ukáže Apple CarPlay přes větší část prostřední obrazovky ve Volvu se Sensusem a přidá vlastní úvodní stránku. Na displeji řidiče 12,3" umí mezi budíky ukázat mapu z iPhonu, hodiny nebo název skladby.
 
-> **Tohle je zkušební verze. 0.8.2 zatím v autě neběžela.** To nové v ní, tedy zacházení s bezdrátovým adaptérem a opravený start s autem, je ověřené jen v emulátoru na počítači. Za jízdy je naposledy vyzkoušená 0.8.0, a to v jednom autě: ve V60 s jednotkou IHU 3.2 a s kabelem, 35 minut bez pádu. Vím, [co funguje](#co-se-zkoušelo-v-autě) a [co zlobí](#známé-vady). Z jiných aut, s jinými programy CarPlay ani s bezdrátovými adaptéry úplné výsledky nemám. **Couvací kameru vyzkoušej nejdřív ve stoje.** Instaluj ji, jen když s tím počítáš.
+> **Tohle je zkušební verze. 0.8.3 zatím v autě neběžela.** To nové v ní, hlavně oprava dotyku, je ověřené jen v počítači. V autě je naposledy vyzkoušená 0.8.2, a to v jednom V60 s jednotkou IHU 3.2 a kabelem: asi 35 minut, zčásti za jízdy, bez pádu. Co aplikace dělá s bezdrátovým adaptérem a po nastartování, vím pořád jen z emulátoru. Vím, [co funguje](#co-se-zkoušelo-v-autě) a [co zlobí](#známé-vady). Z jiných aut, s jinými programy CarPlay ani s bezdrátovými adaptéry úplné výsledky nemám. **Couvací kameru vyzkoušej nejdřív ve stoje.** Instaluj ji, jen když s tím počítáš.
 > Soubor je v [Releases](../../releases). Přečti si [návod](docs/navod.md) a v zaparkovaném autě projdi [první body](docs/co-vyzkouset.md): úvodní stránka, CarPlay, couvací kamera, parkovací senzory, hovor. Jeď, až když jsou v pořádku.
 
 > [!CAUTION]
-> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčinu neznám a netvrdím, že ji 0.8.2 opravuje. Aplikace adaptér předem nepozná, proto jen varuje.
+> **Připojuj iPhone kabelem. Když přesto použiješ bezdrátový adaptér, nech vypnuté okno mezi budíky i přibližování dvěma prsty.** Tester s XC90 a IHU 3.2 hlásil, že se mu po spuštění starší verze s adaptérem a se zapnutým oknem restartovala celá jednotka. Příčinu neznám a netvrdím, že ji 0.8.2 nebo 0.8.3 opravuje. Aplikace adaptér předem nepozná, proto jen varuje.
 
 ### Instalace a aktualizace přes Homebrew
 
@@ -234,18 +237,18 @@ Když vydám novou verzi, Homebrew ukáže tlačítko **Update**. Nastavení zů
 <a id="známé-vady-080"></a>
 ### Známé vady
 
-Co vím o 0.8.2 z první jízdy s 0.8.0, z toho mála, co vím o 0.8.1 v jiném autě, a ze zkoušek v počítači:
+Co vím o 0.8.3 z verzí 0.8.0 a 0.8.2 v jednom V60, z toho mála, co vím z jiných aut, a ze zkoušek v počítači:
 
-* **Dotyk** je od 0.8.1 na všech stránkách aplikace nový, výsledky z auta ale zatím nemám. V 0.8.0 úvodní stránka v Dlaždicích, Klidu a Krajině někdy reagovala až na třetí ťuknutí a příčinu znám jen zčásti. Kdyby motiv zlobil, vyber Původní.
-* **Název skladby mezi budíky může chybět**, někdy dokud iPhone neodpojíš a znovu nepřipojíš. Neukazovalo ho pak ani samo auto. Příčinu neznám. Starý název má teď zmizet nejpozději za 8 vteřin.
-* **Se Širším okolím je mapa mezi budíky méně plynulá:** 14 až 15 snímků za vteřinu. S Blízkým okolím jich je 30.
-* **V nabídce auta může chybět ikona aplikace.** Aplikace se i tak otevře.
+* **Dotyk v Dlaždicích, Klidu a Krajině.** Ve V60 s 0.8.2 displej v těchhle motivech sám zrušil asi polovinu stisků, 75 ze 148, hned po dopadu prstu. V Původním nezrušil žádný z 56. Proč, nevím. 0.8.3 takový stisk bere jako ťuknutí. Je to pojistka, ne oprava příčiny, a v autě neběžela. Kdyby motiv zlobil, vyber Původní.
+* **Název skladby mezi budíky může chybět**, někdy dokud iPhone neodpojíš a znovu nepřipojíš. S 0.8.0 se to stalo ve třech z pěti připojení, s 0.8.2 v žádném z pěti. Příčinu neznám. Název taky zmizí asi 8 vteřin po pozastavení hudby.
+* **Mapa mezi budíky není vždycky plynulá.** Se Širším okolím má 14 až 15 snímků za vteřinu. S Blízkým jich iPhone posílá 30, za jízdy s 0.8.2 se jich ale kreslilo jen 15 až 26.
+* **V nabídce auta může chybět ikona aplikace.** Ve V60 tam hned po instalaci 0.8.2 byla a po dalším startu displeje zmizela. Aplikace se i tak otevře.
 * **Původní CarPlay z auta může po použití aplikace zůstat černý**, dokud ji nezavřeš a iPhone znovu nepřipojíš.
 * **Jednou za jízdy** auto při novém připojení iPhonu aplikaci zavřelo a ukázalo svůj CarPlay. Za 11 vteřin se aplikace sama vrátila. V jiném autě se s 0.8.1 po připojení iPhonu otevřel původní CarPlay a aplikaci zavřel. SensPlay pak otevři znovu.
 * **Otevřít aplikaci po nastartování** (pokus, po instalaci vypnutý) **v 0.8.1 a starších nefunguje** v autě, kde displej aplikaci po startu obnoví sám jako dlaždici, kterou nevidíš. O jednom takovém autě vím. 0.8.2 to má opravit, ověřené je to ale jen v emulátoru.
 * **Bezdrátový adaptér** si obrazovku vezme sám, bez vyžádání. Poprvé a podruhé se proto nejspíš otevře původní CarPlay z auta a SensPlay se zavře. Od třetího připojení má CarPlay naskočit v SensPlay. Ověřené je to jen v emulátoru a s některými adaptéry to nemusí pomoct vůbec.
 
-V 0.8.2 se změnilo, zatím jen v počítači: bezdrátové adaptéry, start s autem a několik oprav v části, která běží uvnitř programu CarPlay v autě. Stránky vypadají stejně jako v 0.8.1. Víc je anglicky v [seznamu změn](CHANGELOG.md). Našel(a) jsi jinou vadu? [Napiš mi](../../issues/new/choose).
+V 0.8.3 se změnilo, zatím jen v počítači: dotyk ve třech motivech, otevření CarPlay pro iPhone, který už je připojený, a malý čerpací stojan před dojezdem. Víc je anglicky v [seznamu změn](CHANGELOG.md). Našel(a) jsi jinou vadu? [Napiš mi](../../issues/new/choose).
 
 ### O aplikaci
 
@@ -273,9 +276,9 @@ Na modelu aplikaci nezáleží. XC60 nebo S90 se stejnou výbavou, jako má vyzk
 
 | Výbava | Co čekat | Jak to vím |
 |---|---|---|
-| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Vyzkoušeno v jednom V60: 0.8.0 za jízdy, se [známými vadami](#známé-vady), 0.7.0 a 0.7.2 ve stoje. 0.8.1 a 0.8.2 zatím ne |
+| IHU 3.2, program CarPlay `4971FD1F`, displej řidiče 12,3" | Všechno, co aplikace nabízí | Vyzkoušeno v jednom V60: 0.8.0 a 0.8.2 zčásti za jízdy, se [známými vadami](#známé-vady), 0.7.0 a 0.7.2 ve stoje. 0.8.3 zatím ne |
 | IHU 3.2, program CarPlay `0F5D5C05` | Velký CarPlay a úvodní stránka. **Mezi budíky nic** (mapa, hodiny ani skladba), ikony navigace, hudby a telefonu zůstanou šedé a aplikace se neotevře po nastartování | Z kódu a emulátoru, ne z auta |
-| IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo | Z kódu. V takovém autě aplikace neběžela |
+| IHU 3.0, program CarPlay `D9E75D0D` nebo `08B3C81F` | **Zatím prosím neinstaluj.** Několik funkcí by chybělo. **0.8.3 pro ni ověřená vůbec není.** Používá systémovou funkci, kterou starší verze nepoužívaly, a kdyby v IHU 3.0 chyběla, aplikace se neotevře. Jestli máš 3.0 a běží ti tam 0.8.2, nech si její soubor. Návrat na starší verzi ověřený nemám | Z kódu. V takovém autě aplikace neběžela |
 | Displej řidiče 8" | Mezi budíky se nejspíš neukáže nic. Prostřední obrazovka by měla fungovat, nejspíš i s ikonami navigace, hudby a telefonu | Odhad, nikdo to nezkoušel |
 | Neznámý program CarPlay | Aplikace je udělaná tak, aby nic nezměnila a ukázala číslo programu. To mi pošli | Jen emulátor |
 | Novější auta s Androidem v prostřední obrazovce | Nepůjde. Aplikace je jen pro Sensus | Je to jiný systém |
@@ -289,10 +292,11 @@ Podle modelu ani roku se verze programu spolehlivě poznat nedá a předem ji zj
 
 ### Co se zkoušelo v autě
 
-Moje vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", ve dnech 31. 12. 2026 a 1. 1. 2027. Běžela v něm moje vlastní verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
+Moje vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem řidiče 12,3", od 31. 12. 2026 do 2. 1. 2027. Běžela v něm moje vlastní verze. Její program se od veřejné liší jen jménem aplikace (0.7.0) nebo vůbec (0.7.2), jiné má obrázky auta. Od 0.8.0 je jedna verze pro všechny.
 
-* **0.8.2: v autě zatím neběžela.** V počítači prošla všemi zkouškami: 493 příběhů se samotným programem pro auto v emulátoru a kontrola všech stránek, které jsou stejné jako v 0.8.1. **Co dělá s bezdrátovým adaptérem a po nastartování, vím jen z toho emulátoru.**
-* **0.8.1: ve V60 zatím neběžela.** Z jiného auta, s IHU 3.2 a kabelem, vím dvě věci. Pokus Otevřít aplikaci po nastartování tam nic neudělal, protože displej už aplikaci spustil sám jako skrytou dlaždici. A po připojení iPhonu se otevřel původní CarPlay a aplikaci zavřel.
+* **0.8.3: v autě zatím neběžela.** V počítači prošla všemi zkouškami: 493 příběhů se samotným programem pro auto v emulátoru a kontrola všech stránek.
+* **0.8.2: vyzkoušená ve V60 s kabelem, asi 35 minut, zčásti za jízdy, bez pádu.** Název skladby přišel po všech pěti připojeních iPhonu a třikrát zmizel, když byla hudba pozastavená. Mapa mezi budíky kreslila za jízdy 15 až 26 snímků z 30 za vteřinu. Dotyk byl spolehlivý jen v Původním, v ostatních třech motivech displej rušil asi polovinu stisků. Z jednoho dalšího auta s kabelem přišla zpráva, že je stabilní a rychlá. **Co dělá s bezdrátovým adaptérem a po nastartování, vím jen z emulátoru.**
+* **0.8.1: ve V60 neběžela.** Z jiného auta, s IHU 3.2 a kabelem, vím dvě věci. Pokus Otevřít aplikaci po nastartování tam nic neudělal, protože displej už aplikaci spustil sám jako skrytou dlaždici. A po připojení iPhonu se otevřel původní CarPlay a aplikaci zavřel.
 * **0.8.0: vyzkoušená ve V60 s kabelem, 35 minut za jízdy bez pádu.** Funguje velký CarPlay, mapa z Waze mezi budíky, telefon, motiv Krajina i dojezd na palivo. Auto si dvakrát vzalo obrazovku na kameru a CarPlay se pokaždé vrátil do půl vteřiny. Zpoždění CarPlay na prostřední obrazovce je 18 až 19 ms, stejné jako s 0.7.2, v tomhle autě tedy 0.8.0 rychlejší není. Mapa mezi budíky měla 30 snímků za vteřinu s Blízkým okolím a 14 až 15 se Širším. Nastavení z 0.7.2 po aktualizaci zůstalo. Dotyk fungoval dobře jen v motivu Původní a název skladby přišel ve dvou z pěti připojení. Jednou auto aplikaci zavřelo a ta se sama znovu spustila.
 * **Zprávy testerů, starší verze:** v XC90 s IHU 3.2 aplikace fungovala, jen se mezi budíky neměnil název skladby, a **po spuštění s bezdrátovým adaptérem se restartovala celá jednotka**.
 * **0.7.2 ve stoje fungovala:** styly hodin, úvodní stránka, dlaždice, mapa se skladbou v plné šířce, návrat mapy po odpojení iPhonu a návrat po kameře (pětkrát).
@@ -302,7 +306,7 @@ Moje vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem 
 * **Vada 0.7.0:** mapa se skladbou měla po stranách ostré okraje a černou mezeru, v 0.7.2 jsou pryč.
 * **Nefunguje:** tlačítka na volantu, auto je aplikaci nepředává.
 * **Ve starší 0.6.0** mapa se širším okolím za jízdy zmizela a vrátila se až po novém připojení iPhonu. S 0.8.0 mapa za jízdy běžela, a to 14 až 15 snímků za vteřinu.
-* **Nezkoušelo se, nebo výsledek nemám zapsaný:** všechno, co je nové v 0.8.2, dotyk a další opravy z 0.8.1, od 0.8.0 dál jiné programy CarPlay a bezdrátové adaptéry, příchozí hovory, část oprav v 0.8.0, jízda delší než 35 minut, otevření po nastartování opravené v 0.8.2, parkovací senzory, Mapy Apple, vlastní obrázek z flashky, většina stránek Pokusy, displej řidiče 8" a IHU 3.0.
+* **Nezkoušelo se, nebo výsledek nemám zapsaný:** všechno, co je nové v 0.8.3, co dělá 0.8.2 s bezdrátovým adaptérem, od 0.8.0 dál jiné programy CarPlay a bezdrátové adaptéry, příchozí hovory, část oprav v 0.8.0, jízda delší než 35 minut, otevření po nastartování opravené v 0.8.2, parkovací senzory, Mapy Apple, vlastní obrázek z flashky, většina stránek Pokusy, displej řidiče 8" a IHU 3.0.
 
 <a id="co-chystáme-dál"></a>
 ### Co chystám dál
@@ -310,9 +314,10 @@ Moje vlastní zkoušky, jen v jednom autě: V60 s jednotkou IHU 3.2 a displejem 
 Termíny neslibuju a pořadí i obsah se můžou změnit.
 
 **Nejdřív**
-* Spolehlivý dotyk ve všech motivech, pokud změna v 0.8.1 nestačila.
+* Spolehlivý dotyk ve všech motivech, pokud pojistka v 0.8.3 nestačí.
 * Název skladby mezi budíky pokaždé.
-* Plynulejší mapa se Širším okolím pro všechny. Zatím je to jen pokus.
+* Plynulejší mapa mezi budíky za jízdy.
+* Aby název skladby zůstal, i když je hudba pozastavená.
 * Aby bezdrátové adaptéry v autě spolehlivě fungovaly. 0.8.2 je první krok. Hledám i příčinu pádu.
 * Aby původní CarPlay z auta nezůstal po použití aplikace černý.
 * Aby z nabídky auta nemizela ikona aplikace.
